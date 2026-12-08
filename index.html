@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>SAKADUNG APPLES TD — Оборона от Яблок</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:linear-gradient(160deg,#0d1a0d,#16240f 60%,#0d1a10);color:#eaf5ea;font-family:'Segoe UI',Roboto,Arial,sans-serif;user-select:none;overflow-x:hidden}
+#wrap{max-width:1000px;margin:0 auto;padding:6px 8px 30px}
+h1{font-size:26px;text-align:center;color:#ffd76a;text-shadow:0 2px 8px #000;margin:10px 0 2px}
+h2{font-size:20px;color:#a5e88a;text-align:center;margin:8px 0}
+.sub{text-align:center;color:#9dbf9d;font-size:13px;margin-bottom:10px}
+#top{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:8px;background:#0f1f0f;border:1px solid #2c4a2c;border-radius:12px;margin-bottom:10px;font-size:15px}
+#top b{color:#ffd76a}#top .cr{color:#7fd7ff}
+.scr{display:none;animation:fade .25s}
+.scr.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.menu{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:0 auto}
+.btn{display:block;width:100%;padding:13px 16px;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(180deg,#3c7a2e,#2a5a20);border:2px solid #63b14b;border-radius:12px;cursor:pointer;text-align:center;transition:.12s}
+.btn:hover{filter:brightness(1.15)}.btn:active{transform:scale(.97)}
+.btn.blue{background:linear-gradient(180deg,#2e5f8a,#1f4060);border-color:#4b9fd6}
+.btn.gold{background:linear-gradient(180deg,#a8821e,#6e5510);border-color:#e8c14b}
+.btn.red{background:linear-gradient(180deg,#8a2e2e,#601f1f);border-color:#d64b4b}
+.btn.gray{background:linear-gradient(180deg,#4a4a4a,#333);border-color:#777}
+.btn.sm{display:inline-block;width:auto;padding:7px 12px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}
+.tgl.on{background:linear-gradient(180deg,#8a6b2e,#5f4a1f);border-color:#ffce54}
+.backrow{text-align:center;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.card{position:relative;border-radius:12px;padding:10px 8px;text-align:center;background:#152815;border:2px solid #555;cursor:pointer;transition:.12s}
+.card:hover{transform:translateY(-3px)}
+.card .em{font-size:34px;line-height:1.2}
+.card .nm{font-size:12px;font-weight:700;margin:4px 0 2px;min-height:30px}
+.card .pr{font-size:12px;color:#ffd76a}
+.card .ds{font-size:10px;color:#9dbf9d;margin-top:3px;min-height:24px}
+.card .cnt{position:absolute;top:4px;right:6px;font-size:11px;color:#7fd7ff;font-weight:700}
+.card.locked{filter:grayscale(1) brightness(.55)}
+.r-common{border-color:#9e9e9e}.r-uncommon{border-color:#4caf50}.r-rare{border-color:#29b6f6}
+.r-epic{border-color:#ab47bc}.r-legendary{border-color:#ffb300;box-shadow:0 0 10px #ffb30044}
+.r-mythic{border-color:#ef5350;box-shadow:0 0 10px #ef535044}
+.r-godly{border-color:#ffe14d;box-shadow:0 0 14px #ffe14d66}
+.r-ultimate{border-color:#ff66ff;box-shadow:0 0 14px #ff66ff88;background:linear-gradient(135deg,#2a0f2a,#0f2815,#28150f,#151528)}
+.sq{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.slot{width:64px;height:76px;border:2px dashed #4a6a4a;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;background:#101f10;cursor:pointer;position:relative}
+.slot.filled{border-style:solid;border-color:#63b14b}
+.slot .x{position:absolute;top:0;right:3px;font-size:11px;color:#ff8a8a}
+input[type=text]{width:100%;max-width:320px;padding:9px 12px;border-radius:9px;border:1px solid #3a5a3a;background:#0c180c;color:#eaf5ea;font-size:14px;margin:6px auto;display:block}
+label.chk{display:block;text-align:center;margin:8px 0;font-size:14px;color:#cfe8cf}
+/* gacha */
+#reel{width:150px;height:150px;margin:10px auto;font-size:78px;line-height:150px;text-align:center;background:#0c1c0c;border:3px solid #63b14b;border-radius:16px;overflow:hidden}
+#gcard{max-width:340px;margin:8px auto;padding:12px;border-radius:12px;background:#152815;border:2px solid #555;text-align:center;min-height:96px}
+#gcard .big{font-size:44px}
+#gcard .rn{font-weight:800;font-size:13px;letter-spacing:1px}
+#gbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#gstock{text-align:center;font-size:13px;color:#ffd76a;margin-top:8px}
+/* game */
+#hud{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:#0f1f0f;border:1px solid #2c4a2c;border-radius:10px;padding:6px;margin-bottom:6px;font-size:14px}
+#hud .st{background:#0a170a;padding:5px 9px;border-radius:8px;border:1px solid #2c4a2c;font-weight:700}
+#hud .sp{flex:1}
+#cwrap{position:relative;line-height:0}
+#cv{width:100%;max-width:960px;height:auto;display:block;border:2px solid #2c4a2c;border-radius:10px;background:#24401f;touch-action:manipulation}
+#banner{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-size:34px;font-weight:900;color:#ffd76a;text-shadow:0 3px 10px #000;pointer-events:none;opacity:0;transition:opacity .3s;text-align:center;line-height:1.2}
+#banner.on{opacity:1}
+#panel{min-height:96px;background:#0f1f0f;border:1px solid #2c4a2c;border-radius:10px;padding:8px;margin-top:6px;font-size:13px}
+#panel .pgrid{display:flex;gap:8px;flex-wrap:wrap}
+#panel .pc{width:104px;border:2px solid #555;border-radius:10px;padding:6px 4px;text-align:center;background:#152815;cursor:pointer}
+#panel .pc:hover{filter:brightness(1.2)}
+#panel .pc.off{opacity:.4;cursor:not-allowed}
+#panel .pc .em{font-size:26px}
+#panel .pc .nm{font-size:10px;font-weight:700;min-height:24px}
+#panel .pc .pr{font-size:11px;color:#ffd76a}
+#panel .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qcard{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#152815;border:1px solid #2c4a2c;border-radius:10px;padding:10px 14px;margin:8px auto;max-width:520px}
+.qcard .bar{height:8px;background:#0a170a;border-radius:4px;overflow:hidden;margin-top:5px}
+.qcard .bar i{display:block;height:100%;background:#63b14b}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d3a1d;border:2px solid #63b14b;color:#fff;padding:10px 20px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:99;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+.setrow{max-width:420px;margin:10px auto;display:flex;flex-direction:column;gap:10px}
+.small{font-size:11px;color:#8aa88a;text-align:center;margin-top:6px}
+#scr-index .card .cnt{color:#cfe8cf}
+@media(max-width:600px){h1{font-size:20px}.btn{font-size:14px;padding:11px}#hud{font-size:12px}#hud .st{padding:4px 6px}.btn.sm{padding:6px 8px;font-size:11px}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<div id="top">
+  <span>🪙 <b id="t-coins">0</b></span><span class="cr">💎 <b id="t-cr" class="cr">0</b></span>
+</div>
+
+<div id="scr-lobby" class="scr on">
+  <h1>🍎 SAKADUNG APPLES TD</h1>
+  <div class="sub">Оборона от Яблок — они поют «Sakadung Kading Padung Ding»... не слушай долго!</div>
+  <div class="menu">
+    <button class="btn" id="m-play">▶ ИГРАТЬ</button>
+    <button class="btn gold" id="m-gacha">🎁 ГАЧА-ПРИЗЫВ</button>
+    <button class="btn blue" id="m-shop">🛒 МАГАЗИН КРЕЙТОВ</button>
+    <button class="btn" id="m-quests">📋 КВЕСТЫ</button>
+    <button class="btn" id="m-inv">🎒 ИНВЕНТАРЬ</button>
+    <button class="btn gray" id="m-set">⚙ НАСТРОЙКИ</button>
+  </div>
+  <div class="small" id="lobby-stat"></div>
+</div>
+
+<div id="scr-play" class="scr">
+  <h2>Выбор сложности</h2>
+  <div class="grid" id="diffgrid"></div>
+  <h2>Выбор карты</h2>
+  <div class="grid" id="mapgrid"></div>
+  <div class="backrow"><button class="btn sm" id="p-start">▶ НАЧАТЬ БОЙ</button> <button class="btn sm gray back">⬅ НАЗАД</button></div>
+</div>
+
+<div id="scr-gacha" class="scr">
+  <h2>🎁 Гача-Призыв</h2>
+  <div class="sub">Шансы: Common 50% · Uncommon 25% · Rare 15% · Epic 8% · Legendary 1.5% · Mythic 0.5% · Godly 0.1%</div>
+  <div id="reel">🍏</div>
+  <div id="gcard"><div style="color:#8aa88a">Крути барабан, защитник!</div></div>
+  <div id="gbtns">
+    <button class="btn gold" id="g-pull1" style="width:auto">📦 Призыв ×1 — 100 🪙</button>
+    <button class="btn gold" id="g-pull10" style="width:auto">📦📦 Призыв ×10 — 900 🪙</button>
+  </div>
+  <div id="gstock"></div>
+  <div id="g-autosells" style="text-align:center;margin:6px 0"></div>
+  <div class="backrow"><button class="btn sm blue" id="g-index">📜 ИНДЕКС ЮНИТОВ</button> <button class="btn sm gray back">⬅ НАЗАД</button></div>
+</div>
+
+<div id="scr-shop" class="scr">
+  <h2>🛒 Магазин крейтов</h2>
+  <div class="sub">Крейты покупаются за кристаллы 💎 (квесты, победы, боссы)</div>
+  <div class="grid" id="shopgrid"></div>
+  <div class="backrow"><button class="btn sm gray back">⬅ НАЗАД</button></div>
+</div>
+
+<div id="scr-quests" class="scr">
+  <h2>📋 Ежедневные квесты</h2>
+  <div class="sub" id="q-date"></div>
+  <div id="qlist"></div>
+  <div class="backrow"><button class="btn sm gray back">⬅ НАЗАД</button></div>
+</div>
+
+<div id="scr-inv" class="scr">
+  <h2>🎒 Инвентарь</h2>
+  <div class="sub">Боевой отряд — максимум 5 юнитов. Только они доступны в бою!</div>
+  <div class="sq" id="squad"></div>
+  <input type="text" id="inv-search" placeholder="🔍 Поиск юнита...">
+  <div class="grid" id="invgrid"></div>
+  <div class="backrow"><button class="btn sm gray back">⬅ НАЗАД</button></div>
+</div>
+
+<div id="scr-index" class="scr">
+  <h2>📜 Индекс юнитов</h2>
+  <div class="sub">Все защитники фракции Sakadung</div>
+  <div class="grid" id="indexgrid"></div>
+  <div class="backrow"><button class="btn sm gray back">⬅ НАЗАД</button></div>
+</div>
+
+<div id="scr-settings" class="scr">
+  <h2>⚙ Настройки</h2>
+  <div class="setrow">
+    <label class="chk"><input type="checkbox" id="s-sound"> 🔊 Звук (WebAudio)</label>
+    <label class="chk"><input type="checkbox" id="s-autoskip"> ⏩ Авто-скип волн по умолчанию</label>
+    <button class="btn red" id="s-reset">🗑 СБРОСИТЬ ПРОГРЕСС</button>
+    <div class="small">Сохранение: localStorage, ключ sakadung_save_v1</div>
+  </div>
+  <div class="backrow"><button class="btn sm gray back">⬅ НАЗАД</button></div>
+</div>
+
+<div id="scr-game" class="scr">
+  <div id="hud">
+    <span class="st">🌊 <span id="h-wave">0</span></span>
+    <span class="st">🏡 <span id="h-hp">100</span></span>
+    <span class="st">🪙 <span id="h-money">0</span></span>
+    <span class="sp"></span>
+    <button class="btn sm" id="b-next">▶ ВОЛНА</button>
+    <button class="btn sm gray" id="b-pause">⏸</button>
+    <button class="btn sm gray" id="b-speed">x1</button>
+    <button class="btn sm tgl" id="b-auto">⏩ АВТО</button>
+    <button class="btn sm red" id="b-exit">✖</button>
+  </div>
+  <div id="cwrap">
+    <canvas id="cv" width="960" height="640"></canvas>
+    <div id="banner"></div>
+  </div>
+  <div id="panel"></div>
+</div>
+
+</div>
+<div id="toast"></div>
+<script>
+'use strict';
+/* ============================================================
+   1) УТИЛИТЫ
+   ============================================================ */
+function dist(ax, ay, bx, by) { return Math.hypot(ax - bx, ay - by); }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function fmt(n) { return Math.max(0, Math.floor(n)); }
+function shadeColor(hex, f) {
+  const n = parseInt(hex.slice(1), 16);
+  return 'rgb(' + Math.round(((n >> 16) & 255) * f) + ',' + Math.round(((n >> 8) & 255) * f) + ',' + Math.round((n & 255) * f) + ')';
+}
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function mapSeed(str) {
+  let h = 7;
+  for (let i = 0; i < str.length; i++) h = (h * 131 + str.charCodeAt(i)) & 0x7fffffff;
+  return h;
+}
+function fmtChance(p) {
+  const pct = (p || 0) * 100;
+  const d = pct >= 1 ? 1 : pct >= 0.1 ? 2 : pct >= 0.01 ? 3 : pct >= 0.001 ? 4 : 5;
+  return String(parseFloat(pct.toFixed(d)));
+}
+function fmtMM(ms) {
+  const m = Math.floor(ms / 60000), s = Math.floor(ms / 1000) % 60;
+  return m + ':' + String(s).padStart(2, '0');
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+/* ============================================================
+   2) ЗВУК (WebAudio, без файлов)
+   ============================================================ */
+const Sound = {
+  ctx: null,
+  ac() {
+    if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+    return this.ctx;
+  },
+  tone(f, d, type, v, slide) {
+    if (!SaveManager.data || !SaveManager.data.soundOn) return;
+    try {
+      const ac = this.ac(); if (!ac) return;
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || 'square'; o.frequency.value = f;
+      if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, f + slide), ac.currentTime + d);
+      g.gain.value = v || 0.06;
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + d);
+      o.connect(g); g.connect(ac.destination);
+      o.start(); o.stop(ac.currentTime + d);
+    } catch (e) {}
+  },
+  seq(arr, gap) { arr.forEach((s, i) => setTimeout(() => this.tone(s[0], s[1], s[2], s[3]), i * (gap || 90))); },
+  shoot() { this.tone(560, 0.05, 'square', 0.02); },
+  hit() { this.tone(240, 0.04, 'square', 0.025); },
+  pop() { this.tone(320, 0.16, 'sawtooth', 0.07, -220); },
+  build() { this.seq([[330, 0.07], [440, 0.09]]); },
+  upgrade() { this.seq([[440, 0.07], [550, 0.07], [660, 0.1]]); },
+  sell() { this.seq([[500, 0.06], [350, 0.08]]); },
+  error() { this.tone(140, 0.18, 'sawtooth', 0.07); },
+  waveStart() { this.seq([[392, 0.09], [523, 0.12]]); },
+  waveClear() { this.seq([[523, 0.08], [659, 0.08], [784, 0.14]]); },
+  gacha() { this.seq([[300, 0.05], [400, 0.05], [500, 0.05], [600, 0.05], [700, 0.05]], 70); },
+  gachaWin() { this.seq([[523, 0.09], [659, 0.09], [784, 0.09], [1047, 0.2]], 80); },
+  crate() { this.seq([[200, 0.1], [300, 0.1], [500, 0.15]]); },
+  loseLife() { this.tone(180, 0.25, 'sawtooth', 0.08, -80); },
+  stun() { this.tone(900, 0.12, 'triangle', 0.05, -400); },
+  quest() { this.seq([[660, 0.08], [880, 0.12]]); },
+  victory() { this.seq([[523, 0.12], [659, 0.12], [784, 0.12], [1047, 0.3]], 110); },
+  defeat() { this.seq([[400, 0.2], [300, 0.2], [200, 0.35]], 130); }
+};
+
+/* ============================================================
+   3) ТАБЛИЦЫ ДАННЫХ
+   ============================================================ */
+const RARITY_ORDER = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Mythic', 'Godly', 'Ultimate'];
+const RARITY_RU = {
+  Common: 'Обычный', Uncommon: 'Необычный', Rare: 'Редкий', Epic: 'Эпический',
+  Legendary: 'Легендарный', Mythic: 'Мифический', Godly: 'Божественный', Ultimate: 'Абсолютный'
+};
+const RARITY_COST = { Common: 100, Uncommon: 175, Rare: 300, Epic: 450, Legendary: 700, Mythic: 1100, Godly: 1600, Ultimate: 2000 };
+const RARITY_DUP = { Common: 25, Uncommon: 45, Rare: 90, Epic: 160, Legendary: 500, Mythic: 900, Godly: 2000, Ultimate: 4000 };
+const RARITY_COLOR = {
+  Common: '#9e9e9e', Uncommon: '#4caf50', Rare: '#29b6f6', Epic: '#ab47bc',
+  Legendary: '#ffb300', Mythic: '#ef5350', Godly: '#ffe14d', Ultimate: '#ff4dd2'
+};
+Object.defineProperty(RARITY_COLOR, 'Ultimate', { get() { return 'hsl(' + Math.floor((Date.now() / 11) % 360) + ',100%,60%)'; } });
+const HERO_UPGRADE_COST = [0, 150, 360];
+const RARITY_UPGRADE_MULT = { Common: 1.0, Uncommon: 1.3, Rare: 1.6, Epic: 2.0, Legendary: 2.5, Mythic: 3.0, Godly: 3.5, Ultimate: 4.0 };
+const MAX_LEVEL = 3;
+const SELL_RATIO = 0.6;
+const BASE_MAX_HP = 1000;
+const BASE_WAVE_REGEN = 60;
+const TILE = 32, COLS = 30, ROWS = 20, CANVAS_W = 960, CANVAS_H = 640;
+const TARGET_MODES = [
+  { id: 'first', name: 'Первый (головной)', glyph: '▶' },
+  { id: 'last', name: 'Последний', glyph: '◀' },
+  { id: 'strong', name: 'Самый сильный', glyph: '💪' },
+  { id: 'close', name: 'Ближайший', glyph: '✦' }
+];
+
+const UNITS = [
+  { id: 'rekrut', name: 'Человек-Новобранец', emoji: '👨‍🌾', rarity: 'Common', dropChance: 0.20, limit: 10,
+    desc: 'Люди из эп. 1–5: ещё не превратились в яблоки. Дешёвый и слабый боец.',
+    stats: { dmg: 18, range: 120, fireRate: 1.0, hp: 160 }, passive: { dmgBonus: 0, moneyBonus: 0 }, atk: 'bullet' },
+  { id: 'signalmen', name: 'Сигналмен', emoji: '👨‍✈️', rarity: 'Common', dropChance: 0.15, limit: 10,
+    desc: 'Главный герой сериала, Signalmen (AKA Antennamen): светящаяся антенна, точный огонь.',
+    stats: { dmg: 26, range: 140, fireRate: 0.95, hp: 210 }, passive: { dmgBonus: 0.05, moneyBonus: 0 }, atk: 'bullet' },
+  { id: 'bigsignal', name: 'Большой Сигналмен', emoji: '🧍‍♂️', rarity: 'Uncommon', dropChance: 0.10, limit: 8,
+    desc: 'Large Signalman из эп. 26: танк передней линии, много HP.',
+    stats: { dmg: 26, range: 110, fireRate: 1.3, hp: 720 }, passive: { dmgBonus: 0, moneyBonus: 0 }, atk: 'bullet' },
+  { id: 'antenna', name: 'Антеннамен', emoji: '📡', rarity: 'Uncommon', dropChance: 0.09, limit: 8,
+    desc: 'Антеннамен с большой антенной: +10% скорости атаки соседям. ПВО.',
+    stats: { dmg: 24, range: 130, fireRate: 1.2, hp: 260 }, passive: { dmgBonus: 0, moneyBonus: 0 }, atk: 'bullet',
+    auraAspd: 0.10, air: true },
+  { id: 'rc', name: 'Сигнал RC-машинка', emoji: '🚗', rarity: 'Uncommon', dropChance: 0.07, limit: 8,
+    desc: 'Signal Car из эп. 26: её луч испепелил Большое Яблоко. Дальний бой, ПВО.',
+    stats: { dmg: 30, range: 200, fireRate: 0.7, hp: 175 }, passive: { dmgBonus: 0, moneyBonus: 0 }, atk: 'bullet', air: true },
+  { id: 'toster', name: 'Тостермен', emoji: '🍞', rarity: 'Rare', dropChance: 0.05, limit: 8,
+    desc: 'Тостермен — союзник сигналменов (дебют эп. 27): кидает тосты по площади.',
+    stats: { dmg: 26, range: 140, fireRate: 1.05, hp: 210 }, passive: { dmgBonus: 0, moneyBonus: 0 }, atk: 'splash', splashRadius: 65 },
+  { id: 'tostertank', name: 'Тостер-Танк', emoji: '🛡️', rarity: 'Rare', dropChance: 0.05, limit: 6,
+    desc: 'Бронированный тостер: танк с пушкой, сплэш-снаряды и своя броня.',
+    stats: { dmg: 34, range: 135, fireRate: 0.9, hp: 450 }, passive: { dmgBonus: 0, moneyBonus: 0 }, atk: 'splash', splashRadius: 50, armorPct: 0.35 },
+  { id: 'scientist', name: 'Человек-Ученый', emoji: '🔬', rarity: 'Rare', dropChance: 0.04, limit: 4,
+    desc: 'Scientist Signalman из эп. 12: ферма, приносит +35🪙 в конце волны.',
+    stats: { dmg: 0, range: 125, fireRate: 0, hp: 210 }, passive: { dmgBonus: 0, moneyBonus: 0.05 }, atk: 'cash',
+    cashPerWave: 35, cashGrowth: 1.5, pureFarm: true },
+  { id: 'eli', name: 'Эли-Вэнс', emoji: '👨‍🔬', rarity: 'Epic', dropChance: 0.03, limit: 4,
+    desc: 'Инженер людей: чинит базу (+3 HP/с) и баффает урон соседей +20%.',
+    stats: { dmg: 20, range: 130, fireRate: 1.0, hp: 260 }, passive: { dmgBonus: 0, moneyBonus: 0 }, atk: 'bullet',
+    auraDmg: 0.20, repair: 3 },
+  { id: 'squad', name: 'Отряд Людей-Штурмовиков', emoji: '🔫', rarity: 'Epic', dropChance: 0.02, limit: 5,
+    desc: 'Люди-Штурмовики: трое солдат дают залп из 3 пуль.',
+    stats: { dmg: 16, range: 150, fireRate: 0.9, hp: 260 }, passive: { dmgBonus: 0.05, moneyBonus: 0 }, atk: 'bullet', burst: 3 },
+  { id: 'titan_signal', name: 'Титан Сигналмен', emoji: '🗼', rarity: 'Legendary', dropChance: 0.008, limit: 3,
+    desc: 'Дебют в эп. 16: головной лазер и когти, сокрушил 13 яблок. Каждые 5 ударов — стан 2с. ПВО.',
+    stats: { dmg: 95, range: 180, fireRate: 0.9, hp: 560 }, passive: { dmgBonus: 0.10, moneyBonus: 0 }, atk: 'bullet',
+    stunEvery: 5, stunDur: 2, air: true },
+  { id: 'titan_antenna', name: 'Титан Антеннамен', emoji: '🛰️', rarity: 'Legendary', dropChance: 0.008, limit: 3,
+    desc: 'Титан-Антеннамен: кольцо урона по всем вокруг + замедление 30%. ПВО.',
+    stats: { dmg: 52, range: 160, fireRate: 0.95, hp: 310 }, passive: { dmgBonus: 0.05, moneyBonus: 0 }, atk: 'ring',
+    slowOnHit: 0.30, air: true },
+  { id: 'titan_toster', name: 'Титан Тостермен', emoji: '🤖', rarity: 'Mythic', dropChance: 0.005, limit: 2,
+    desc: 'Тостер-Титан из армады эп. 27: лазер тостами прошивает всех врагов на линии.',
+    stats: { dmg: 100, range: 190, fireRate: 1.0, hp: 620 }, passive: { dmgBonus: 0.05, moneyBonus: 0.05 }, atk: 'laser', air: true },
+  { id: 'hybrid', name: 'Гибрид Человек+Сигнал', emoji: '🦸', rarity: 'Mythic', dropChance: 0.003, limit: 2,
+    desc: 'Видит камуфляж. Крит ×5 с шансом 10%. ПВО.',
+    stats: { dmg: 58, range: 185, fireRate: 0.8, hp: 270 }, passive: { dmgBonus: 0, moneyBonus: 0 }, atk: 'bullet',
+    camo: true, air: true, critChance: 0.10, critMul: 5 },
+  { id: 'gold', name: 'Золотой Сигналмен-Титан', emoji: '⚡', rarity: 'Godly', dropChance: 0.001, limit: 1,
+    desc: 'Золотой гигант из армады сигналменов (эп. 26): фотонный залп по площади. Шанс 0.1%.',
+    stats: { dmg: 750, range: 280, fireRate: 2.0, hp: 1100 }, passive: { dmgBonus: 0.15, moneyBonus: 0 }, atk: 'bullet',
+    camo: true, air: true, aoeBurst: true, aoeRadius: 100 },
+  { id: 'tree', name: 'Священное Дерево-Защитник', emoji: '🌳', rarity: 'Ultimate', dropChance: 0.0001, limit: 1,
+    desc: 'Священное дерево сада: растит маленьких сигналменов. Радуга, камуфляж, ПВО.',
+    stats: { dmg: 300, range: 240, fireRate: 1.0, hp: 1600 }, passive: { dmgBonus: 0.25, moneyBonus: 0 }, atk: 'spawner',
+    camo: true, air: true }
+];
+function unitById(id) { return UNITS.find(u => u.id === id); }
+
+const ENEMIES = [
+  { id: 'apple', name: 'Обычное Яблоко', emoji: '🍏', hp: 20, speed: 1.0, reward: 9, color: '#8a9a5a',
+    lore: 'Обычный Сакадунг: поёт «Sakadung Kading Padung Ding» и атакует накатом. Хрупкий.' },
+  { id: 'baby', name: 'Малыш-Яблоко', emoji: '🍼', hp: 14, speed: 2.0, reward: 8, color: '#7ab8e8',
+    lore: 'Малыш: быстро катится, вырастает на деревьях сада.' },
+  { id: 'pacifier', name: 'Малыш с Соской', emoji: '👶', hp: 12, speed: 1.6, reward: 7, color: '#e8a0c8', speedAura: 0.5, auraR: 80,
+    lore: 'Пищит и подгоняет бегущих рядом яблок.' },
+  { id: 'helmet', name: 'Малыш в Каске', emoji: '🪖', hp: 38, speed: 1.4, reward: 16, color: '#8a8a68', onDeathStun: 3.5, camoWave: 9,
+    lore: 'Экипировка Доктора. При смерти станит башни на 3.5с. С 9 волны — камуфляж.' },
+  { id: 'doctor', name: 'Доктор Яблоко', emoji: '🧑‍⚕️', hp: 45, speed: 0.95, reward: 18, color: '#58c868', regen: 5, healR: 90,
+    lore: 'Доктор Сакадунг (эп. 2): механические лапы, лечит себя и соседей 5 HP/с, не разбивается при падении.' },
+  { id: 'yellow', name: 'Желтое Яблоко', emoji: '💛', hp: 70, speed: 0.7, reward: 24, color: '#e8d24a', speedAura: 0.5, auraR: 100,
+    lore: 'Яблоко в жёлтой шляпе: тренер малышей на ферме, подгоняет их.' },
+  { id: 'partisan', name: 'Яблоко-Полицейский', emoji: '🚨', hp: 90, speed: 0.8, reward: 36, color: '#6a8a5a', steal: 10, stealEvery: 5,
+    lore: 'Police Sakadung Apple (1 сезон): подстерегает и штрафует тебя на 10🪙 каждые 5с.' },
+  { id: 'pogo', name: 'Джет-Яблоко', emoji: '🚀', hp: 70, speed: 0.9, reward: 30, color: '#58a8c8', shield: 110, shieldRegen: 7,
+    lore: 'Джет-Сакадунг (эп. 16): летит на джетпаке-щите 110. Титан даёт ему подзатыльник.' },
+  { id: 'hybrid', name: 'Гибрид-Яблоко', emoji: '🪣', hp: 150, speed: 0.55, reward: 40, color: '#8a9aa8', armorPct: 0.5,
+    lore: 'Гибрид Сакадунг (эп. 7): ведро-броня, -50% урона.' },
+  { id: 'balloon', name: 'Шар-Яблоко', emoji: '🎈', hp: 90, speed: 1.1, reward: 34, color: '#e86a8a', fly: true,
+    lore: 'Balloon Dropper (эп. 21–22): летает на шарах, бьют только ПВО.' },
+  { id: 'spider', name: 'Паук-Яблоко', emoji: '🕷️', hp: 120, speed: 0.85, reward: 34, color: '#98c8b8', onDeathSpawn: 3,
+    lore: 'Заражённый человек: паучьи лапы. При смерти делится на 3 мелких.' },
+  { id: 'ram', name: 'Рогатый Рам-Яблоко', emoji: '🐏', hp: 165, speed: 0.6, reward: 60, color: '#d8b848', boss: true, leakMul: 3,
+    lore: 'Large Horned Sakadung (эп. 27): таранит строй, ×3 урона базе.' },
+  { id: 'scarface', name: 'Скарфейс со Шрамом', emoji: '😡', hp: 550, speed: 0.5, reward: 160, color: '#cc4444', boss: true, slowAura: true, auraR: 95, slowPct: 0.4,
+    lore: 'Scar Sakadung Apple (эп. 5): марш по улице, аура замедления башен.' },
+  { id: 'bigspider', name: 'Биг Спайдер', emoji: '🕸️', hp: 900, speed: 0.55, reward: 220, color: '#8858a8', boss: true, onDeathSpawn: 4,
+    lore: 'Гигантский паук-яблоко; при смерти делится на 4 малышей.' },
+  { id: 'gapple', name: 'G-Apple', emoji: '👁️', hp: 1800, speed: 0.45, reward: 400, color: '#c858c8', boss: true, finalBoss: true,
+    towerLaser: 60, laserEvery: 5, summonsEvery: 8, summonType: 'baby', camo: true,
+    lore: 'G-Apple: гигант как G-Man, лазер из глаз, призывает малышей каждые 8с. Камуфляж.' }
+];
+function enemyById(id) { return ENEMIES.find(e => e.id === id); }
+
+const DIFFICULTIES = [
+  { id: 'easy', name: 'Легко', waves: 10, startMoney: 350, enemyHpMul: 0.8, enemySpeedMul: 0.9, rewardMul: 1.2, coinMul: 0.8, winCoins: 200 },
+  { id: 'normal', name: 'Норма', waves: 15, startMoney: 300, enemyHpMul: 1.0, enemySpeedMul: 1.0, rewardMul: 1.0, coinMul: 1.0, winCoins: 350 },
+  { id: 'hard', name: 'Сложно', waves: 20, startMoney: 250, enemyHpMul: 1.5, enemySpeedMul: 1.12, rewardMul: 0.95, coinMul: 1.5, winCoins: 600 },
+  { id: 'mad', name: 'Безумие', waves: 25, startMoney: 250, enemyHpMul: 1.8, enemySpeedMul: 1.2, rewardMul: 0.85, coinMul: 2.0, winCoins: 900 },
+  { id: 'endless', name: 'Бесконечный', waves: 999, startMoney: 300, enemyHpMul: 1.0, enemySpeedMul: 1.0, rewardMul: 1.0, coinMul: 1.0, winCoins: 400, endless: true }
+];
+
+const MAPS = [
+  { id: 'backyard', name: 'Задний Двор 🏡', big: '🏡',
+    lore: 'Эпизод 1: здесь яблоко впервые запело «Sakadung Kading Padung Ding»',
+    theme: { bg: '#16240f', grid: '#203316', road: '#5a4a2a', roadEdge: '#7a6540' },
+    decor: ['🏡', '🌳', '🌻', '🪵', '🐕', '🪣'],
+    waypoints: [[0, 3], [6, 3], [6, 9], [12, 9], [12, 3], [18, 3], [18, 12], [10, 12], [10, 17], [24, 17], [24, 9], [29, 9]] },
+  { id: 'orchard', name: 'Яблоневый Сад 🍎', big: '🍎',
+    lore: 'База яблок: тут Доктор Яблоко выращивает и чинит армию (стог сена, чертежи)',
+    theme: { bg: '#0f2a12', grid: '#15381a', road: '#3f5a2a', roadEdge: '#5a7a3a' },
+    decor: ['🍎', '🌳', '🧺', '🪜', '🩺', '📋'],
+    waypoints: [[0, 5], [7, 5], [7, 14], [13, 14], [13, 5], [19, 5], [19, 14], [25, 14], [25, 8], [29, 8]] },
+  { id: 'street', name: 'Улица Города 🏙️', big: '🏙️',
+    lore: 'Эпизод 5+: марш Скарфейса по улице мимо толп и вертолётов',
+    theme: { bg: '#101018', grid: '#1a1a26', road: '#3a3a46', roadEdge: '#5a5a68' },
+    decor: ['🏙️', '🚗', '🌃', '💥', '🚁', '🚧'],
+    waypoints: [[0, 17], [6, 17], [6, 10], [2, 10], [2, 4], [10, 4], [10, 11], [16, 11], [16, 3], [22, 3], [22, 12], [29, 12]] }
+];
+const COLORS = {
+  road: '#3a2e1e', roadEdge: '#5a4a2a',
+  towerRange: 'rgba(79,195,255,0.18)', towerRangeBorder: 'rgba(79,195,255,0.7)',
+  enemyHpBack: '#2a1a1a', projectile: '#ffe066'
+};
+
+const GACHA_BOXES = [
+  { id: 'common', name: '📦 Обычный Ящик', cost1: 100, cost10: 900,
+    rates: { Common: 0.50, Uncommon: 0.25, Rare: 0.15, Epic: 0.08, Legendary: 0.015, Mythic: 0.005, Godly: 0.001 },
+    stock: { Common: 1, Uncommon: 1, Rare: 1, Epic: 1, Legendary: 1, Mythic: 1, Godly: 1 } },
+  { id: 'mythic', name: '💠 Мифический Сундук', cost1: 900, cost10: 8100,
+    rates: { Rare: 0.44889, Epic: 0.40, Legendary: 0.12, Mythic: 0.02999, Godly: 0.001, Ultimate: 0.0001 },
+    stock: { Rare: 1, Epic: 1, Legendary: 1, Mythic: 1, Godly: 1, Ultimate: 1 } }
+];
+const STOCK_PERIOD_MS = 15 * 60 * 1000;
+function gachaStock(boxId, bucket) {
+  const box = GACHA_BOXES.find(b => b.id === boxId) || GACHA_BOXES[0];
+  const stock = [];
+  for (const rar of Object.keys(box.stock)) {
+    const pool = UNITS.filter(u => u.rarity === rar);
+    if (!pool.length) continue;
+    const rnd = mulberry32(mapSeed(box.id + ':' + bucket + ':' + rar) ^ 0x9e3779b9);
+    const idxs = pool.map((_, i) => i);
+    const cnt = Math.min(box.stock[rar], pool.length);
+    for (let i = 0; i < cnt; i++) {
+      const j = i + Math.floor(rnd() * (idxs.length - i));
+      const tmp = idxs[i]; idxs[i] = idxs[j]; idxs[j] = tmp;
+      stock.push(pool[idxs[i]]);
+    }
+  }
+  return stock;
+}
+
+const SHOP_CRATES = [
+  { id: 'gardenCrate', name: '🧺 Садовый Крейт', emoji: '🧺', cost: 800, color: '#7ec8a0',
+    desc: 'Большой Сигналмен 30%, Антеннамен 27%, RC-машинка 21%, Тостермен 14%, Эли-Вэнс 8%.',
+    units: ['bigsignal', 'antenna', 'rc', 'toster', 'eli'], weights: [30, 27, 21, 14, 8] },
+  { id: 'woodCrate', name: '🌳 Древесный Крейт', emoji: '🌳', cost: 1500, color: '#7dff9e',
+    desc: 'Штурмовики 40%, Титан Сигналмен 22%, Титан Антеннамен 22%, 🌳 Священное Дерево 16%.',
+    units: ['squad', 'titan_signal', 'titan_antenna', 'tree'], weights: [40, 22, 22, 16] }
+];
+
+const QUEST_DEFS = {
+  daily: [
+    { id: 'd_win', type: 'wins', target: 1, reward: 10, name: 'Победи в бою' },
+    { id: 'd_waves', type: 'waves', target: 5, reward: 10, name: 'Пройди 5 волн' },
+    { id: 'd_kills', type: 'kills', target: 100, reward: 10, name: 'Убей 100 яблок' },
+    { id: 'd_places', type: 'places', target: 10, reward: 8, name: 'Расставь 10 юнитов' },
+    { id: 'd_upg', type: 'upgrades', target: 5, reward: 8, name: 'Сделай 5 улучшений' },
+    { id: 'd_boss', type: 'bosses', target: 2, reward: 8, name: 'Убей 2 босса' },
+    { id: 'd_coins', type: 'coinsEarned', target: 1500, reward: 8, name: 'Заработай 1500 монет в боях' }
+  ],
+  tri: [
+    { id: 't_win', type: 'wins', target: 5, reward: 40, name: 'Победи в 5 боях' },
+    { id: 't_waves', type: 'waves', target: 30, reward: 40, name: 'Пройди 30 волн' },
+    { id: 't_kills', type: 'kills', target: 600, reward: 40, name: 'Убей 600 яблок' },
+    { id: 't_boss', type: 'bosses', target: 10, reward: 35, name: 'Убей 10 боссов' },
+    { id: 't_upg', type: 'upgrades', target: 20, reward: 30, name: 'Сделай 20 улучшений' },
+    { id: 't_coins', type: 'coinsEarned', target: 8000, reward: 30, name: 'Заработай 8000 монет в боях' }
+  ]
+};
+const QUESTS_TRI_MS = 3 * 3600 * 1000;
+function questDayKey(ts) {
+  const d = new Date(ts);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function emptyQuestCounters() {
+  return { wins: 0, waves: 0, kills: 0, places: 0, upgrades: 0, bosses: 0, coinsEarned: 0, pulls: 0 };
+}
+
+/* ============================================================
+   4) СОХРАНЕНИЯ
+   ============================================================ */
+const SaveManager = {
+  KEY: 'sakadung_save_v1',
+  data: null,
+  defaults() {
+    return {
+      coins: 300,
+      crystals: 60,
+      unlockedUnits: ['rekrut', 'signalmen'],
+      loadout: ['rekrut', 'signalmen'],
+      selectedDifficulty: 'normal',
+      selectedMap: 'backyard',
+      soundOn: true,
+      autoSkip: false,
+      endlessRecord: 0,
+      totalWins: 0,
+      totalLosses: 0,
+      totalKills: 0,
+      codes: [],
+      autoSell: { Common: false, Uncommon: false, Rare: false, Epic: false, Legendary: false, Mythic: false, Godly: false },
+      quests: null
+    };
+  },
+  load() {
+    try {
+      const raw = localStorage.getItem(this.KEY);
+      if (raw) {
+        const d = JSON.parse(raw);
+        this.data = Object.assign(this.defaults(), d);
+        this.data.autoSell = Object.assign({ Common: false, Uncommon: false, Rare: false, Epic: false, Legendary: false, Mythic: false, Godly: false }, d.autoSell || {});
+        return;
+      }
+    } catch (e) {}
+    this.data = this.defaults();
+  },
+  save() { try { localStorage.setItem(this.KEY, JSON.stringify(this.data)); } catch (e) {} },
+  reset() { try { localStorage.removeItem(this.KEY); } catch (e) {} this.data = this.defaults(); this.save(); },
+  isUnlocked(id) { return this.data.unlockedUnits.includes(id); },
+  unlock(id) { if (!this.isUnlocked(id)) { this.data.unlockedUnits.push(id); this.save(); } },
+  addCoins(n) { this.data.coins = Math.max(0, this.data.coins + Math.round(n)); this.save(); refreshTop(); },
+  addCrystals(n) { this.data.crystals = Math.max(0, this.data.crystals + Math.round(n)); this.save(); refreshTop(); },
+  getAutoSell(r) { return !!(this.data.autoSell && this.data.autoSell[r]); },
+  setAutoSell(r, v) { this.data.autoSell[r] = !!v; this.save(); }
+};
+
+const Quests = {
+  ensure() {
+    const now = Date.now();
+    const day = questDayKey(now);
+    const bucket = Math.floor(now / QUESTS_TRI_MS);
+    const q = SaveManager.data.quests;
+    if (!q || typeof q !== 'object' || q.day !== day || q.bucket !== bucket) {
+      const fresh = {
+        day, bucket,
+        counters: emptyQuestCounters(),
+        dailySel: rollQuestIds('daily', 'daily:' + day),
+        triSel: rollQuestIds('tri', 'tri:' + bucket),
+        dailyClaimed: [false, false, false],
+        triClaimed: [false, false, false]
+      };
+      SaveManager.data.quests = fresh;
+      SaveManager.save();
+      return fresh;
+    }
+    if (!q.counters || typeof q.counters !== 'object') q.counters = emptyQuestCounters();
+    return q;
+  },
+  add(type, n) {
+    if (!n) return;
+    const q = this.ensure();
+    if (!(type in q.counters)) q.counters[type] = 0;
+    q.counters[type] += n;
+    SaveManager.save();
+  },
+  claim(scope, idx) {
+    const q = this.ensure();
+    const selected = q[scope + 'Sel'] || [];
+    const claimed = q[scope + 'Claimed'] || [];
+    const qid = selected[idx];
+    const def = QUEST_DEFS[scope].find(d => d.id === qid);
+    if (!def || claimed[idx]) return 0;
+    if ((q.counters[def.type] || 0) < def.target) return 0;
+    claimed[idx] = true;
+    SaveManager.addCrystals(def.reward);
+    return def.reward;
+  }
+};
+function rollQuestIds(scope, seedStr) {
+  const rnd = mulberry32(mapSeed(seedStr));
+  const pool = QUEST_DEFS[scope].map(d => d.id);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+  }
+  return pool.slice(0, 3);
+}
+
+/* ============================================================
+   5) UI: ЭКРАНЫ
+   ============================================================ */
+const SCREENS = ['lobby', 'play', 'gacha', 'shop', 'quests', 'inv', 'index', 'settings', 'game'];
+let currentScreen = 'lobby';
+function show(id) {
+  SCREENS.forEach(s => { const el = document.getElementById('scr-' + s); if (el) el.classList.toggle('on', s === id); });
+  currentScreen = id;
+  document.getElementById('top').style.display = (id === 'game') ? 'none' : 'flex';
+  if (id === 'quests') renderQuests();
+  if (id === 'inv') renderInv();
+  if (id === 'shop') renderShop();
+  if (id === 'gacha') renderGacha();
+  if (id === 'index') renderIndex();
+  if (id === 'settings') renderSettings();
+  if (id === 'play') renderPlay();
+  if (id === 'lobby') renderLobby();
+  refreshTop();
+}
+function refreshTop() {
+  document.getElementById('t-coins').textContent = fmt(SaveManager.data.coins);
+  document.getElementById('t-cr').textContent = fmt(SaveManager.data.crystals);
+}
+let toastT = null;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('on'), 2600);
+}
+function unitAvatarHTML(u, size) {
+  const col = RARITY_COLOR[u.rarity] || '#888';
+  return '<div style="width:' + (size || 40) + 'px;height:' + (size || 40) + 'px;line-height:' + (size || 40) + 'px;font-size:' + Math.round((size || 40) * 0.62) + 'px;border:2px solid ' + col + ';border-radius:10px;background:#0c180c;display:inline-block">' + u.emoji + '</div>';
+}
+function renderLobby() {
+  const d = SaveManager.data;
+  document.getElementById('lobby-stat').textContent =
+    'Побед: ' + (d.totalWins || 0) + ' · Поражений: ' + (d.totalLosses || 0) + ' · Рекорд бесконечного: волна ' + (d.endlessRecord || 0) + ' · Юнитов открыто: ' + d.unlockedUnits.length + '/' + UNITS.length;
+}
+/* --- выбор карты/сложности --- */
+let selDiff = null, selMap = null;
+function renderPlay() {
+  const d = SaveManager.data;
+  selDiff = selDiff || d.selectedDifficulty || 'normal';
+  selMap = selMap || d.selectedMap || 'backyard';
+  if (!MAPS.find(m => m.id === selMap)) selMap = 'backyard';
+  const dg = document.getElementById('diffgrid');
+  dg.innerHTML = '';
+  DIFFICULTIES.forEach(x => {
+    const c = document.createElement('div');
+    c.className = 'card' + (x.id === selDiff ? ' r-legendary' : '');
+    c.style.borderColor = x.id === selDiff ? RARITY_COLOR.Legendary : '#555';
+    c.innerHTML = '<div class="em">⚔️</div><div class="nm">' + x.name + '</div><div class="ds">Волн: ' + (x.endless ? '∞' : x.waves) + '<br>Старт: ' + x.startMoney + '🪙<br>Награда: ' + x.winCoins + '🪙</div>';
+    c.onclick = () => { selDiff = x.id; renderPlay(); };
+    dg.appendChild(c);
+  });
+  const mg = document.getElementById('mapgrid');
+  mg.innerHTML = '';
+  MAPS.forEach(m => {
+    const c = document.createElement('div');
+    c.className = 'card' + (m.id === selMap ? ' r-legendary' : '');
+    c.style.borderColor = m.id === selMap ? RARITY_COLOR.Legendary : '#555';
+    c.innerHTML = '<div class="em">' + (m.big || '🗺️') + '</div><div class="nm">' + m.name + '</div><div class="ds">' + (m.lore || '') + '</div>';
+    c.onclick = () => { selMap = m.id; renderPlay(); };
+    mg.appendChild(c);
+  });
+}
+
+/* ============================================================
+   6) ГАЧА
+   ============================================================ */
+let selBox = 'common', gachaQ = [], spinning = false, lastPulls = [];
+function stockBucket() { return Math.floor(Date.now() / STOCK_PERIOD_MS); }
+function renderGacha() {
+  const box = GACHA_BOXES.find(b => b.id === selBox) || GACHA_BOXES[0];
+  selBox = box.id;
+  document.getElementById('gcard').innerHTML =
+    '<div style="font-size:13px;color:#9dbf9d">Ящик: <b style="color:' + RARITY_COLOR.Legendary + '">' + box.name + '</b></div>' +
+    '<div style="margin:6px 0">' + GACHA_BOXES.map(b => '<button class="btn sm' + (b.id === selBox ? ' gold' : '') + '" data-box="' + b.id + '" style="width:auto;margin:2px">' + b.name + '</button>').join('') + '</div>' +
+    '<div style="font-size:11px;color:#8aa88a;margin-top:6px">' + Object.keys(box.rates).map(r => RARITY_RU[r] + ' ' + fmtChance(box.rates[r]) + '%').join(' · ') + '</div>';
+  const gc = document.getElementById('gcard');
+  gc.querySelectorAll('[data-box]').forEach(b => {
+    b.onclick = () => { selBox = b.getAttribute('data-box'); renderGacha(); };
+  });
+  const bucket = stockBucket();
+  const stock = gachaStock(selBox, bucket);
+  const left = STOCK_PERIOD_MS - (Date.now() % STOCK_PERIOD_MS);
+  document.getElementById('gstock').innerHTML =
+    '⏳ Сток (обновление ' + fmtMM(left) + '): ' + stock.map(u =>
+      '<span style="border:1px solid ' + (RARITY_COLOR[u.rarity]) + ';border-radius:6px;padding:2px 6px;margin:2px;display:inline-block">' + u.emoji + ' ' + esc(u.name) + (SaveManager.isUnlocked(u.id) ? '' : ' ❓') + '</span>').join(' ');
+  const asDiv = document.getElementById('g-autosells');
+  if (asDiv) {
+    asDiv.innerHTML = '♻️ Авто-продажа дубликатов: ' + RARITY_ORDER.filter(r => r !== 'Ultimate').map(r =>
+      '<label style="margin:0 6px;font-size:12px;color:#cfe8cf"><input type="checkbox" data-r="' + r + '" ' + (SaveManager.getAutoSell(r) ? 'checked' : '') + '> ' + RARITY_RU[r] + '</label>').join('');
+    asDiv.querySelectorAll('input').forEach(inp => {
+      inp.onchange = () => { SaveManager.setAutoSell(inp.dataset.r, inp.checked); };
+    });
+  }
+  document.getElementById('g-pull1').textContent = '📦 Призыв ×1 — ' + box.cost1 + ' 🪙';
+  document.getElementById('g-pull10').textContent = '📦📦 Призыв ×10 — ' + box.cost10 + ' 🪙';
+}
+function rollRarity(box) {
+  const entries = Object.keys(box.rates);
+  const total = entries.reduce((s, r) => s + box.rates[r], 0);
+  let r = Math.random() * total;
+  for (const rar of entries) { r -= box.rates[rar]; if (r <= 0) return rar; }
+  return entries[0];
+}
+function pullUnits(box, n) {
+  const bucket = stockBucket();
+  const stock = gachaStock(box.id, bucket);
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const rar = rollRarity(box);
+    let pool = stock.filter(u => u.rarity === rar);
+    if (!pool.length) pool = UNITS.filter(u => u.rarity === rar);
+    if (!pool.length) pool = [UNITS[0]];
+    out.push(pool[Math.floor(Math.random() * pool.length)]);
+  }
+  return out;
+}
+function grantUnit(u) {
+  const isNew = !SaveManager.isUnlocked(u.id);
+  let coins = 0, note = '';
+  if (isNew && SaveManager.getAutoSell(u.rarity) && (u.rarity === 'Common' || u.rarity === 'Uncommon')) {
+    coins = Math.round(RARITY_COST[u.rarity] * 0.5);
+    note = 'авто-продан (+' + coins + '🪙)';
+  } else if (isNew) {
+    SaveManager.unlock(u.id);
+    note = 'НОВЫЙ ЮНИТ!';
+  } else {
+    if (SaveManager.getAutoSell(u.rarity)) { coins = RARITY_DUP[u.rarity]; note = 'дубликат → ' + coins + '🪙'; }
+    else note = 'дубликат (+' + RARITY_DUP[u.rarity] + '🪙 за продажу в инвентаре)';
+    coins = RARITY_DUP[u.rarity];
+  }
+  if (coins) SaveManager.addCoins(coins);
+  return { isNew, coins, note };
+}
+function doPull(n) {
+  if (spinning) return;
+  const box = GACHA_BOXES.find(b => b.id === selBox);
+  const cost = n === 10 ? box.cost10 : box.cost1 * n;
+  if (SaveManager.data.coins < cost) { Sound.error(); toast('Не хватает монет! Нужно ' + cost + '🪙'); return; }
+  SaveManager.addCoins(-cost);
+  Quests.add('pulls', n);
+  lastPulls = pullUnits(box, n);
+  spinning = true;
+  nextReveal(0);
+}
+function nextReveal(i) {
+  const reel = document.getElementById('reel');
+  const card = document.getElementById('gcard');
+  if (i >= lastPulls.length) {
+    spinning = false;
+    renderGacha(); refreshTop();
+    card.innerHTML = '<div style="color:#7fffa0;font-weight:700">🎉 Призыв завершён! (' + lastPulls.length + ')</div>' +
+      '<div style="font-size:14px;margin-top:6px">' + lastPulls.map(u => '<span style="color:' + RARITY_COLOR[u.rarity] + '">' + u.emoji + '</span>').join(' ') + '</div>' +
+      '<button class="btn sm" id="g-again" style="margin-top:8px">🔁 ЕЩЁ РАЗ</button>';
+    const b = document.getElementById('g-again');
+    if (b) b.onclick = () => doPull(lastPulls.length);
+    return;
+  }
+  const u = lastPulls[i];
+  let ticks = 0;
+  Sound.gacha();
+  const iv = setInterval(() => {
+    reel.textContent = UNITS[Math.floor(Math.random() * UNITS.length)].emoji;
+    ticks++;
+    if (ticks === 12) { clearInterval(iv); iv = setInterval(slowTick, 120); }
+  }, 45);
+  const slowTick = () => {
+    reel.textContent = UNITS[Math.floor(Math.random() * UNITS.length)].emoji;
+    ticks++;
+    if (ticks === 20) { clearInterval(iv); iv = setInterval(slowerTick, 240); }
+  };
+  const slowerTick = () => {
+    reel.textContent = UNITS[Math.floor(Math.random() * UNITS.length)].emoji;
+    ticks++;
+    if (ticks >= 26) {
+      clearInterval(iv);
+      reel.textContent = u.emoji;
+      const col = RARITY_COLOR[u.rarity];
+      const res = grantUnit(u);
+      if (['Legendary', 'Mythic', 'Godly', 'Ultimate'].includes(u.rarity)) Sound.gachaWin(); else Sound.crate();
+      card.innerHTML = '<div class="big">' + u.emoji + '</div>' +
+        '<div class="nm" style="color:' + col + ';font-weight:800;font-size:15px">' + esc(u.name) + '</div>' +
+        '<div class="rn" style="color:' + col + '">' + RARITY_RU[u.rarity] + ' · шанс ' + fmtChance(u.dropChance) + '%</div>' +
+        '<div style="font-size:11px;color:' + (res.isNew ? '#7fffa0' : '#ffd76a') + ';margin-top:4px">' + (res.isNew ? '🎉 ' : '') + esc(res.note) + '</div>' +
+        '<div style="font-size:10px;color:#8aa88a;margin-top:4px">' + esc(u.desc) + '</div>' +
+        '<button class="btn sm" id="g-next" style="margin-top:8px">' + (i + 1 < lastPulls.length ? 'ДАЛЕЕ (' + (i + 1) + '/' + lastPulls.length + ')' : 'ГОТОВО') + '</button>';
+      document.getElementById('g-next').onclick = () => nextReveal(i + 1);
+      refreshTop();
+    }
+  };
+}
+
+/* ============================================================
+   7) МАГАЗИН КРЕЙТОВ
+   ============================================================ */
+function renderShop() {
+  const g = document.getElementById('shopgrid');
+  g.innerHTML = '';
+  SHOP_CRATES.forEach(c => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.borderColor = c.color;
+    card.innerHTML = '<div class="em" style="text-shadow:0 0 14px ' + c.color + '">' + c.emoji + '</div>' +
+      '<div class="nm" style="color:' + c.color + '">' + esc(c.name) + '</div>' +
+      '<div class="ds">' + esc(c.desc) + '</div>' +
+      '<div class="pr">💎 ' + c.cost + '</div>';
+    const b = document.createElement('button');
+    b.className = 'btn sm gold';
+    b.style.marginTop = '6px';
+    b.textContent = 'КУПИТЬ КРЕЙТ';
+    b.onclick = () => buyCrate(c);
+    card.appendChild(b);
+    g.appendChild(card);
+  });
+}
+function buyCrate(c) {
+  if (SaveManager.data.crystals < c.cost) { Sound.error(); toast('Не хватает кристаллов 💎 (зарабатывай в квестах и боях)'); return; }
+  SaveManager.addCrystals(-c.cost);
+  const pool = c.units.map(id => unitById(id)).filter(Boolean);
+  const wts = c.weights || pool.map(() => 1);
+  const total = wts.reduce((s, w) => s + w, 0) || 1;
+  let r = Math.random() * total, unit = pool[0];
+  for (let i = 0; i < pool.length; i++) { r -= (wts[i] || 1); if (r <= 0) { unit = pool[i]; break; } }
+  const isNew = !SaveManager.isUnlocked(unit.id);
+  let msg;
+  if (isNew) { SaveManager.unlock(unit.id); msg = '🎉 НОВЫЙ ЮНИТ: ' + unit.emoji + ' ' + unit.name + '!'; Sound.gachaWin(); }
+  else { const coins = RARITY_DUP[unit.rarity]; SaveManager.addCoins(coins); msg = '⭐ Дубликат: ' + unit.emoji + ' ' + unit.name + ' → +' + coins + '🪙'; Sound.crate(); }
+  toast(msg);
+  refreshTop();
+}
+
+/* ============================================================
+   8) КВЕСТЫ
+   ============================================================ */
+function renderQuests() {
+  const q = Quests.ensure();
+  document.getElementById('q-date').textContent = 'Ежедневные обновляются в 00:00, tri-квесты — каждые 3 часа · счётчики: ' +
+    'побед ' + (q.counters.wins || 0) + ', волн ' + (q.counters.waves || 0) + ', яблок ' + (q.counters.kills || 0);
+  const list = document.getElementById('qlist');
+  list.innerHTML = '';
+  [['daily', '📅 ЕЖЕДНЕВНЫЕ'], ['tri', '⏳ КАЖДЫЕ 3 ЧАСА']].forEach(([scope, title]) => {
+    const h = document.createElement('h2');
+    h.textContent = title; h.style.textAlign = 'left'; h.style.maxWidth = '520px'; h.style.margin = '14px auto 4px';
+    list.appendChild(h);
+    const sel = q[scope + 'Sel'] || [];
+    sel.forEach((qid, idx) => {
+      const def = QUEST_DEFS[scope].find(d => d.id === qid);
+      if (!def) return;
+      const prog = Math.min(q.counters[def.type] || 0, def.target);
+      const claimed = (q[scope + 'Claimed'] || [])[idx];
+      const done = prog >= def.target;
+      const card = document.createElement('div');
+      card.className = 'qcard';
+      card.innerHTML = '<div style="flex:1"><b>' + esc(def.name) + '</b>' +
+        '<div style="font-size:12px;color:#9dbf9d">' + prog + ' / ' + def.target + '</div>' +
+        '<div class="bar"><i style="width:' + Math.round(prog / def.target * 100) + '%"></i></div></div>';
+      const b = document.createElement('button');
+      b.className = 'btn sm ' + (claimed ? 'gray' : done ? 'gold' : 'gray');
+      b.textContent = claimed ? '✅ ЗАБРАНО' : '🎁 ' + def.reward + '💎';
+      b.disabled = claimed || !done;
+      b.onclick = () => {
+        const rw = Quests.claim(scope, idx);
+        if (rw) { Sound.quest(); toast('Квест выполнен! +' + rw + '💎'); }
+        renderQuests(); refreshTop();
+      };
+      card.appendChild(b);
+      list.appendChild(card);
+    });
+  });
+}
+
+/* ============================================================
+   9) ИНВЕНТАРЬ + ОТРЯД + ИНДЕКС
+   ============================================================ */
+function renderInv() {
+  const sq = document.getElementById('squad');
+  sq.innerHTML = '';
+  for (let i = 0; i < 5; i++) {
+    const id = SaveManager.data.loadout[i];
+    const s = document.createElement('div');
+    s.className = 'slot' + (id ? ' filled' : '');
+    const u = id ? unitById(id) : null;
+    s.innerHTML = (u ? u.emoji : '➕') + (u ? '<span class="x">✖</span>' : '');
+    s.title = u ? u.name + ' — убрать из отряда' : 'Пустой слот';
+    s.onclick = () => {
+      if (id) { SaveManager.data.loadout[i] = null; SaveManager.save(); renderInv(); }
+    };
+    sq.appendChild(s);
+  }
+  const q = (document.getElementById('inv-search').value || '').toLowerCase();
+  const g = document.getElementById('invgrid');
+  g.innerHTML = '';
+  UNITS.filter(u => SaveManager.isUnlocked(u.id))
+    .filter(u => !q || u.name.toLowerCase().includes(q) || RARITY_RU[u.rarity].toLowerCase().includes(q))
+    .forEach(u => {
+      const inSquad = SaveManager.data.loadout.includes(u.id);
+      const c = document.createElement('div');
+      c.className = 'card r-' + u.rarity.toLowerCase() + (inSquad ? ' r-legendary' : '');
+      c.innerHTML = '<div class="em">' + u.emoji + '</div><div class="nm" style="color:' + RARITY_COLOR[u.rarity] + '">' + esc(u.name) + '</div>' +
+        '<div class="ds">⚔' + u.stats.dmg + ' · 🎯' + u.stats.range + ' · ⏱' + u.stats.fireRate + '/с · ❤' + u.stats.hp + '</div>' +
+        '<div class="pr">' + (inSquad ? '✅ В ОТРЯДЕ' : '➕ В ОТРЯД') + '</div>';
+      c.onclick = () => {
+        if (inSquad) { toast('Уже в отряде — убери из слота выше'); return; }
+        const free = SaveManager.data.loadout.findIndex(x => !x);
+        if (free < 0) { Sound.error(); toast('Отряд полон (5 слотов)!'); return; }
+        SaveManager.data.loadout[free] = u.id;
+        SaveManager.save(); Sound.build(); renderInv();
+      };
+      g.appendChild(c);
+    });
+  if (!g.children.length) g.innerHTML = '<div class="sub">Ничего не найдено. Открывай юнитов в Гача-Призыве!</div>';
+}
+function renderIndex() {
+  const g = document.getElementById('indexgrid');
+  g.innerHTML = '';
+  UNITS.forEach(u => {
+    const owned = SaveManager.isUnlocked(u.id);
+    const c = document.createElement('div');
+    c.className = 'card r-' + u.rarity.toLowerCase() + (owned ? '' : ' locked');
+    c.innerHTML = '<div class="em">' + (owned ? u.emoji : '❓') + '</div>' +
+      '<div class="nm" style="color:' + RARITY_COLOR[u.rarity] + '">' + (owned ? esc(u.name) : '???</div><div class="ds">Открой в гаче или крейтах') + '</div>' +
+      '<div class="ds">' + (owned ? esc(u.desc) : '') + '</div>' +
+      '<div class="cnt">' + RARITY_RU[u.rarity] + ' · ' + fmtChance(u.dropChance) + '%</div>';
+    g.appendChild(c);
+  });
+}
+function renderSettings() {
+  document.getElementById('s-sound').checked = !!SaveManager.data.soundOn;
+  document.getElementById('s-autoskip').checked = !!SaveManager.data.autoSkip;
+}
+/* ============================================================
+   8) ВОЛНЫ: ПРАВИЛА И ПУТИ
+   ============================================================ */
+const WAVE_RULES = [
+  { w: 3, mod: 5, id: 'baby', hp: 0.7, spd: 1.7, rew: 0.8 },
+  { w: 4, mod: 8, id: 'pacifier', hp: 0.6, spd: 1.5, rew: 0.7 },
+  { w: 5, mod: 7, id: 'yellow', hp: 3.2, spd: 0.7, rew: 2.5 },
+  { w: 7, mod: 9, id: 'doctor', hp: 1.6, spd: 0.9, rew: 1.8 },
+  { w: 8, mod: 10, id: 'hybrid', hp: 2.6, spd: 0.7, rew: 2.6 },
+  { w: 9, mod: 11, id: 'helmet', hp: 1.3, spd: 1.4, rew: 1.5 },
+  { w: 10, mod: 12, id: 'balloon', hp: 1.6, spd: 1.2, rew: 1.7 },
+  { w: 11, mod: 9, id: 'pogo', hp: 1.1, spd: 0.9, rew: 1.9 },
+  { w: 12, mod: 14, id: 'partisan', hp: 2.1, spd: 0.85, rew: 2.2 },
+  { w: 14, mod: 13, id: 'spider', hp: 3.7, spd: 0.85, rew: 2.8 }
+];
+const BOSS_POOL = ['ram', 'bigspider', 'scarface'];
+
+function tilePx(t) { return (t + 0.5) * TILE; }
+function segDist(px, py, ax, ay, bx, by) {
+  const dx = bx - ax, dy = by - ay;
+  const l2 = dx * dx + dy * dy;
+  let t = l2 ? ((px - ax) * dx + (py - ay) * dy) / l2 : 0;
+  t = clamp(t, 0, 1);
+  return Math.hypot(px - (ax + dx * t), py - (ay + dy * t));
+}
+function buildMapData(m) {
+  const path = m.waypoints.map(w => ({ x: tilePx(w[0]), y: tilePx(w[1]) }));
+  const blocked = new Set();
+  for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
+    const x = tilePx(c), y = tilePx(r);
+    for (let i = 0; i < path.length - 1; i++) {
+      if (segDist(x, y, path[i].x, path[i].y, path[i + 1].x, path[i + 1].y) < 27) { blocked.add(c + ',' + r); break; }
+    }
+  }
+  const rnd = mulberry32(mapSeed(m.id + ':decor'));
+  const decor = [];
+  for (let k = 0; k < 26; k++) {
+    const c = Math.floor(rnd() * COLS), r = Math.floor(rnd() * ROWS);
+    if (blocked.has(c + ',' + r)) continue;
+    decor.push({ x: tilePx(c) + (rnd() - 0.5) * 14, y: tilePx(r) + (rnd() - 0.5) * 14, e: m.decor[k % m.decor.length], s: 13 + rnd() * 9 });
+  }
+  return { path, blocked, decor };
+}
+
+/* ============================================================
+   9) ВРАГИ
+   ============================================================ */
+class Enemy {
+  constructor(g, def, hp, spd, rew) {
+    this.g = g; this.def = def; this.maxHp = hp; this.hp = hp;
+    this.baseSpd = spd * (def.speed || 1) * 30; this.reward = rew;
+    const p = g.path[0];
+    this.x = p.x + (Math.random() - 0.5) * 20; this.y = p.y + (Math.random() - 0.5) * 20;
+    this.wp = 0; this.reachedEnd = false;
+    this.slowT = 0; this.slowF = 1; this.stunT = 0; this.flash = 0;
+    this.shieldMax = def.shield || 0; this.shield = this.shieldMax; this.shieldRegen = def.shieldRegen || 0;
+    this.armorPct = def.armorPct || 0;
+    this.stealT = def.stealEvery || 0; this.laserT = def.laserEvery || 0; this.summonT = def.summonsEvery || 0;
+    this.t = Math.random() * 6.28; this.size = def.boss ? 17 : 12;
+  }
+  get camo() { return !!this.def.camo && (!this.def.camoWave || this.g.wave >= this.def.camoWave); }
+  takeDamage(d, airHit) {
+    if (this.hp <= 0) return;
+    if (this.def.fly && !airHit) return;
+    let dmg = d * (1 - this.armorPct);
+    if (this.shield > 0) { const a = Math.min(this.shield, dmg); this.shield -= a; dmg -= a; }
+    this.hp = Math.max(0, this.hp - dmg);
+    this.flash = 0.12;
+  }
+  applySlow(dur, f) {
+    if (this.def.boss) { dur *= 0.5; f = 1 - (1 - f) * 0.35; }
+    this.slowT = Math.max(this.slowT, dur); this.slowF = Math.min(this.slowF, clamp(f, 0.2, 1));
+  }
+  applyStun(d) { this.stunT = Math.max(this.stunT, d); }
+  update(dt) {
+    const def = this.def;
+    this.t += dt; if (this.flash > 0) this.flash -= dt;
+    if (this.shieldRegen > 0 && this.shield < this.shieldMax) this.shield = Math.min(this.shieldMax, this.shield + this.shieldRegen * dt);
+    if (def.regen > 0 && this.hp > 0 && this.hp < this.maxHp) this.hp = Math.min(this.maxHp, this.hp + def.regen * dt);
+    if (def.healR) {
+      for (const e of this.g.enemies) {
+        if (e !== this && e.hp > 0 && e.hp < e.maxHp && dist(e.x, e.y, this.x, this.y) <= def.healR)
+          e.hp = Math.min(e.maxHp, e.hp + (def.regen || 5) * dt);
+      }
+    }
+    if (def.steal) {
+      this.stealT -= dt;
+      if (this.stealT <= 0) {
+        this.stealT = def.stealEvery;
+        const s = Math.min(def.steal, Math.floor(this.g.money));
+        if (s > 0) { this.g.money -= s; this.g.floaters.push({ x: this.x, y: this.y - 18, text: '-' + s + '\uD83E\uDE99', life: 1, maxLife: 1, color: '#ff8a8a' }); }
+      }
+    }
+    if (def.towerLaser) {
+      this.laserT -= dt;
+      if (this.laserT <= 0) {
+        this.laserT = def.laserEvery;
+        let best = null, bd = 1e9;
+        for (const t of this.g.towers) { const d = dist(t.x, t.y, this.x, this.y); if (d < bd) { bd = d; best = t; } }
+        if (best && bd < 320) {
+          this.g.beams.push({ x1: this.x, y1: this.y, x2: best.x, y2: best.y, life: 0.25, maxLife: 0.25, color: '#e070ff' });
+          best.takeDamage(def.towerLaser);
+        }
+      }
+    }
+    if (def.summonsEvery) {
+      this.summonT -= dt;
+      if (this.summonT <= 0) {
+        this.summonT = def.summonsEvery;
+        const baby = ENEMIES.find(e => e.id === def.summonType) || ENEMIES[1];
+        for (let k = 0; k < 2; k++) {
+          const c = new Enemy(this.g, baby, Math.max(6, this.g.baseHpW * 0.5), this.g.curBaseSpd, baby.reward || 4);
+          c.x = this.x + (Math.random() - 0.5) * 30; c.y = this.y + (Math.random() - 0.5) * 30; c.wp = this.wp;
+          this.g.enemies.push(c);
+        }
+      }
+    }
+    if (this.stunT > 0) { this.stunT -= dt; return; }
+    if (this.slowT > 0) { this.slowT -= dt; if (this.slowT <= 0) this.slowF = 1; }
+    let aura = 1;
+    for (const e of this.g.enemies) {
+      if (e !== this && e.def.speedAura && dist(e.x, e.y, this.x, this.y) <= (e.def.auraR || 80)) aura += e.def.speedAura;
+    }
+    const spd = this.baseSpd * this.slowF * aura;
+    const pts = this.g.path, tgt = pts[this.wp + 1];
+    if (!tgt) { this.reachedEnd = true; return; }
+    const dx = tgt.x - this.x, dy = tgt.y - this.y, d = Math.hypot(dx, dy);
+    const step = spd * dt;
+    if (d <= step) { this.x = tgt.x; this.y = tgt.y; this.wp++; }
+    else { this.x += dx / d * step; this.y += dy / d * step; }
+  }
+}
+
+/* ============================================================
+   10) БАШНИ
+   ============================================================ */
+function unitBuildPrice(u) { return RARITY_COST[u.rarity] || 100; }
+class Tower {
+  constructor(g, unit, col, row) {
+    this.g = g; this.unit = unit; this.col = col; this.row = row;
+    this.x = tilePx(col); this.y = tilePx(row);
+    this.level = 1; this.spent = unitBuildPrice(unit);
+    this.baseDmg = unit.stats.dmg; this.baseRange = unit.stats.range; this.baseRate = unit.stats.fireRate;
+    this.baseMaxHp = unit.stats.hp; this.maxHp = this.baseMaxHp; this.hp = this.maxHp;
+    this.stunT = 0; this.cd = 0; this.shots = 0; this.targetMode = 0; this.kills = 0;
+    this.rateMul = 1; this.dmgMul = 1;
+    this.recalc();
+  }
+  recalc() {
+    const lm = Math.pow(1.25, this.level - 1);
+    this.damage = this.baseDmg * lm;
+    this.range = this.baseRange * Math.pow(1.08, this.level - 1);
+    this.fireRate = Math.max(0.12, this.baseRate * Math.pow(0.9, this.level - 1));
+    const nm = this.baseMaxHp * Math.pow(1.1, this.level - 1);
+    const ratio = this.maxHp > 0 ? this.hp / this.maxHp : 1;
+    this.maxHp = nm; this.hp = Math.min(nm, Math.max(1, nm * ratio));
+    this.upgradeCost = Math.round((HERO_UPGRADE_COST[this.level] || 0) * (RARITY_UPGRADE_MULT[this.unit.rarity] || 1) / 10) * 10;
+    this.cashPerWave = this.unit.cashPerWave ? Math.round(this.unit.cashPerWave * Math.pow(this.unit.cashGrowth || 1.5, this.level - 1)) : 0;
+    this.sellValue = Math.floor(this.spent * SELL_RATIO);
+  }
+  upgrade() {
+    if (this.level >= MAX_LEVEL) return false;
+    this.level++; this.spent += this.upgradeCost; this.recalc(); this.hp = this.maxHp;
+    return true;
+  }
+  takeDamage(d) {
+    this.hp -= d * (1 - (this.unit.armorPct || 0));
+    if (this.hp <= 0) { this.hp = 0; this.dead = true; }
+  }
+  acquire() {
+    let best = null, bv = -1e9;
+    for (const e of this.g.enemies) {
+      if (e.hp <= 0 || e.reachedEnd) continue;
+      if (e.def.fly && !this.unit.air) continue;
+      if (e.camo && !this.unit.camo) continue;
+      const d = dist(e.x, e.y, this.x, this.y);
+      if (d > this.range) continue;
+      let v;
+      const m = TARGET_MODES[this.targetMode].id;
+      if (m === 'first') v = e.wp * 10000 - d;
+      else if (m === 'last') v = -e.wp * 10000 - d;
+      else if (m === 'strong') v = e.hp;
+      else v = -d;
+      if (v > bv) { bv = v; best = e; }
+    }
+    return best;
+  }
+  update(dt) {
+    this.rateMul = 1; this.dmgMul = 1;
+    for (const t of this.g.towers) {
+      if (t === this) continue;
+      if (dist(t.x, t.y, this.x, this.y) <= 70) {
+        if (t.unit.auraAspd) this.rateMul += t.unit.auraAspd;
+        if (t.unit.auraDmg) this.dmgMul += t.unit.auraDmg;
+      }
+    }
+    for (const e of this.g.enemies) {
+      if (e.def.slowAura && dist(e.x, e.y, this.x, this.y) <= (e.def.auraR || 95)) { this.rateMul *= (1 - (e.def.slowPct || 0.4)); break; }
+    }
+    if (this.stunT > 0) { this.stunT -= dt; return; }
+    if (this.unit.repair) this.g.baseHp = Math.min(this.g.baseMaxHp, this.g.baseHp + this.unit.repair * Math.pow(1.25, this.level - 1) * dt);
+    if (this.unit.atk === 'cash') return;
+    this.cd -= dt;
+    if (this.cd > 0) return;
+    const tgt = this.acquire();
+    if (!tgt) { this.cd = 0; return; }
+    this.cd = 1 / (this.fireRate * this.rateMul);
+    this.fire(tgt);
+  }
+  fire(tgt) {
+    const g = this.g, u = this.unit, dmg = this.damage * this.dmgMul;
+    if (u.atk === 'ring') {
+      g.pulses.push({ x: this.x, y: this.y, r: 0, maxR: this.range, life: 0.45, maxLife: 0.45, color: '120,200,255' });
+      for (const e of g.enemies) {
+        if (e.hp <= 0 || e.reachedEnd) continue;
+        if (dist(e.x, e.y, this.x, this.y) > this.range) continue;
+        e.takeDamage(dmg, u.air);
+        if (u.slowOnHit) e.applySlow(2, 1 - u.slowOnHit);
+      }
+      Sound.hit();
+      return;
+    }
+    if (u.atk === 'laser') {
+      g.beams.push({ x1: this.x, y1: this.y, x2: tgt.x, y2: tgt.y, life: 0.18, maxLife: 0.18, color: '#ffd76a' });
+      const ax = this.x, ay = this.y, bx = tgt.x, by = tgt.y;
+      for (const e of g.enemies) {
+        if (e.hp <= 0 || e.reachedEnd) continue;
+        if (e.def.fly && !u.air) continue;
+        if (e.camo && !u.camo) continue;
+        if (segDist(e.x, e.y, ax, ay, bx, by) < 22 && dist(e.x, e.y, ax, ay) <= this.range + 20) e.takeDamage(dmg, u.air);
+      }
+      Sound.shoot();
+      return;
+    }
+    if (u.atk === 'spawner') {
+      const near = g.enemies.filter(e => e.hp > 0 && !e.reachedEnd && dist(e.x, e.y, this.x, this.y) <= this.range)
+        .sort((a, b) => dist(a.x, a.y, this.x, this.y) - dist(b.x, b.y, this.x, this.y)).slice(0, 2);
+      for (const e of near) {
+        g.projectiles.push({ g, x: this.x, y: this.y - 10, tgt: e, spd: 300, dmg: dmg * 0.6, air: true, from: this, emoji: '\uD83D\uDC68\u200D\u2708\uFE0F', size: 13, delay: 0 });
+      }
+      Sound.shoot();
+      return;
+    }
+    const n = u.burst || 1;
+    for (let i = 0; i < n; i++) {
+      g.projectiles.push({
+        g, x: this.x, y: this.y - 8, tgt, spd: 430, dmg, air: !!u.air, from: this,
+        splash: u.atk === 'splash' ? (u.splashRadius || 50) * Math.pow(1.08, this.level - 1) : 0,
+        emoji: u.atk === 'splash' ? '\uD83C\uDF5E' : '', color: COLORS.projectile, size: u.atk === 'splash' ? 12 : 6, delay: i * 0.13
+      });
+    }
+    Sound.shoot();
+  }
+}
+
+/* ============================================================
+   11) МЕНЕДЖЕР ВОЛН
+   ============================================================ */
+class WaveManager {
+  constructor(g) { this.g = g; this.queue = []; this.timer = 0; this.active = false; this.total = 0; this.spawned = 0; }
+  buildQueue(w) {
+    const diff = this.g.diff;
+    const baseHp = (20 + w * 13 + Math.pow(Math.max(0, w - 10), 1.9) * 2.4) * diff.enemyHpMul;
+    const baseSpd = (1.05 + Math.min(w * 0.03, 0.7)) * diff.enemySpeedMul;
+    const baseRew = 9 + w * 2;
+    const byId = id => ENEMIES.find(e => e.id === id);
+    const rules = WAVE_RULES.map(r => ({ w: r.w, mod: r.mod, hp: r.hp, spd: r.spd, rew: r.rew, d: byId(r.id) }));
+    const isBoss = w % 5 === 0;
+    const count = Math.min(Math.round((6 + w * 2) * (isBoss ? 0.75 : 1)), 52);
+    const q = [];
+    for (let i = 0; i < count; i++) {
+      let def = byId('apple'), hp = baseHp, spd = baseSpd, rew = baseRew;
+      for (const r of rules) {
+        if (w >= r.w && i % r.mod === 0) { def = r.d; hp = baseHp * r.hp; spd = baseSpd * r.spd; rew = Math.round(baseRew * r.rew); }
+      }
+      q.push({ def, hp, spd, rew });
+    }
+    if (isBoss) {
+      const bd = byId(BOSS_POOL[(Math.floor(w / 5) - 1) % BOSS_POOL.length]);
+      q.push({ def: bd, hp: baseHp * (6 + w * 0.22), spd: baseSpd * 0.5, rew: 80 + w * 12 });
+    }
+    const isFinal = !diff.endless && w === diff.waves;
+    if (isFinal || (diff.endless && w % 10 === 0)) {
+      const gd = byId('gapple');
+      q.push({ def: gd, hp: baseHp * (9 + w * 0.35), spd: baseSpd * 0.4, rew: 300 + w * 20 });
+    }
+    this.g.baseHpW = baseHp; this.g.curBaseSpd = baseSpd;
+    return q;
+  }
+  start(w) {
+    this.queue = this.buildQueue(w);
+    this.total = this.queue.length; this.spawned = 0; this.timer = 0; this.active = true;
+  }
+  update(dt) {
+    if (!this.active || this.queue.length === 0) return;
+    this.timer += dt;
+    if (this.timer < 0.55) return;
+    this.timer = 0;
+    const d = this.queue.shift();
+    const e = new Enemy(this.g, d.def, d.hp, d.spd, d.rew);
+    this.g.enemies.push(e);
+    this.spawned++;
+  }
+  get done() { return this.active && this.queue.length === 0; }
+}
+
+/* ============================================================
+   12) ИГРА
+   ============================================================ */
+const gameCv = document.getElementById('cv'), gctx = gameCv.getContext('2d');
+let G = null, lastT = 0, rafOn = false, bannerTO = null;
+function banner(text, ms) {
+  const b = document.getElementById('banner');
+  b.innerHTML = text; b.classList.add('on');
+  clearTimeout(bannerTO);
+  bannerTO = setTimeout(() => b.classList.remove('on'), ms || 1600);
+}
+function juiceBurst(g, x, y, big) {
+  const n = big ? 16 : 9;
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * 6.28, s = 40 + Math.random() * (big ? 160 : 100);
+    g.juice.push({
+      x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 40,
+      life: 0.5 + Math.random() * 0.5, maxLife: 1,
+      color: Math.random() < 0.6 ? '#2e4a1e' : '#a8c86a',
+      size: 2 + Math.random() * (big ? 4 : 3), shard: Math.random() < 0.3, rot: Math.random() * 6.28
+    });
+  }
+}
+function startGame() {
+  const loadout = (SaveManager.data.loadout || []).filter(id => SaveManager.isUnlocked(id) && UNITS.find(u => u.id === id));
+  if (!loadout.length) { Sound.error(); toast('Сначала собери БОЕВОЙ ОТРЯД в Инвентаре!'); show('inv'); return; }
+  const diff = DIFFICULTIES.find(d => d.id === selDiff) || DIFFICULTIES[1];
+  let mapDef = MAPS.find(m => m.id === selMap);
+  if (!mapDef) { mapDef = MAPS[0]; selMap = mapDef.id; }
+  SaveManager.data.selectedDifficulty = diff.id; SaveManager.data.selectedMap = mapDef.id; SaveManager.save();
+  const md = buildMapData(mapDef);
+  G = {
+    diff, map: mapDef, loadout, path: md.path, blocked: md.blocked, decor: md.decor,
+    money: diff.startMoney, baseHp: BASE_MAX_HP, baseMaxHp: BASE_MAX_HP,
+    wave: 0, enemies: [], towers: [], projectiles: [], pulses: [], beams: [], explosions: [], floaters: [], juice: [],
+    selectedBuild: null, selectedTower: null, speed: 1, paused: false, over: false,
+    autoSkip: !!SaveManager.data.autoSkip,
+    countdown: true, cdTimer: 8, baseHpW: 20, curBaseSpd: 1.05,
+    kills: 0, waveKills: 0, farmCash: 0,
+    hover: { x: -1, y: -1, on: false },
+    wm: null
+  };
+  G.wm = new WaveManager(G);
+  show('game');
+  document.getElementById('b-speed').textContent = 'x1';
+  document.getElementById('b-auto').classList.toggle('tgl', G.autoSkip);
+  updateHUD(); renderPanel();
+  banner('\uD83C\uDF4F ' + mapDef.name + '<div style="font-size:14px;color:#9dbf9d">' + (mapDef.lore || '') + '</div>', 2600);
+  Sound.waveStart();
+  if (!rafOn) { rafOn = true; lastT = performance.now(); requestAnimationFrame(loop); }
+}
+function beginWave() {
+  G.countdown = false;
+  G.wave++;
+  G.wm.start(G.wave);
+  const isBoss = G.wave % 5 === 0;
+  const isFinal = (!G.diff.endless && G.wave === G.diff.waves) || (G.diff.endless && G.wave % 10 === 0);
+  banner('ВОЛНА ' + G.wave + (isFinal ? ' \u2014 \uD83D\uDC41\uFE0F G-APPLE!' : (isBoss ? ' \u2014 \u26A0 БОСС!' : '')), 1800);
+  Sound.waveStart();
+  updateHUD();
+}
+function towerLimitLeft(unit) {
+  const placed = G.towers.filter(t => t.unit.id === unit.id).length;
+  return (unit.limit || 99) - placed;
+}
+function moneyBonusSum() {
+  let s = 0;
+  for (const t of G.towers) s += (t.unit.passive && t.unit.passive.moneyBonus) || 0;
+  return s;
+}
+function dmgBonusSum() {
+  let s = 0;
+  for (const t of G.towers) s += (t.unit.passive && t.unit.passive.dmgBonus) || 0;
+  return s;
+}
+function aoeDamage(x, y, r, dmg, air, except) {
+  for (const e of G.enemies) {
+    if (e === except || e.hp <= 0 || e.reachedEnd) continue;
+    if (dist(e.x, e.y, x, y) <= r) e.takeDamage(dmg, air);
+  }
+}
+function projHit(p) {
+  const t = p.tgt;
+  if (!t || t.hp <= 0) return;
+  let dmg = p.dmg * (p.from ? p.from.dmgMul : 1) * (1 + dmgBonusSum());
+  let crit = false;
+  if (p.from && p.from.unit.critChance && Math.random() < p.from.unit.critChance) { dmg *= p.from.unit.critMul; crit = true; }
+  t.takeDamage(dmg, p.air);
+  if (crit) G.floaters.push({ x: t.x, y: t.y - 18, text: 'КРИТ!', life: 0.7, maxLife: 0.7, color: '#ffd76a' });
+  if (p.from) {
+    p.from.shots++;
+    if (p.from.unit.stunEvery && p.from.shots % p.from.unit.stunEvery === 0) { t.applyStun(p.from.unit.stunDur); Sound.stun(); }
+  }
+  if (p.splash) aoeDamage(t.x, t.y, p.splash, dmg * 0.6, p.air, t);
+  else if (p.from && p.from.unit.aoeBurst) aoeDamage(t.x, t.y, p.from.unit.aoeRadius || 80, dmg * 0.5, p.air, t);
+  juiceBurst(G, t.x, t.y, false);
+}
+function killEnemy(i) {
+  const e = G.enemies[i];
+  const reward = Math.round(e.reward * (G.diff.rewardMul || 1) * (1 + moneyBonusSum()));
+  G.money += reward;
+  G.kills++; G.waveKills++;
+  Quests.add('kills', 1);
+  Quests.add('coinsEarned', reward);
+  G.floaters.push({ x: e.x, y: e.y - 14, text: '+' + reward, life: 0.8, maxLife: 0.8, color: '#ffd76a' });
+  juiceBurst(G, e.x, e.y, !!e.def.boss);
+  Sound.pop();
+  if (e.def.onDeathStun) {
+    for (const t of G.towers) {
+      if (dist(t.x, t.y, e.x, e.y) <= 90) { t.stunT = Math.max(t.stunT, e.def.onDeathStun); G.explosions.push({ x: t.x, y: t.y, r: 0, maxR: 60, life: 0.4, maxLife: 0.4, rgb: '255,220,120' }); }
+    }
+    Sound.stun();
+  }
+  if (e.def.onDeathSpawn) {
+    const baby = ENEMIES.find(x => x.id === 'baby') || ENEMIES[1];
+    for (let k = 0; k < e.def.onDeathSpawn; k++) {
+      const c = new Enemy(G, baby, Math.max(6, e.maxHp * 0.22), G.curBaseSpd * 1.3, baby.reward);
+      c.x = e.x + (Math.random() - 0.5) * 26; c.y = e.y + (Math.random() - 0.5) * 26; c.wp = e.wp;
+      G.enemies.push(c);
+    }
+  }
+  if (e.def.boss) {
+    Quests.add('bosses', 1);
+    SaveManager.addCrystals(1);
+    G.floaters.push({ x: e.x, y: e.y - 30, text: '\uD83D\uDC8E +1', life: 1.4, maxLife: 1.4, color: '#e070ff' });
+  }
+  G.enemies.splice(i, 1);
+}
+function awardWaveClear() {
+  G.baseHp = Math.min(G.baseMaxHp, G.baseHp + BASE_WAVE_REGEN);
+  const bonus = Math.round((40 + Math.pow(G.wave, 1.7) * 6) * (G.diff.rewardMul || 1));
+  G.money += bonus;
+  Quests.add('waves', 1);
+  Quests.add('coinsEarned', bonus);
+  G.floaters.push({ x: CANVAS_W / 2, y: 40, text: 'Волна ' + G.wave + ' пройдена! +' + bonus + '\uD83E\uDE99', life: 1.6, maxLife: 1.6, color: '#7fffa0' });
+  let farm = 0;
+  for (const t of G.towers) {
+    if (t.cashPerWave) { farm += t.cashPerWave; }
+    t.hp = t.maxHp;
+  }
+  if (farm) {
+    G.money += farm;
+    Quests.add('coinsEarned', farm);
+    G.floaters.push({ x: CANVAS_W / 2, y: 62, text: '\uD83D\uDD27 Фермы: +' + farm + '\uD83E\uDE99', life: 1.6, maxLife: 1.6, color: '#7fe0ff' });
+  }
+  if (G.diff.endless) {
+    const gain = 20 + G.wave + (G.wave % 5 === 0 ? 50 : 0);
+    SaveManager.addCoins(Math.round(gain * (G.diff.coinMul || 1)));
+    G.floaters.push({ x: CANVAS_W / 2, y: 84, text: 'Задание накопления +' + Math.round(gain * (G.diff.coinMul || 1)) + '\uD83E\uDE99', life: 1.6, maxLife: 1.6, color: '#ffd76a' });
+    if (G.wave > (SaveManager.data.endlessRecord || 0)) { SaveManager.data.endlessRecord = G.wave; SaveManager.save(); }
+  }
+  Sound.waveClear();
+  if (!G.diff.endless && G.wave >= G.diff.waves) { finish(true); return; }
+  G.countdown = true;
+  G.cdTimer = G.autoSkip ? 3 : 12;
+  updateHUD();
+}
+function finish(win) {
+  G.over = true;
+  G.wm.active = false;
+  G.countdown = false;
+  let coins = 0;
+  if (win) {
+    coins = G.diff.winCoins || 350;
+    SaveManager.addCoins(Math.round(coins * (G.diff.coinMul || 1)));
+    SaveManager.addCrystals(5);
+    Quests.add('wins', 1);
+    SaveManager.data.totalWins = (SaveManager.data.totalWins || 0) + 1;
+    banner('\uD83C\uDFC6 ПОБЕДА! Сад спасён!', 99999);
+    Sound.victory();
+  } else {
+    SaveManager.data.totalLosses = (SaveManager.data.totalLosses || 0) + 1;
+    if (G.diff.endless && G.wave - 1 > (SaveManager.data.endlessRecord || 0)) { SaveManager.data.endlessRecord = G.wave - 1; }
+    banner('\uD83D\uDE22 ПОРАЖЕНИЕ! Яблоки захватили базу...', 99999);
+    Sound.defeat();
+  }
+  SaveManager.save();
+  renderPanel();
+  updateHUD();
+}
+function update(dt) {
+  if (G.countdown && !G.wm.active) {
+    G.cdTimer -= dt;
+    if (G.cdTimer <= 0) beginWave();
+  }
+  G.wm.update(dt);
+  for (let i = G.enemies.length - 1; i >= 0; i--) {
+    const e = G.enemies[i];
+    e.update(dt);
+    if (e.reachedEnd) {
+      const dmg = Math.ceil(e.hp) * (e.def.leakMul || 1);
+      G.baseHp -= dmg;
+      const bp = G.path[G.path.length - 1];
+      G.floaters.push({ x: bp.x, y: bp.y - 34, text: '-' + dmg + ' HP', life: 1.3, maxLife: 1.3, color: '#ff6666' });
+      G.enemies.splice(i, 1);
+      Sound.loseLife();
+      if (G.baseHp <= 0) { G.baseHp = 0; finish(false); return; }
+      updateHUD();
+      continue;
+    }
+    if (e.hp <= 0) killEnemy(i);
+  }
+  for (const t of G.towers) t.update(dt);
+  for (let i = G.towers.length - 1; i >= 0; i--) {
+    if (G.towers[i].dead) {
+      const t = G.towers[i];
+      G.explosions.push({ x: t.x, y: t.y, r: 0, maxR: 55, life: 0.5, maxLife: 0.5, rgb: '255,120,80' });
+      toast('\uD83D\uDCA5 ' + t.unit.name + ' уничтожен G-Apple!');
+      G.towers.splice(i, 1);
+      if (G.selectedTower === t) { G.selectedTower = null; renderPanel(); }
+    }
+  }
+  for (let i = G.projectiles.length - 1; i >= 0; i--) {
+    const p = G.projectiles[i];
+    if (p.delay > 0) { p.delay -= dt; continue; }
+    if (!p.tgt || p.tgt.hp <= 0 || p.tgt.reachedEnd) { G.projectiles.splice(i, 1); continue; }
+    const dx = p.tgt.x - p.x, dy = p.tgt.y - p.y, d = Math.hypot(dx, dy);
+    const step = p.spd * dt;
+    if (d <= step || d < 12) { projHit(p); G.projectiles.splice(i, 1); continue; }
+    p.x += dx / d * step; p.y += dy / d * step;
+  }
+  for (let i = G.pulses.length - 1; i >= 0; i--) {
+    const pu = G.pulses[i];
+    pu.life -= dt;
+    pu.r = pu.maxR * (1 - Math.max(0, pu.life / pu.maxLife));
+    if (pu.life <= 0) G.pulses.splice(i, 1);
+  }
+  for (let i = G.beams.length - 1; i >= 0; i--) { G.beams[i].life -= dt; if (G.beams[i].life <= 0) G.beams.splice(i, 1); }
+  for (let i = G.explosions.length - 1; i >= 0; i--) {
+    const ex = G.explosions[i];
+    ex.life -= dt;
+    ex.r = ex.maxR * (1 - Math.max(0, ex.life / ex.maxLife));
+    if (ex.life <= 0) G.explosions.splice(i, 1);
+  }
+  for (let i = G.juice.length - 1; i >= 0; i--) {
+    const j = G.juice[i];
+    j.life -= dt;
+    j.vy += 260 * dt;
+    j.x += j.vx * dt; j.y += j.vy * dt;
+    j.rot += dt * 6;
+    if (j.life <= 0) G.juice.splice(i, 1);
+  }
+  for (let i = G.floaters.length - 1; i >= 0; i--) {
+    const f = G.floaters[i];
+    f.life -= dt;
+    f.y -= 14 * dt;
+    if (f.life <= 0) G.floaters.splice(i, 1);
+  }
+  if (G.wm.active && G.wm.done && G.enemies.length === 0 && !G.over) awardWaveClear();
+  updateHUD();
+}
+function updateHUD() {
+  if (!G) return;
+  document.getElementById('h-wave').textContent = G.wave + '/' + (G.diff.endless ? '\u221E' : G.diff.waves);
+  document.getElementById('h-hp').textContent = Math.ceil(G.baseHp);
+  document.getElementById('h-money').textContent = Math.floor(G.money);
+  const bn = document.getElementById('b-next');
+  bn.textContent = G.countdown && !G.wm.active ? '\u25B6 ' + Math.ceil(Math.max(0, G.cdTimer)) + 'С' : '\u25B6 ВОЛНА';
+  bn.disabled = G.wm.active || G.over;
+  bn.style.opacity = bn.disabled ? 0.45 : 1;
+}
+/* --- отрисовка --- */
+function draw() {
+  if (!G) return;
+  const th = G.map.theme;
+  gctx.fillStyle = th.bg;
+  gctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+  gctx.strokeStyle = th.grid;
+  gctx.lineWidth = 1;
+  gctx.beginPath();
+  for (let c = 0; c <= COLS; c++) { gctx.moveTo(c * TILE, 0); gctx.lineTo(c * TILE, CANVAS_H); }
+  for (let r = 0; r <= ROWS; r++) { gctx.moveTo(0, r * TILE); gctx.lineTo(CANVAS_W, r * TILE); }
+  gctx.stroke();
+  gctx.lineJoin = 'round'; gctx.lineCap = 'round';
+  const pts = G.path;
+  gctx.beginPath();
+  gctx.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length; i++) gctx.lineTo(pts[i].x, pts[i].y);
+  gctx.strokeStyle = th.roadEdge; gctx.lineWidth = 38; gctx.stroke();
+  gctx.strokeStyle = th.road; gctx.lineWidth = 30; gctx.stroke();
+  gctx.setLineDash([14, 12]);
+  gctx.strokeStyle = 'rgba(255,255,255,0.10)'; gctx.lineWidth = 3; gctx.stroke();
+  gctx.setLineDash([]);
+  for (const d of G.decor) {
+    gctx.font = d.s + 'px serif';
+    gctx.fillText(d.e, d.x, d.y);
+  }
+  const spawn = pts[0];
+  gctx.font = '20px serif';
+  gctx.fillText('\uD83C\uDF4E', spawn.x - 10, spawn.y + 7);
+  const base = pts[pts.length - 1];
+  gctx.font = '26px serif';
+  gctx.fillText('\uD83C\uDFE1', base.x - 13, base.y + 9);
+  gctx.fillStyle = '#1a0f0f';
+  gctx.fillRect(base.x - 24, base.y - 28, 48, 6);
+  gctx.fillStyle = G.baseHp / G.baseMaxHp > 0.35 ? '#6fdc4f' : '#ff5b5b';
+  gctx.fillRect(base.x - 23, base.y - 27, 46 * Math.max(0, G.baseHp / G.baseMaxHp), 4);
+  if (G.selectedBuild && G.hover.on) {
+    const c = G.hover.cx, r = G.hover.cy;
+    const ok = canPlace(c, r);
+    gctx.fillStyle = ok ? 'rgba(120,255,120,0.18)' : 'rgba(255,90,90,0.18)';
+    gctx.fillRect(c * TILE, r * TILE, TILE, TILE);
+    const u = UNITS.find(x => x.id === G.selectedBuild);
+    if (u && ok) {
+      gctx.beginPath();
+      gctx.arc(tilePx(c), tilePx(r), u.stats.range, 0, 6.28);
+      gctx.fillStyle = COLORS.towerRange; gctx.fill();
+      gctx.strokeStyle = COLORS.towerRangeBorder; gctx.lineWidth = 1.5; gctx.stroke();
+    }
+  }
+  if (G.selectedTower) {
+    const t = G.selectedTower;
+    gctx.beginPath();
+    gctx.arc(t.x, t.y, t.range, 0, 6.28);
+    gctx.fillStyle = COLORS.towerRange; gctx.fill();
+    gctx.strokeStyle = COLORS.towerRangeBorder; gctx.lineWidth = 1.5; gctx.stroke();
+    gctx.strokeStyle = '#fff'; gctx.lineWidth = 2;
+    gctx.strokeRect(t.col * TILE + 2, t.row * TILE + 2, TILE - 4, TILE - 4);
+  }
+  for (const t of G.towers) {
+    gctx.font = '24px serif';
+    gctx.textAlign = 'center';
+    gctx.fillText(t.unit.emoji, t.x, t.y + 9);
+    gctx.textAlign = 'left';
+    gctx.font = '10px sans-serif';
+    gctx.fillStyle = '#ffd76a';
+    gctx.fillText('L' + t.level, t.x - 8, t.y + 22);
+    if (t.stunT > 0) { gctx.font = '13px serif'; gctx.fillText('\uD83D\uDCAB', t.x + 7, t.y - 10); }
+    if (t.hp < t.maxHp) {
+      gctx.fillStyle = '#2a1a1a';
+      gctx.fillRect(t.x - 12, t.y - 17, 24, 4);
+      gctx.fillStyle = '#7fe0ff';
+      gctx.fillRect(t.x - 11, t.y - 16, 22 * Math.max(0, t.hp / t.maxHp), 2);
+    }
+  }
+  for (const e of G.enemies) {
+    const hidden = e.camo && !G.towers.some(t => t.unit.camo && dist(t.x, t.y, e.x, e.y) < t.range + 40);
+    gctx.globalAlpha = hidden ? 0.28 : 1;
+    const y = e.y - (e.def.fly ? 12 : 0);
+    const bob = Math.sin(e.t * 6) * 1.5;
+    gctx.font = (e.size * 1.7) + 'px serif';
+    gctx.textAlign = 'center';
+    gctx.fillText(e.def.emoji, e.x, y + bob + 6);
+    gctx.textAlign = 'left';
+    const w = e.def.boss ? 40 : 26;
+    gctx.fillStyle = COLORS.enemyHpBack;
+    gctx.fillRect(e.x - w / 2, y - 16, w, 4);
+    const pct = e.hp / e.maxHp;
+    gctx.fillStyle = pct > 0.5 ? '#6fdc4f' : (pct > 0.25 ? '#ffd04f' : '#ff5b5b');
+    gctx.fillRect(e.x - w / 2 + 1, y - 15, (w - 2) * pct, 2);
+    if (e.shield > 0) {
+      gctx.fillStyle = '#4fa8ff';
+      gctx.fillRect(e.x - w / 2, y - 20, w * Math.max(0, e.shield / e.shieldMax), 3);
+    }
+    if (e.flash > 0) {
+      gctx.globalAlpha = 0.5;
+      gctx.fillStyle = '#fff';
+      gctx.beginPath(); gctx.arc(e.x, y + bob, e.size, 0, 6.28); gctx.fill();
+    }
+    gctx.globalAlpha = 1;
+  }
+  for (const p of G.projectiles) {
+    if (p.delay > 0) continue;
+    if (p.emoji) { gctx.font = p.size + 'px serif'; gctx.fillText(p.emoji, p.x - p.size / 2, p.y + p.size / 2); }
+    else {
+      gctx.fillStyle = p.color;
+      gctx.beginPath(); gctx.arc(p.x, p.y, p.size, 0, 6.28); gctx.fill();
+    }
+  }
+  for (const pu of G.pulses) {
+    gctx.strokeStyle = 'rgba(' + pu.color + ',' + (0.6 * pu.life / pu.maxLife) + ')';
+    gctx.lineWidth = 3;
+    gctx.beginPath(); gctx.arc(pu.x, pu.y, pu.r, 0, 6.28); gctx.stroke();
+  }
+  for (const b of G.beams) {
+    gctx.strokeStyle = b.color;
+    gctx.globalAlpha = Math.max(0, b.life / b.maxLife);
+    gctx.lineWidth = 4;
+    gctx.beginPath(); gctx.moveTo(b.x1, b.y1); gctx.lineTo(b.x2, b.y2); gctx.stroke();
+    gctx.globalAlpha = 1;
+  }
+  for (const ex of G.explosions) {
+    gctx.fillStyle = 'rgba(' + ex.rgb + ',' + (0.55 * Math.max(0, ex.life / ex.maxLife)) + ')';
+    gctx.beginPath(); gctx.arc(ex.x, ex.y, ex.r, 0, 6.28); gctx.fill();
+  }
+  for (const j of G.juice) {
+    gctx.globalAlpha = Math.max(0, j.life / j.maxLife);
+    gctx.fillStyle = j.color;
+    if (j.shard) {
+      gctx.save();
+      gctx.translate(j.x, j.y); gctx.rotate(j.rot);
+      gctx.fillRect(-j.size, -j.size / 2, j.size * 2, j.size);
+      gctx.restore();
+    } else {
+      gctx.beginPath(); gctx.arc(j.x, j.y, j.size, 0, 6.28); gctx.fill();
+    }
+    gctx.globalAlpha = 1;
+  }
+  gctx.font = '13px sans-serif';
+  gctx.textAlign = 'center';
+  for (const f of G.floaters) {
+    gctx.globalAlpha = Math.max(0, Math.min(1, f.life / 0.6));
+    gctx.fillStyle = f.color;
+    gctx.fillText(f.text, f.x, f.y);
+    gctx.globalAlpha = 1;
+  }
+  gctx.textAlign = 'left';
+  if (G.countdown && !G.wm.active && !G.over) {
+    gctx.font = '16px sans-serif';
+    gctx.fillStyle = 'rgba(255,215,106,0.9)';
+    gctx.textAlign = 'center';
+    gctx.fillText('Следующая волна через ' + Math.ceil(Math.max(0, G.cdTimer)) + 'с...', CANVAS_W / 2, CANVAS_H - 12);
+    gctx.textAlign = 'left';
+  }
+}
+function loop(now) {
+  if (!G) { rafOn = false; return; }
+  const rawDt = Math.min(0.05, (now - lastT) / 1000 || 0);
+  lastT = now;
+  if (!G.paused && !G.over) update(rawDt * G.speed);
+  draw();
+  requestAnimationFrame(loop);
+}
+/* --- панель --- */
+function canPlace(c, r) {
+  if (c < 0 || r < 0 || c >= COLS || r >= ROWS) return false;
+  if (G.blocked.has(c + ',' + r)) return false;
+  if (G.towers.some(t => t.col === c && t.row === r)) return false;
+  const u = UNITS.find(x => x.id === G.selectedBuild);
+  if (!u) return false;
+  if (G.money < unitBuildPrice(u)) return false;
+  if (towerLimitLeft(u) <= 0) return false;
+  return true;
+}
+function renderPanel() {
+  const p = document.getElementById('panel');
+  if (!G) { p.innerHTML = ''; return; }
+  if (G.over) {
+    p.innerHTML = '<div class="row" style="justify-content:center">' +
+      '<button class="btn sm" id="pn-again">\uD83D\uDD01 ЕЩЁ РАЗ</button>' +
+      '<button class="btn sm gold" id="pn-lobby">\uD83C\uDFE0 В ЛОББИ</button></div>';
+    document.getElementById('pn-again').onclick = () => startGame();
+    document.getElementById('pn-lobby').onclick = () => exitGame();
+    return;
+  }
+  if (G.selectedTower) {
+    const t = G.selectedTower, u = t.unit;
+    const tm = TARGET_MODES[t.targetMode];
+    const maxed = t.level >= MAX_LEVEL;
+    p.innerHTML = '<div class="row">' +
+      '<span style="font-size:22px">' + u.emoji + '</span>' +
+      '<b style="color:' + RARITY_COLOR[u.rarity] + '">' + esc(u.name) + ' L' + t.level + '</b>' +
+      '<span>\uD83D\uDEE1 ' + Math.ceil(t.hp) + '/' + Math.round(t.maxHp) + '</span>' +
+      '<span>\u2694\uFE0F ' + Math.round(t.damage) + '</span>' +
+      '<span>\uD83C\uDFAF ' + Math.round(t.range) + '</span>' +
+      '<span>\u23F1 ' + (t.fireRate * t.rateMul).toFixed(2) + '/с</span>' +
+      (t.cashPerWave ? '<span style="color:#7fe0ff">Ферма: +' + t.cashPerWave + '\uD83E\uDE99/волна</span>' : '') +
+      '<span class="sp"></span>' +
+      '<button class="btn sm gold" id="pn-up">' + (maxed ? '\u2B07 MAX' : '\u2B06 УЛУЧШИТЬ — ' + t.upgradeCost + '\uD83E\uDE99') + '</button>' +
+      '<button class="btn sm blue" id="pn-tgt">' + tm.glyph + ' ' + tm.name + '</button>' +
+      '<button class="btn sm" id="pn-sell">\uD83D\uDCB0 ПРОДАТЬ +' + t.sellValue + '\uD83E\uDE99</button>' +
+      '<button class="btn sm gray" id="pn-x">\u2716</button></div>';
+    document.getElementById('pn-up').onclick = () => {
+      if (t.level >= MAX_LEVEL) return;
+      if (G.money < t.upgradeCost) { Sound.error(); toast('Не хватает монет!'); return; }
+      G.money -= t.upgradeCost;
+      t.upgrade();
+      Quests.add('upgrades', 1);
+      Sound.upgrade();
+      updateHUD(); renderPanel();
+    };
+    document.getElementById('pn-tgt').onclick = () => {
+      t.targetMode = (t.targetMode + 1) % TARGET_MODES.length;
+      renderPanel();
+    };
+    document.getElementById('pn-sell').onclick = () => {
+      G.money += t.sellValue;
+      G.towers.splice(G.towers.indexOf(t), 1);
+      G.selectedTower = null;
+      Sound.sell();
+      updateHUD(); renderPanel();
+    };
+    document.getElementById('pn-x').onclick = () => { G.selectedTower = null; renderPanel(); };
+    return;
+  }
+  const cards = G.loadout.map(id => {
+    const u = UNITS.find(x => x.id === id);
+    if (!u) return '';
+    const left = towerLimitLeft(u);
+    const price = unitBuildPrice(u);
+    const off = G.money < price || left <= 0;
+    return '<div class="pc' + (G.selectedBuild === u.id ? '" style="border-color:#ffd76a' : '') + (off ? ' off' : '') + '" data-u="' + u.id + '">' +
+      '<div class="em">' + u.emoji + '</div>' +
+      '<div class="nm">' + esc(u.name) + '</div>' +
+      '<div class="pr">' + price + '\uD83E\uDE99 \u00B7 ' + left + ' ост.</div></div>';
+  }).join('');
+  p.innerHTML = '<div style="margin-bottom:4px;color:#9dbf9d">' +
+    (G.selectedBuild ? 'Куда поставить? (клик по клетке). <b id="pn-cancel" style="cursor:pointer;color:#ffd76a">Отмена</b>' : 'БОЕВОЙ ОТРЯД — выбери защитника:') + '</div>' +
+    '<div class="pgrid">' + cards + '</div>';
+  p.querySelectorAll('[data-u]').forEach(el => {
+    el.onclick = () => {
+      const id = el.getAttribute('data-u');
+      G.selectedBuild = G.selectedBuild === id ? null : id;
+      G.selectedTower = null;
+      renderPanel();
+    };
+  });
+  const cancel = document.getElementById('pn-cancel');
+  if (cancel) cancel.onclick = () => { G.selectedBuild = null; renderPanel(); };
+}
+function exitGame() {
+  G = null;
+  show('lobby');
+}
+/* --- ввод --- */
+function canvasPos(e) {
+  const r = gameCv.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * (CANVAS_W / r.width), y: (e.clientY - r.top) * (CANVAS_H / r.height) };
+}
+gameCv.addEventListener('mousemove', e => {
+  if (!G) return;
+  const p = canvasPos(e);
+  G.hover.x = p.x; G.hover.y = p.y;
+  G.hover.cx = Math.floor(p.x / TILE); G.hover.cy = Math.floor(p.y / TILE);
+  G.hover.on = true;
+});
+gameCv.addEventListener('mouseleave', () => { if (G) G.hover.on = false; });
+gameCv.addEventListener('click', e => {
+  if (!G || G.over) return;
+  const p = canvasPos(e);
+  const c = Math.floor(p.x / TILE), r = Math.floor(p.y / TILE);
+  const t = G.towers.find(t => t.col === c && t.row === r);
+  if (t) {
+    G.selectedTower = t; G.selectedBuild = null;
+    Sound.hit(); renderPanel();
+    return;
+  }
+  if (G.selectedBuild) {
+    const u = UNITS.find(x => x.id === G.selectedBuild);
+    if (!u) return;
+    if (G.blocked.has(c + ',' + r)) { Sound.error(); toast('Нельзя ставить на дорогу!'); return; }
+    if (G.towers.some(x => x.col === c && x.row === r)) { Sound.error(); toast('Клетка занята!'); return; }
+    const price = unitBuildPrice(u);
+    if (G.money < price) { Sound.error(); toast('Не хватает монет!'); return; }
+    if (towerLimitLeft(u) <= 0) { Sound.error(); toast('Достигнут лимит этого юнита!'); return; }
+    G.money -= price;
+    G.towers.push(new Tower(G, u, c, r));
+    Quests.add('places', 1);
+    Sound.build();
+    updateHUD(); renderPanel();
+    return;
+  }
+  G.selectedTower = null;
+  renderPanel();
+});
+document.getElementById('b-next').addEventListener('click', () => {
+  if (!G || G.over) return;
+  if (G.countdown && !G.wm.active) { G.cdTimer = 0.01; }
+});
+document.getElementById('b-pause').addEventListener('click', () => {
+  if (!G || G.over) return;
+  G.paused = !G.paused;
+  document.getElementById('b-pause').textContent = G.paused ? '\u25B6' : '\u23F8';
+  banner(G.paused ? '\u23F8 ПАУЗА' : '\u25B6 ИГРА', 800);
+});
+document.getElementById('b-speed').addEventListener('click', () => {
+  if (!G || G.over) return;
+  G.speed = G.speed === 1 ? 2 : 1;
+  document.getElementById('b-speed').textContent = 'x' + G.speed;
+});
+document.getElementById('b-auto').addEventListener('click', () => {
+  if (!G || G.over) return;
+  G.autoSkip = !G.autoSkip;
+  SaveManager.data.autoSkip = G.autoSkip; SaveManager.save();
+  document.getElementById('b-auto').classList.toggle('tgl', G.autoSkip);
+  toast('Авто-скип: ' + (G.autoSkip ? 'вкл' : 'выкл'));
+});
+document.getElementById('b-exit').addEventListener('click', exitGame);
+
+/* ============================================================
+   13) ИНИЦИАЛИЗАЦИЯ
+   ============================================================ */
+function bindClick(id, fn) { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); }
+bindClick('m-play', () => show('play'));
+bindClick('m-gacha', () => show('gacha'));
+bindClick('m-shop', () => show('shop'));
+bindClick('m-quests', () => show('quests'));
+bindClick('m-inv', () => show('inv'));
+bindClick('m-set', () => show('settings'));
+bindClick('g-pull1', () => doPull(1));
+bindClick('g-pull10', () => doPull(10));
+bindClick('g-index', () => show('index'));
+bindClick('p-start', startGame);
+document.querySelectorAll('.back').forEach(b => b.addEventListener('click', () => show('lobby')));
+document.getElementById('s-sound').addEventListener('change', e => { SaveManager.data.soundOn = e.target.checked; SaveManager.save(); });
+document.getElementById('s-autoskip').addEventListener('change', e => { SaveManager.data.autoSkip = e.target.checked; SaveManager.save(); });
+bindClick('s-reset', () => {
+  if (confirm('Сбросить ВЕСЬ прогресс?')) {
+    SaveManager.reset();
+    refreshTop(); renderSettings(); renderLobby();
+    toast('Прогресс сброшен');
+  }
+});
+SaveManager.load();
+SaveManager.save();
+Quests.ensure();
+show('lobby');
+
+</script>
+</body>
+</html>
