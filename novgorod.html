@@ -72,6 +72,7 @@ canvas{display:block}
 <div id="end-text"></div>
 <div id="end-stats"></div>
 <button class="btn" id="restart-btn">Играть снова</button>
+<button class="btn" id="roam-btn" style="margin-top:10px;background:#6a5a3a;color:#e8dcc0">Погулять по Новгороду</button>
 </div>
 <script>
 "use strict";
@@ -696,9 +697,26 @@ var TREES=[];
     placed++;
   }
 })();
+var NPCS=[];
+var NPC_COLS=["#7a4a3a","#4a6a7a","#6a7a4a","#7a6a3a","#5a4a6a","#8a5a5a","#4a7a6a"];
+var AMBIENT_SCENES=[
+"На Великом мосту переругались рыбаки — спорят, чей улов.",
+"Мальчишки гоняют мяч возле Торговых рядов и гоняют собак.",
+"У Софии дьякон учит попов, как вести службу.",
+"Кузнец бьёт по наковальне так, что слышно на другом берегу.",
+"Бабы полощут бельё у Волхова и судачат о боярах.",
+"Немецкие гости выносят тюки с сукном к Ганзейскому двору.",
+"На погосте хоронят старосту уличан — плачет вся улица.",
+"Скоморохи с гуслями собирают толпу у торга, тише, волостель идёт.",
+"Гонец прискакал с юга — в поле, говорят, снег глубокий.",
+"Челядь тащит из лодок бочки с рыбой на дворища.",
+"Псари вывели гончих на облаву за Городище.",
+"Пономарь звонит к обедне — опаздывающие бегут через мост."
+];
+var sceneTimer=16;
 const START_POS={knyaz:[31.5,34.6],posadnik:[19.5,31.8],tysyatsky:[47,32.5],vladyka:[28,32.2],kupets:[55.5,31]};
 const ROLE_COLORS={knyaz:"#8a2f2f",posadnik:"#3a6a9a",tysyatsky:"#4a7a3a",vladyka:"#e8e2d0",kupets:"#7a5a9a"};
-const state={role:null,year:1135,stats:{},usedHist:new Set(),usedRand:new Set(),history:[],over:false};
+const state={role:null,year:1135,stats:{},usedHist:new Set(),usedRand:new Set(),history:[],over:false,freeRoam:false};
 const player={x:0,y:0,speed:3.6,anim:0,moving:false};
 const dialog={open:false};
 const keys={};
@@ -805,6 +823,15 @@ function drawPlayer(g,ox,oy){
   g.fillStyle="#e8c39e";g.beginPath();g.arc(sx,sy-31+bob,6,0,6.2832);g.fill();
   g.fillStyle=shade(col,40);g.fillRect(sx-6,sy-37+bob,12,4);
 }
+function drawNpc(g,n,ox,oy){
+  var p=isoT(n.x,n.y);
+  var sx=p[0]-ox,sy=p[1]-oy;
+  var bob=n.mv?Math.abs(Math.sin(n.anim))*2.5:0;
+  g.fillStyle="rgba(0,0,0,0.25)";g.beginPath();g.ellipse(sx,sy+2,7,3.5,0,0,6.2832);g.fill();
+  g.fillStyle=shade(n.col,-45);g.fillRect(sx-4,sy-8+bob,3,8);g.fillRect(sx+1,sy-8+bob,3,8);
+  g.fillStyle=n.col;g.beginPath();g.moveTo(sx-6,sy+bob);g.lineTo(sx,sy-18+bob);g.lineTo(sx+6,sy+bob);g.closePath();g.fill();
+  g.fillStyle="#d9b48c";g.beginPath();g.arc(sx,sy-22+bob,4.5,0,6.2832);g.fill();
+}
 function drawLabels(ox,oy){
   if(!state.role||state.over||dialog.open)return;
   var poi=nearPoi();
@@ -849,12 +876,18 @@ function draw(){
     if(sxt<-60||sxt>vw+60||syt<-90||syt>vh+90)continue;
     list.push({k:t.x+t.y+0.5,t:t});
   }
-  if(state.role&&!state.over)list.push({k:player.x+player.y+0.2,pl:true});
+  if(state.role&&(state.freeRoam||!state.over))list.push({k:player.x+player.y+0.2,pl:true});
+  for(i=0;i<NPCS.length;i++){var nn=NPCS[i];
+    var pnt=isoT(nn.x,nn.y),sxn=pnt[0]-ox,syn=pnt[1]-oy;
+    if(sxn<-40||sxn>vw+40||syn<-70||syn>vh+70)continue;
+    list.push({k:nn.x+nn.y+0.6,n:nn});
+  }
   list.sort(function(a,b2){return a.k-b2.k;});
   for(i=0;i<list.length;i++){
     var o=list[i];
     if(o.b)drawBuilding(ctx,o.b,ox,oy);
     else if(o.t)drawTree(ctx,o.t,ox,oy);
+    else if(o.n)drawNpc(ctx,o.n,ox,oy);
     else drawPlayer(ctx,ox,oy);
   }
   drawLabels(ox,oy);
@@ -878,6 +911,59 @@ function nearPoi(){
 function unlatch(){
   for(var i=0;i<POIS.length;i++){var p=POIS[i];
     if(p.latch&&Math.hypot(player.x-p.x,player.y-p.y)>p.r+1.5)p.latch=false;}
+}
+function spawnNpc(x,y,stand,life){
+  NPCS.push({x:x,y:y,dir:Math.random()*6.2832,speed:0.7+Math.random()*0.9,anim:Math.random()*9,col:NPC_COLS[Math.floor(Math.random()*NPC_COLS.length)],st:stand?8+Math.random()*14:0,life:life||1e9,mv:false,wt:3+Math.random()*5});
+}
+function spawnCityNpcs(){
+  NPCS.length=0;
+  var placed=0,tries=0;
+  while(placed<26&&tries<900){
+    tries++;
+    var x=4+Math.random()*64,y=4+Math.random()*64;
+    var t=terrAt(Math.floor(x),Math.floor(y));
+    if(t!==T_ROAD&&t!==T_PLAZA)continue;
+    spawnNpc(x,y,false);
+    placed++;
+  }
+}
+function updateNpcs(dt){
+  for(var i=NPCS.length-1;i>=0;i--){
+    var n=NPCS[i];
+    if(n.life<9e8){n.life-=dt;if(n.life<=0){NPCS.splice(i,1);continue;}}
+    if(n.st>0){n.st-=dt;n.mv=false;if(n.st<=0){n.dir=Math.random()*6.2832;n.wt=3+Math.random()*5;}continue;}
+    n.wt-=dt;
+    if(n.wt<=0){n.st=2+Math.random()*4;continue;}
+    var sp=n.speed*dt;
+    var nx=n.x+Math.cos(n.dir)*sp,ny=n.y+Math.sin(n.dir)*sp;
+    if(walkable(nx,ny)){n.x=nx;n.y=ny;n.mv=true;n.anim+=dt*8;}
+    else{n.dir=Math.random()*6.2832;n.mv=false;}
+  }
+}
+function crowd(tx,ty,cnt,life){
+  var placed=0,tries=0;
+  while(placed<cnt&&tries<cnt*8){
+    tries++;
+    var a=Math.random()*6.2832,r=0.8+Math.random()*2.2;
+    var px=tx+Math.cos(a)*r,py=ty+Math.sin(a)*r;
+    if(walkable(px,py)){spawnNpc(px,py,true,life);placed++;}
+  }
+}
+function triggerScene(nearPlayer){
+  var tx,ty,tries=0;
+  if(nearPlayer){
+    do{tries++;var a=Math.random()*6.2832,d=7+Math.random()*7;
+      tx=player.x+Math.cos(a)*d;ty=player.y+Math.sin(a)*d;
+    }while(tries<40&&!walkable(tx,ty));
+    if(tries>=40)return;
+  }else{
+    do{tries++;tx=8+Math.random()*56;ty=8+Math.random()*56;}while(tries<80&&!walkable(tx,ty));
+    if(tries>=80)return;
+  }
+  var msg=AMBIENT_SCENES[Math.floor(Math.random()*AMBIENT_SCENES.length)];
+  state.history.push("<span class='log-year'>"+state.year+"</span> — "+msg);
+  renderLog();
+  crowd(tx,ty,5+Math.floor(Math.random()*4),20+Math.random()*15);
 }
 const FAIL_REASONS={
 "власть":"Власть ушла из твоих рук — тебя сняли с должности и проводили под свист.",
@@ -924,6 +1010,7 @@ function openEvent(poi){
   state.year+=14;
   poi.latch=true;
   renderHud();
+  crowd(player.x,player.y,10,60);
   var ev=pickEvent(poi);
   dialog.open=true;
   el("dialog").classList.remove("hidden");
@@ -982,8 +1069,18 @@ function finishGame(){
   el("end-rank").textContent=rank;
   el("end-stats").textContent=Object.keys(state.stats).map(function(k){return STAT_INFO[k]+": "+state.stats[k];}).join(" · ")+" · год "+state.year;
 }
+function startFreeRoam(){
+  state.freeRoam=true;state.over=false;dialog.open=false;
+  el("end-screen").classList.add("hidden");
+  el("hud").classList.remove("hidden");
+  el("year-label").classList.remove("hidden");
+  el("minimap").classList.remove("hidden");
+  el("hint").classList.remove("hidden");
+  el("hint").innerHTML="Свободная прогулка по Новгороду · <b>Esc</b> — вернуться к итогам";
+  renderHud();
+}
 function restart(){
-  state.over=false;state.role=null;dialog.open=false;
+  state.over=false;state.role=null;state.freeRoam=false;dialog.open=false;
   el("end-screen").classList.add("hidden");
   el("hud").classList.add("hidden");
   el("year-label").classList.add("hidden");
@@ -997,8 +1094,9 @@ function startGame(roleKey){
   state.stats={};
   Object.keys(ROLES[roleKey].stats).forEach(function(k){state.stats[k]=ROLES[roleKey].stats[k];});
   state.usedHist=new Set();state.usedRand=new Set();
-  state.history=[];state.over=false;
+  state.history=[];state.over=false;state.freeRoam=false;
   POIS.forEach(function(p){p.latch=false;});
+  spawnCityNpcs();
   player.x=START_POS[roleKey][0];player.y=START_POS[roleKey][1];
   player.anim=0;player.moving=false;
   el("start-screen").classList.add("hidden");
@@ -1014,19 +1112,21 @@ function startGame(roleKey){
   setTimeout(function(){el("hint").classList.add("hidden");},7000);
 }
 function tryInteract(){
-  if(!state.role||state.over||dialog.open)return;
+  if(!state.role||state.over||dialog.open||state.freeRoam)return;
   var poi=nearPoi();
   if(poi)openEvent(poi);
 }
 window.addEventListener("keydown",function(e){
   keys[e.code]=true;
   if(e.code==="KeyE")tryInteract();
+  if(e.code==="Escape"&&state.freeRoam){state.freeRoam=false;el("hint").classList.add("hidden");finishGame();}
   if(e.code.indexOf("Arrow")===0||e.code==="Space")e.preventDefault();
 });
 window.addEventListener("keyup",function(e){keys[e.code]=false;});
 window.addEventListener("resize",function(){resize();});
 function update(dt){
-  if(!state.role||state.over||dialog.open){player.moving=false;return;}
+  updateNpcs(dt);
+  if(!state.role||dialog.open||(state.over&&!state.freeRoam)){player.moving=false;return;}
   var dx=0,dy=0;
   if(keys.KeyW||keys.ArrowUp)dy-=1;
   if(keys.KeyS||keys.ArrowDown)dy+=1;
@@ -1041,6 +1141,11 @@ function update(dt){
     player.moving=true;player.anim+=dt*9;
   }else player.moving=false;
   unlatch();
+  sceneTimer-=dt;
+  if(sceneTimer<=0){
+    triggerScene(!state.freeRoam);
+    sceneTimer=state.freeRoam?25+Math.random()*25:20+Math.random()*20;
+  }
 }
 var lastT=0;
 function tick(t){
@@ -1061,6 +1166,7 @@ function init(){
     rolesEl.appendChild(card);
   });
   el("restart-btn").onclick=restart;
+  el("roam-btn").onclick=startFreeRoam;
   requestAnimationFrame(tick);
 }
 init();
