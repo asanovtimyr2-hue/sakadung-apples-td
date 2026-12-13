@@ -2,189 +2,86 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Новгородъ — Игра о жизни вольного города</title>
+<title>Новгородъ · 2.5D — период раздробленности</title>
 <style>
-  :root {
-    --gold: #c9a227;
-    --gold-dark: #8a6d1a;
-    --parch: #f0e6d2;
-    --dark: #14100c;
-    --red: #8c2f24;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--dark);
-    background-image:
-      radial-gradient(ellipse at 50% 0%, #2b2115 0%, #14100c 70%),
-      repeating-linear-gradient(45deg, transparent 0 14px, rgba(201,162,39,0.02) 14px 15px);
-    color: var(--parch);
-    font-family: Georgia, "Times New Roman", serif;
-    min-height: 100vh;
-    padding: 16px;
-  }
-  .frame {
-    max-width: 860px;
-    margin: 0 auto;
-    border: 2px solid var(--gold-dark);
-    outline: 1px solid rgba(201,162,39,0.35);
-    outline-offset: 4px;
-    padding: 24px;
-    background: rgba(20,16,12,0.85);
-    box-shadow: 0 0 40px rgba(0,0,0,0.7);
-  }
-  h1 {
-    text-align: center;
-    color: var(--gold);
-    font-size: 42px;
-    letter-spacing: 6px;
-    text-shadow: 0 2px 6px #000;
-    margin-bottom: 4px;
-  }
-  .subtitle {
-    text-align: center;
-    color: #a89878;
-    font-style: italic;
-    margin-bottom: 24px;
-    font-size: 15px;
-  }
-  h2 { color: var(--gold); font-size: 22px; margin-bottom: 10px; }
-  .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
-  .role-card {
-    border: 1px solid var(--gold-dark);
-    background: rgba(201,162,39,0.06);
-    padding: 14px;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-align: left;
-    color: var(--parch);
-    font-family: inherit;
-  }
-  .role-card:hover { background: rgba(201,162,39,0.18); border-color: var(--gold); transform: translateY(-2px); }
-  .role-card h3 { color: var(--gold); font-size: 18px; margin-bottom: 6px; }
-  .role-card p { font-size: 13px; color: #c4b593; line-height: 1.45; }
-  .role-card .stats-hint { margin-top: 8px; font-size: 12px; color: #8f7f5f; font-style: italic; }
-  .hidden { display: none !important; }
-  .hud {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    justify-content: space-between;
-    align-items: flex-end;
-    border-bottom: 1px solid var(--gold-dark);
-    padding-bottom: 14px;
-    margin-bottom: 16px;
-  }
-  .year { font-size: 26px; color: var(--gold); white-space: nowrap; }
-  .year small { display: block; font-size: 12px; color: #a89878; letter-spacing: 2px; }
-  .bars { display: flex; gap: 18px; flex-wrap: wrap; flex: 1; justify-content: flex-end; }
-  .bar-item { min-width: 130px; }
-  .bar-label { font-size: 12px; color: #c4b593; display: flex; justify-content: space-between; }
-  .bar-track { height: 8px; background: #2a2018; border: 1px solid #4a3a20; margin-top: 3px; }
-  .bar-fill { height: 100%; background: var(--gold); transition: width 0.4s; }
-  .bar-fill.low { background: var(--red); }
-  .bar-fill.mid { background: #b07d2a; }
-  .event-card {
-    border: 1px solid var(--gold-dark);
-    background: rgba(201,162,39,0.05);
-    padding: 18px;
-    margin-bottom: 14px;
-  }
-  .event-tag {
-    display: inline-block;
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: var(--gold);
-    border: 1px solid var(--gold-dark);
-    padding: 2px 8px;
-    margin-bottom: 10px;
-  }
-  .event-text { line-height: 1.6; font-size: 16px; }
-  .choices { display: grid; gap: 8px; }
-  .choice {
-    border: 1px solid #4a3a20;
-    background: rgba(20,16,12,0.6);
-    color: var(--parch);
-    padding: 11px 14px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 14px;
-    text-align: left;
-    transition: all 0.15s;
-    line-height: 1.4;
-  }
-  .choice:hover { border-color: var(--gold); background: rgba(201,162,39,0.12); }
-  .choice .fx { color: #8f7f5f; font-size: 12px; display: block; margin-top: 3px; }
-  .result {
-    border-left: 3px solid var(--gold);
-    background: rgba(201,162,39,0.07);
-    padding: 14px;
-    margin-bottom: 14px;
-    line-height: 1.55;
-    font-style: italic;
-  }
-  .log { max-height: 220px; overflow-y: auto; font-size: 13px; color: #a89878; line-height: 1.5; padding-right: 6px; }
-  .log p { margin-bottom: 6px; border-bottom: 1px dotted #3a2e1a; padding-bottom: 4px; }
-  .log .log-year { color: var(--gold); }
-  .btn {
-    display: inline-block;
-    border: 1px solid var(--gold);
-    background: rgba(201,162,39,0.15);
-    color: var(--gold);
-    padding: 10px 26px;
-    font-family: inherit;
-    font-size: 16px;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .btn:hover { background: rgba(201,162,39,0.3); }
-  .ending { text-align: center; padding: 20px 0; }
-  .ending h2 { font-size: 30px; }
-  .ending .rank { color: var(--gold); font-size: 18px; margin: 10px 0; font-style: italic; }
-  .ending p { max-width: 600px; margin: 12px auto; line-height: 1.6; color: #d8cbaa; }
-  .flash { animation: flash 0.6s; }
-  @keyframes flash { 0% { background: rgba(140,47,36,0.4); } 100% { background: rgba(201,162,39,0.05); } }
-  .ornament { text-align: center; color: var(--gold-dark); letter-spacing: 8px; margin: 14px 0; }
-  ::-webkit-scrollbar { width: 8px; }
-  ::-webkit-scrollbar-thumb { background: #4a3a20; }
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#14100c;font-family:Georgia,'Times New Roman',serif;color:#e8dcc0}
+canvas{display:block}
+#game{position:absolute;inset:0}
+#hud{position:absolute;top:14px;left:14px;z-index:5}
+#role-label{color:#c9a227;font-size:15px;letter-spacing:1px;margin-bottom:8px;text-shadow:0 1px 3px #000}
+.bar-item{width:210px;margin-bottom:6px}
+.bar-label{display:flex;justify-content:space-between;font-size:12px;color:#d8cba8;text-shadow:0 1px 2px #000}
+.bar-track{height:9px;background:rgba(0,0,0,.55);border:1px solid #6a5a3a;margin-top:2px}
+.bar-fill{height:100%;background:#c9a227}
+.bar-fill.mid{background:#c07a2a}
+.bar-fill.low{background:#c04a2a}
+#year-label{position:absolute;top:14px;left:50%;transform:translateX(-50%);font-size:20px;color:#c9a227;letter-spacing:2px;text-shadow:0 1px 4px #000;z-index:5}
+#minimap{position:absolute;top:14px;right:14px;border:2px solid #6a5a3a;background:#20301a;z-index:5;opacity:.92}
+#log{position:absolute;bottom:14px;left:14px;max-width:360px;z-index:5;font-size:13px}
+#log p{background:rgba(20,16,12,.78);border-left:3px solid #c9a227;padding:5px 9px;margin-top:5px;line-height:1.35}
+.log-year{color:#c9a227;font-weight:bold}
+#hint{position:absolute;bottom:190px;left:50%;transform:translateX(-50%);background:rgba(20,16,12,.85);border:1px solid #c9a227;padding:8px 18px;font-size:15px;color:#e8dcc0;z-index:6}
+#hint b{color:#c9a227}
+#dialog{position:absolute;bottom:0;left:0;right:0;max-width:780px;margin:0 auto;background:#1d1712;border:2px solid #c9a227;border-bottom:none;padding:16px 22px 20px;z-index:8;box-shadow:0 -4px 20px rgba(0,0,0,.6)}
+#dlg-tag{color:#c9a227;font-size:12px;letter-spacing:2px}
+#dlg-text{margin:9px 0 6px;line-height:1.55;font-size:15px}
+.choice{display:block;width:100%;text-align:left;background:#2a211a;border:1px solid #6a5a3a;color:#e8dcc0;padding:10px 13px;margin-top:9px;cursor:pointer;font-family:inherit;font-size:15px;line-height:1.4}
+.choice:hover{border-color:#c9a227;background:#352a20}
+.choice .fx{display:block;color:#a8946a;font-size:12px;margin-top:3px}
+#start-screen,#end-screen{position:absolute;inset:0;background:#14100c;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20;padding:20px;text-align:center}
+#start-screen h1,#end-title{font-size:44px;color:#c9a227;letter-spacing:6px;text-shadow:0 2px 8px #000}
+.subtitle{color:#a8946a;margin:10px 0 26px;font-size:15px;max-width:640px;line-height:1.5}
+#roles{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:1000px}
+.role-card{width:180px;background:#1d1712;border:1px solid #6a5a3a;padding:14px 12px;cursor:pointer;text-align:center;color:#e8dcc0;font-family:inherit}
+.role-card:hover{border-color:#c9a227;background:#2a211a}
+.role-card h3{color:#c9a227;font-size:17px;margin-bottom:8px}
+.role-card p{font-size:12px;color:#b8a888;line-height:1.4;min-height:66px}
+.stats-hint{font-size:11px;color:#8a7a5a;margin-top:8px}
+.controls{margin-top:24px;color:#8a7a5a;font-size:13px}
+.controls b{color:#c9a227}
+#end-text{max-width:640px;margin:18px 0;line-height:1.6;font-size:16px}
+#end-rank{color:#c9a227;font-size:19px;margin-bottom:10px}
+#end-stats{color:#a8946a;font-size:14px;margin-bottom:26px}
+.btn{background:#c9a227;color:#14100c;border:none;padding:12px 34px;font-size:16px;font-family:inherit;cursor:pointer;letter-spacing:1px;font-weight:bold}
+.btn:hover{background:#e0b83a}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
-<div class="frame">
-  <h1>НОВГОРОДЪ</h1>
-  <div class="subtitle">Игра о жизни вольного города во времена раздробленности Руси · 1135–1264 годы</div>
-
-  <div id="start-screen">
-    <h2>Кем ты будешь в Господине Великом Новгороде?</h2>
-    <p style="color:#c4b593; font-size:14px; margin-bottom:14px;">Князя здесь зовут на престол и изгоняют на вече. Власть держат трое: посадник, тысяцкий и владыка. А деньги — купцы. Выбери свою судьбу и продержись до 1264 года.</p>
-    <div class="roles" id="roles"></div>
-  </div>
-
-  <div id="game-screen" class="hidden">
-    <div class="hud">
-      <div class="year"><small>ЛЕТО ГОСПОДНЕ</small><span id="year-label"></span></div>
-      <div class="bars" id="bars"></div>
-    </div>
-    <div id="event-area"></div>
-    <div class="ornament">✦ ✦ ✦</div>
-    <h2 style="font-size:14px; letter-spacing:2px;">ЛЕТОПИСЬ</h2>
-    <div class="log" id="log"></div>
-  </div>
-
-  <div id="end-screen" class="hidden"></div>
+<canvas id="game"></canvas>
+<div id="hud" class="hidden"><div id="role-label"></div><div id="bars"></div></div>
+<div id="year-label" class="hidden"></div>
+<canvas id="minimap" width="150" height="150" class="hidden"></canvas>
+<div id="log"></div>
+<div id="hint" class="hidden"></div>
+<div id="dialog" class="hidden">
+<div id="dlg-tag"></div>
+<div id="dlg-text"></div>
+<div id="dlg-choices"></div>
 </div>
-
+<div id="start-screen">
+<h1>НОВГОРОДЪ</h1>
+<p class="subtitle">Лето 1135-е. Князь выгнан, посадник избран, вече гремит. Ходи по городу, подходи к зданиям и жми <b>E</b> — каждое дело двигает летопись на 14 лет вперёд. Доживи до 1260-го, не растеряв власть, казну, народ и вече.</p>
+<div id="roles"></div>
+<p class="controls"><b>WASD / стрелки</b> — ходить · <b>E</b> — действовать</p>
+</div>
+<div id="end-screen" class="hidden">
+<div id="end-title"></div>
+<div id="end-rank"></div>
+<div id="end-text"></div>
+<div id="end-stats"></div>
+<button class="btn" id="restart-btn">Играть снова</button>
+<button class="btn" id="roam-btn" style="margin-top:10px;background:#6a5a3a;color:#e8dcc0">Погулять по Новгороду</button>
+</div>
 <script>
 "use strict";
-
 const STAT_INFO = {
   "власть": "Власть",
   "казна": "Казна",
   "народ": "Любовь народа",
   "вече": "Воля веча"
 };
-
 const ROLES = {
   knyaz: {
     name: "Князь",
@@ -212,7 +109,6 @@ const ROLES = {
     stats: { "власть": 35, "казна": 75, "народ": 45, "вече": 45 }
   }
 };
-
 const HISTORICAL_EVENTS = [
   {
     year: 1136,
@@ -391,7 +287,6 @@ const HISTORICAL_EVENTS = [
     ]
   }
 ];
-
 const RANDOM_EVENTS = [
   {
     tag: "Торг",
@@ -684,228 +579,596 @@ const RANDOM_EVENTS = [
     ]
   }
 ];
-
 const ENDINGS_GOOD = "Твоё имя записано в летопись золотыми буквами: «Сей муж любил город свой и людей его». Новгород стоит вольным, торги шумят, а София звонит к заутрене. Дети твои будут гордиться тобой.";
 const ENDINGS_MIXED = "Ты правил не плохо и не прекрасно: где-то выгадал, где-то промахнулся. Летописец напишет о тебе сдержанно: «муж был хитёр и честен наполовину». В вечевом шуме твоё имя ещё долго будут поминать.";
 const ENDINGS_BAD = "Твоё правление запомнят как время пустой казны и гневного веча. Летописец напишет одну строку и перейдёт к погоде. А ведь могло быть и иначе.";
-
-const state = {
-  role: null,
-  year: 1135,
-  stats: {},
-  usedHistorical: new Set(),
-  usedRandom: new Set(),
-  history: [],
-  gameOver: false
+const TW=64,TH=32,MAP_W=72,MAP_H=72;
+const OX=MAP_H*TW/2;
+const T_GRASS=0,T_WATER=1,T_ROAD=2,T_PLAZA=3,T_FIELD=4;
+const terrain=new Uint8Array(MAP_W*MAP_H);
+const BRIDGES=[];
+function terrAt(x,y){if(x<0||y<0||x>=MAP_W||y>=MAP_H)return T_WATER;return terrain[y*MAP_W+x];}
+function setTerr(x,y,t){if(x<0||y<0||x>=MAP_W||y>=MAP_H)return;var i=y*MAP_W+x;if(t===T_ROAD&&terrain[i]===T_WATER)BRIDGES.push(i);terrain[i]=t;}
+(function genMap(){
+  var x,y;
+  for(y=0;y<MAP_H;y++){
+    var cx=39+Math.round(5*Math.sin(y*0.09));
+    for(x=cx-3;x<=cx+3;x++)setTerr(x,y,T_WATER);
+  }
+  for(y=67;y<MAP_H;y++)for(x=10;x<64;x++)setTerr(x,y,T_WATER);
+  for(y=28;y<=32;y++)for(x=17;x<=22;x++)setTerr(x,y,T_PLAZA);
+  for(y=27;y<=32;y++)for(x=44;x<=50;x++)setTerr(x,y,T_PLAZA);
+  for(y=46;y<=58;y++)for(x=14;x<=24;x++)setTerr(x,y,T_FIELD);
+  for(x=12;x<=62;x++)setTerr(x,31,T_ROAD);
+  for(y=10;y<=60;y++)setTerr(23,y,T_ROAD);
+  for(y=10;y<=58;y++)setTerr(52,y,T_ROAD);
+  for(x=23;x<=52;x++)setTerr(x,16,T_ROAD);
+  for(x=23;x<=52;x++)setTerr(x,48,T_ROAD);
+})();
+const POIS=[
+{key:"veche",x:19.5,y:30,r:3.4,name:"Вечевая площадь",hist:[1136,1237],latch:false},
+{key:"sophia",x:28,y:29,r:3.2,name:"Софийский собор",hist:[1170],latch:false},
+{key:"palace",x:31.5,y:33,r:2.6,name:"Княжий дворец",hist:[1259],latch:false},
+{key:"torg",x:47,y:29.5,r:4,name:"Торг и Ярославово дворище",hist:[1209,1230],latch:false},
+{key:"hanza",x:55.5,y:28.5,r:2.6,name:"Немецкий (Ганзейский) двор",hist:[],latch:false},
+{key:"yuriev",x:26.5,y:51,r:3.2,name:"Юрьев монастырь",hist:[],latch:false},
+{key:"antoniev",x:56,y:12,r:3,name:"Антониев монастырь",hist:[],latch:false},
+{key:"volotovo",x:19,y:52,r:5,name:"Волотово поле",hist:[1240,1242],latch:false}
+];
+const BUILDINGS=[
+{x:24,y:26,w:11,d:1,h:26,wall:"#8a8178",roof:"#6a6258",name:""},
+{x:24,y:27,w:1,d:4,h:26,wall:"#8a8178",roof:"#6a6258",name:""},
+{x:24,y:32,w:1,d:3,h:26,wall:"#8a8178",roof:"#6a6258",name:""},
+{x:34,y:27,w:1,d:4,h:26,wall:"#8a8178",roof:"#6a6258",name:""},
+{x:34,y:32,w:1,d:3,h:26,wall:"#8a8178",roof:"#6a6258",name:""},
+{x:24,y:35,w:11,d:1,h:26,wall:"#8a8178",roof:"#6a6258",name:""},
+{x:23,y:25,w:1,d:1,h:36,wall:"#7a7268",roof:"#5a5248",name:""},
+{x:34,y:25,w:1,d:1,h:36,wall:"#7a7268",roof:"#5a5248",name:""},
+{x:23,y:35,w:1,d:1,h:36,wall:"#7a7268",roof:"#5a5248",name:""},
+{x:34,y:35,w:1,d:1,h:36,wall:"#7a7268",roof:"#5a5248",name:""},
+{x:26,y:27,w:4,d:4,h:58,wall:"#d8d0c0",roof:"#9a8a72",dome:true,name:"Софийский собор"},
+{x:31,y:28,w:1,d:1,h:66,wall:"#c8c0b0",roof:"#8a7a62",dome:true,name:""},
+{x:30,y:32,w:3,d:2,h:30,wall:"#b09a72",roof:"#7a5a38",name:"Княжий дворец"},
+{x:26,y:33,w:3,d:1,h:22,wall:"#b0a890",roof:"#6a5a3a",name:"Владычный двор"},
+{x:44,y:28,w:3,d:3,h:46,wall:"#d0c8b8",roof:"#8a7a62",dome:true,name:"Никола на Дворище"},
+{x:48,y:28,w:2,d:2,h:38,wall:"#c8b89a",roof:"#7a5a3a",dome:true,name:"Церковь Параскевы Пятницы"},
+{x:45,y:26,w:5,d:1,h:14,wall:"#a67c52",roof:"#6a4a2a",name:"Торговые ряды"},
+{x:45,y:33,w:5,d:1,h:14,wall:"#a67c52",roof:"#6a4a2a",name:"Торговые ряды"},
+{x:54,y:27,w:3,d:3,h:22,wall:"#c9b28a",roof:"#7a5a38",name:"Немецкий двор"},
+{x:57,y:34,w:2,d:2,h:34,wall:"#c8b89a",roof:"#7a5a3a",dome:true,name:"Спас на Ильине"},
+{x:24,y:49,w:5,d:4,h:18,wall:"#9a9188",roof:"#6a6258",name:"Юрьев монастырь"},
+{x:25,y:50,w:2,d:2,h:50,wall:"#d0c8b8",roof:"#8a7a62",dome:true,name:""},
+{x:54,y:10,w:4,d:4,h:18,wall:"#9a9188",roof:"#6a6258",name:"Антониев монастырь"},
+{x:55,y:11,w:2,d:2,h:42,wall:"#d0c8b8",roof:"#8a7a62",dome:true,name:""}
+];
+function fits(x,y,w,d){
+  if(x<1||y<1||x+w>=MAP_W-1||y+d>=MAP_H-1)return false;
+  for(var yy=y-1;yy<=y+d;yy++)for(var xx=x-1;xx<=x+w;xx++){if(terrAt(xx,yy)!==T_GRASS)return false;}
+  for(var i=0;i<BUILDINGS.length;i++){var b=BUILDINGS[i];
+    if(x<b.x+b.w+1&&x+w+1>b.x&&y<b.y+b.d+1&&y+d+1>b.y)return false;}
+  for(var j=0;j<POIS.length;j++){var p=POIS[j];
+    if(Math.hypot(x+w/2-p.x,y+d/2-p.y)<p.r+1)return false;}
+  return true;
+}
+(function genHouses(){
+  var WALLS=["#8a6a4a","#7a5a3a","#94764f","#6e5436","#83664a"];
+  var ROOFS=["#5a4a32","#4a3a28","#55462e"];
+  var REGIONS=[
+   {x0:10,x1:28,y0:6,y1:22,n:26},
+   {x0:44,x1:62,y0:6,y1:23,n:26},
+   {x0:10,x1:28,y0:39,y1:48,n:20},
+   {x0:3,x1:12,y0:26,y1:58,n:22},
+   {x0:44,x1:62,y0:36,y1:50,n:24}
+  ];
+  for(var r=0;r<REGIONS.length;r++){
+    var reg=REGIONS[r],placed=0,tries=0;
+    while(placed<reg.n&&tries<reg.n*40){
+      tries++;
+      var w=Math.random()<0.3?2:1;
+      var x=reg.x0+Math.floor(Math.random()*(reg.x1-reg.x0-w+1));
+      var y=reg.y0+Math.floor(Math.random()*(reg.y1-reg.y0+1));
+      if(!fits(x,y,w,1))continue;
+      BUILDINGS.push({x:x,y:y,w:w,d:1,h:14+Math.floor(Math.random()*9),wall:WALLS[Math.floor(Math.random()*WALLS.length)],roof:ROOFS[Math.floor(Math.random()*ROOFS.length)],name:""});
+      placed++;
+    }
+  }
+  var CH=[
+   {x:16,y:16,name:"Борисоглебская церковь"},
+   {x:58,y:19,name:"Церковь Кузьмы и Демьяна"},
+   {x:18,y:42,name:"Церковь Иоанна на Опоках"},
+   {x:8,y:40,name:"Церковь Климента"},
+   {x:58,y:42,name:"Церковь Фёдора Стратилата"}
+  ];
+  for(var c=0;c<CH.length;c++){var p=CH[c];
+    if(fits(p.x,p.y,2,2))BUILDINGS.push({x:p.x,y:p.y,w:2,d:2,h:30,wall:"#b09a72",roof:"#6a4a2a",dome:true,name:p.name});}
+})();
+var TREES=[];
+(function genTrees(){
+  var placed=0,tries=0;
+  while(placed<260&&tries<6000){
+    tries++;
+    var x=1+Math.floor(Math.random()*(MAP_W-2)),y=1+Math.floor(Math.random()*(MAP_H-2));
+    if(terrAt(x,y)!==T_GRASS)continue;
+    var ok=true;
+    for(var i=0;i<BUILDINGS.length;i++){var b=BUILDINGS[i];
+      if(x<b.x+b.w+1&&x+1>b.x-1&&y<b.y+b.d+1&&y+1>b.y-1){ok=false;break;}}
+    if(!ok)continue;
+    TREES.push({x:x+0.5,y:y+0.5,r:0.8+Math.random()*0.5});
+    placed++;
+  }
+})();
+var NPCS=[];
+var NPC_COLS=["#7a4a3a","#4a6a7a","#6a7a4a","#7a6a3a","#5a4a6a","#8a5a5a","#4a7a6a"];
+var AMBIENT_SCENES=[
+"На Великом мосту переругались рыбаки — спорят, чей улов.",
+"Мальчишки гоняют мяч возле Торговых рядов и гоняют собак.",
+"У Софии дьякон учит попов, как вести службу.",
+"Кузнец бьёт по наковальне так, что слышно на другом берегу.",
+"Бабы полощут бельё у Волхова и судачат о боярах.",
+"Немецкие гости выносят тюки с сукном к Ганзейскому двору.",
+"На погосте хоронят старосту уличан — плачет вся улица.",
+"Скоморохи с гуслями собирают толпу у торга, тише, волостель идёт.",
+"Гонец прискакал с юга — в поле, говорят, снег глубокий.",
+"Челядь тащит из лодок бочки с рыбой на дворища.",
+"Псари вывели гончих на облаву за Городище.",
+"Пономарь звонит к обедне — опаздывающие бегут через мост."
+];
+var sceneTimer=16;
+const START_POS={knyaz:[31.5,34.6],posadnik:[19.5,31.8],tysyatsky:[47,32.5],vladyka:[28,32.2],kupets:[55.5,31]};
+const ROLE_COLORS={knyaz:"#8a2f2f",posadnik:"#3a6a9a",tysyatsky:"#4a7a3a",vladyka:"#e8e2d0",kupets:"#7a5a9a"};
+const state={role:null,year:1135,stats:{},usedHist:new Set(),usedRand:new Set(),history:[],over:false,freeRoam:false};
+const player={x:0,y:0,speed:3.6,anim:0,moving:false};
+const dialog={open:false};
+const keys={};
+var vw=1280,vh=800;
+const el=function(id){return document.getElementById(id);};
+function isoT(x,y){return [OX+(x-y)*TW/2,(x+y)*TH/2+TH];}
+function shade(hex,amt){
+  var n=parseInt(hex.slice(1),16);
+  var r=Math.max(0,Math.min(255,(n>>16)+amt));
+  var g=Math.max(0,Math.min(255,((n>>8)&255)+amt));
+  var b=Math.max(0,Math.min(255,(n&255)+amt));
+  return "rgb("+r+","+g+","+b+")";
+}
+function quad(g,a,b2,c,d){g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b2[0],b2[1]);g.lineTo(c[0],c[1]);g.lineTo(d[0],d[1]);g.closePath();g.fill();}
+function diamond(g,cx,cy,col){g.fillStyle=col;g.beginPath();g.moveTo(cx,cy-TH/2);g.lineTo(cx+TW/2,cy);g.lineTo(cx,cy+TH/2);g.lineTo(cx-TW/2,cy);g.closePath();g.fill();}
+const terrainCv=document.createElement("canvas");
+terrainCv.width=(MAP_W+MAP_H)*(TW/2)+TW;
+terrainCv.height=(MAP_W+MAP_H)*(TH/2)+TH*2;
+const bridgeSet=new Set(BRIDGES);
+const GRASS_COLS=["#4a7238","#517a3e","#456b34"];
+function prerenderTerrain(){
+  var g=terrainCv.getContext("2d");
+  g.fillStyle="#20301a";g.fillRect(0,0,terrainCv.width,terrainCv.height);
+  for(var y=0;y<MAP_H;y++)for(var x=0;x<MAP_W;x++){
+    var t=terrAt(x,y),p=isoT(x,y),col;
+    if(t===T_WATER)col="#2e5f8a";
+    else if(t===T_ROAD)col=bridgeSet.has(y*MAP_W+x)?"#7a5a38":"#8f7c58";
+    else if(t===T_PLAZA)col="#a08c66";
+    else if(t===T_FIELD)col="#7d8c4a";
+    else col=GRASS_COLS[(x*7+y*13)%3];
+    diamond(g,p[0],p[1],col);
+  }
+  g.strokeStyle="#5a92bd";g.lineWidth=1.5;
+  for(var y2=0;y2<MAP_H;y2++)for(var x2=0;x2<MAP_W;x2++){
+    if(terrAt(x2,y2)!==T_WATER)continue;
+    if(terrAt(x2+1,y2)!==T_WATER||terrAt(x2-1,y2)!==T_WATER||terrAt(x2,y2+1)!==T_WATER||terrAt(x2,y2-1)!==T_WATER){
+      var q=isoT(x2,y2);
+      g.beginPath();g.moveTo(q[0],q[1]-TH/2);g.lineTo(q[0]+TW/2,q[1]);g.lineTo(q[0],q[1]+TH/2);g.lineTo(q[0]-TW/2,q[1]);g.closePath();g.stroke();
+    }
+  }
+  g.strokeStyle="#5a4028";g.lineWidth=1;
+  BRIDGES.forEach(function(idx){
+    var bx=idx%MAP_W,by=(idx/MAP_W)|0,q=isoT(bx,by);
+    for(var k=-2;k<=2;k++){g.beginPath();g.moveTo(q[0]+k*10,q[1]-TH/2+3);g.lineTo(q[0]+k*10,q[1]+TH/2-3);g.stroke();}
+  });
+  g.strokeStyle="#6a7a3a";g.lineWidth=1;
+  for(var y3=0;y3<MAP_H;y3++)for(var x3=0;x3<MAP_W;x3++){
+    if(terrAt(x3,y3)!==T_FIELD)continue;
+    var f=isoT(x3,y3);
+    g.beginPath();g.moveTo(f[0]-TW/4,f[1]-TH/8);g.lineTo(f[0]+TW/4,f[1]+TH/8);g.stroke();
+    g.beginPath();g.moveTo(f[0]-TW/4,f[1]+TH/8);g.lineTo(f[0]+TW/4,f[1]-TH/8);g.stroke();
+  }
+}
+const miniCv=document.createElement("canvas");
+miniCv.width=MAP_W*2;miniCv.height=MAP_H*2;
+const MINI_COLS=["#3d5c30","#2e5f8a","#8f7c58","#a08c66","#7d8c4a"];
+function buildMiniBase(){
+  var g=miniCv.getContext("2d");
+  g.fillStyle="#20301a";g.fillRect(0,0,miniCv.width,miniCv.height);
+  for(var y=0;y<MAP_H;y++)for(var x=0;x<MAP_W;x++){
+    g.fillStyle=MINI_COLS[terrAt(x,y)];
+    g.fillRect(x*2,y*2,2,2);
+  }
+}
+const gameCv=document.getElementById("game");
+var ctx=null;
+function resize(){vw=window.innerWidth;vh=window.innerHeight;gameCv.width=vw;gameCv.height=vh;ctx=gameCv.getContext("2d");}
+function drawBuilding(g,b,ox,oy){
+  var pN=isoT(b.x,b.y),pE=isoT(b.x+b.w,b.y),pS=isoT(b.x+b.w,b.y+b.d),pW=isoT(b.x,b.y+b.d);
+  var h=b.h;
+  var sN=[pN[0]-ox,pN[1]-oy-h],sE=[pE[0]-ox,pE[1]-oy-h],sS=[pS[0]-ox,pS[1]-oy-h],sW=[pW[0]-ox,pW[1]-oy-h];
+  var bS=[pS[0]-ox,pS[1]-oy],bE=[pE[0]-ox,pE[1]-oy],bW=[pW[0]-ox,pW[1]-oy];
+  g.fillStyle=shade(b.wall,-22);quad(g,sW,sS,bS,bW);
+  g.fillStyle=shade(b.wall,-44);quad(g,sS,sE,bE,bS);
+  g.fillStyle=b.roof;quad(g,sN,sE,sS,sW);
+  g.strokeStyle="rgba(0,0,0,0.28)";g.lineWidth=1;
+  g.beginPath();g.moveTo(sN[0],sN[1]);g.lineTo(sE[0],sE[1]);g.lineTo(sS[0],sS[1]);g.lineTo(sW[0],sW[1]);g.closePath();g.stroke();
+  if(b.dome){
+    var cx=(sN[0]+sS[0])/2,cy=(sN[1]+sS[1])/2-8;
+    var rr=Math.max(6,b.w*5);
+    g.fillStyle="#c9a227";g.beginPath();g.arc(cx,cy,rr,0,6.2832);g.fill();
+    g.fillStyle="#e0c455";g.beginPath();g.arc(cx-rr*0.25,cy-rr*0.25,rr*0.45,0,6.2832);g.fill();
+    g.strokeStyle="#c9a227";g.beginPath();g.moveTo(cx,cy-rr-8);g.lineTo(cx,cy-rr);g.moveTo(cx-4,cy-rr-5);g.lineTo(cx+4,cy-rr-5);g.stroke();
+  }
+}
+function drawTree(g,t,ox,oy){
+  var p=isoT(t.x,t.y);
+  var sx=p[0]-ox,sy=p[1]-oy;
+  var s=t.r;
+  g.fillStyle="rgba(0,0,0,0.25)";g.beginPath();g.ellipse(sx,sy+2,7*s,3.5*s,0,0,6.2832);g.fill();
+  g.fillStyle="#5a4028";g.fillRect(sx-2,sy-10*s,4,10*s);
+  g.fillStyle="#3d6a2e";g.beginPath();g.arc(sx,sy-16*s,9*s,0,6.2832);g.fill();
+  g.fillStyle="#4a7a38";g.beginPath();g.arc(sx-4*s,sy-11*s,6*s,0,6.2832);g.fill();
+  g.beginPath();g.arc(sx+5*s,sy-12*s,6*s,0,6.2832);g.fill();
+}
+function drawPlayer(g,ox,oy){
+  var p=isoT(player.x,player.y);
+  var sx=p[0]-ox,sy=p[1]-oy;
+  var bob=player.moving?Math.abs(Math.sin(player.anim))*3:0;
+  var col=ROLE_COLORS[state.role]||"#8a3030";
+  g.fillStyle="rgba(0,0,0,0.3)";g.beginPath();g.ellipse(sx,sy+3,9,4.5,0,0,6.2832);g.fill();
+  g.fillStyle=shade(col,-40);g.fillRect(sx-6,sy-12+bob,4,11);g.fillRect(sx+2,sy-12+bob,4,11);
+  g.fillStyle=col;g.beginPath();g.moveTo(sx-8,sy-1+bob);g.lineTo(sx,sy-26+bob);g.lineTo(sx+8,sy-1+bob);g.closePath();g.fill();
+  g.fillStyle="#e8c39e";g.beginPath();g.arc(sx,sy-31+bob,6,0,6.2832);g.fill();
+  g.fillStyle=shade(col,40);g.fillRect(sx-6,sy-37+bob,12,4);
+}
+function drawNpc(g,n,ox,oy){
+  var p=isoT(n.x,n.y);
+  var sx=p[0]-ox,sy=p[1]-oy;
+  var bob=n.mv?Math.abs(Math.sin(n.anim))*2.5:0;
+  g.fillStyle="rgba(0,0,0,0.25)";g.beginPath();g.ellipse(sx,sy+2,7,3.5,0,0,6.2832);g.fill();
+  g.fillStyle=shade(n.col,-45);g.fillRect(sx-4,sy-8+bob,3,8);g.fillRect(sx+1,sy-8+bob,3,8);
+  g.fillStyle=n.col;g.beginPath();g.moveTo(sx-6,sy+bob);g.lineTo(sx,sy-18+bob);g.lineTo(sx+6,sy+bob);g.closePath();g.fill();
+  g.fillStyle="#d9b48c";g.beginPath();g.arc(sx,sy-22+bob,4.5,0,6.2832);g.fill();
+}
+function drawLabels(ox,oy){
+  if(!state.role||state.over||dialog.open)return;
+  var poi=nearPoi();
+  if(!poi)return;
+  var p=isoT(poi.x,poi.y);
+  var sx=p[0]-ox,sy=p[1]-oy-46;
+  ctx.font="15px Georgia";ctx.textAlign="center";
+  ctx.strokeStyle="rgba(0,0,0,0.8)";ctx.lineWidth=4;
+  ctx.strokeText(poi.name,sx,sy);ctx.fillStyle="#c9a227";ctx.fillText(poi.name,sx,sy);
+  ctx.strokeText("жми E",sx,sy+18);ctx.fillStyle="#e8dcc0";ctx.fillText("жми E",sx,sy+18);
+}
+function drawMini(){
+  var g=el("minimap").getContext("2d");
+  g.clearRect(0,0,150,150);
+  g.drawImage(miniCv,0,0,150,150);
+  g.fillStyle="#c9a227";
+  for(var i=0;i<POIS.length;i++){var p=POIS[i];g.fillRect(p.x*2-2,p.y*2-2,4,4);}
+  if(state.role){g.fillStyle="#ffffff";g.fillRect(player.x*2-2,player.y*2-2,4,4);}
+}
+function draw(){
+  if(!ctx)return;
+  var px=state.role?player.x:MAP_W/2,py=state.role?player.y:MAP_H/2;
+  var p=isoT(px,py);
+  var ox=p[0]-vw/2,oy=p[1]-vh/2;
+  ctx.fillStyle="#1c2a14";ctx.fillRect(0,0,vw,vh);
+  var tx=ox,ty=oy,dx=0,dy=0;
+  if(tx<0){dx=-tx;tx=0;}
+  if(ty<0){dy=-ty;ty=0;}
+  var tw=vw-dx,th=vh-dy;
+  if(tx+tw>terrainCv.width)tw=terrainCv.width-tx;
+  if(ty+th>terrainCv.height)th=terrainCv.height-ty;
+  if(tw>0&&th>0)ctx.drawImage(terrainCv,tx,ty,tw,th,dx,dy,tw,th);
+  var list=[],i,b;
+  for(i=0;i<BUILDINGS.length;i++){b=BUILDINGS[i];
+    var pc=isoT(b.x+b.w/2,b.y+b.d/2);
+    var sxp=pc[0]-ox,syp=pc[1]-oy;
+    if(sxp<-300||sxp>vw+300||syp<-120||syp>vh+340)continue;
+    list.push({k:b.x+b.w/2+b.y+b.d/2,b:b});
+  }
+  for(i=0;i<TREES.length;i++){var t=TREES[i];
+    var pt=isoT(t.x,t.y),sxt=pt[0]-ox,syt=pt[1]-oy;
+    if(sxt<-60||sxt>vw+60||syt<-90||syt>vh+90)continue;
+    list.push({k:t.x+t.y+0.5,t:t});
+  }
+  if(state.role&&(state.freeRoam||!state.over))list.push({k:player.x+player.y+0.2,pl:true});
+  for(i=0;i<NPCS.length;i++){var nn=NPCS[i];
+    var pnt=isoT(nn.x,nn.y),sxn=pnt[0]-ox,syn=pnt[1]-oy;
+    if(sxn<-40||sxn>vw+40||syn<-70||syn>vh+70)continue;
+    list.push({k:nn.x+nn.y+0.6,n:nn});
+  }
+  list.sort(function(a,b2){return a.k-b2.k;});
+  for(i=0;i<list.length;i++){
+    var o=list[i];
+    if(o.b)drawBuilding(ctx,o.b,ox,oy);
+    else if(o.t)drawTree(ctx,o.t,ox,oy);
+    else if(o.n)drawNpc(ctx,o.n,ox,oy);
+    else drawPlayer(ctx,ox,oy);
+  }
+  drawLabels(ox,oy);
+  drawMini();
+}
+function walkable(x,y){
+  var tx=Math.floor(x),ty=Math.floor(y);
+  if(terrAt(tx,ty)===T_WATER)return false;
+  for(var i=0;i<BUILDINGS.length;i++){var b=BUILDINGS[i];
+    if(x>b.x-0.2&&x<b.x+b.w+0.2&&y>b.y-0.2&&y<b.y+b.d+0.2)return false;}
+  return true;
+}
+function nearPoi(){
+  var best=null,bd=1e9;
+  for(var i=0;i<POIS.length;i++){var p=POIS[i];
+    if(p.latch)continue;
+    var d=Math.hypot(player.x-p.x,player.y-p.y);
+    if(d<p.r&&d<bd){bd=d;best=p;}}
+  return best;
+}
+function unlatch(){
+  for(var i=0;i<POIS.length;i++){var p=POIS[i];
+    if(p.latch&&Math.hypot(player.x-p.x,player.y-p.y)>p.r+1.5)p.latch=false;}
+}
+function spawnNpc(x,y,stand,life){
+  NPCS.push({x:x,y:y,dir:Math.random()*6.2832,speed:0.7+Math.random()*0.9,anim:Math.random()*9,col:NPC_COLS[Math.floor(Math.random()*NPC_COLS.length)],st:stand?8+Math.random()*14:0,life:life||1e9,mv:false,wt:3+Math.random()*5});
+}
+function spawnCityNpcs(){
+  NPCS.length=0;
+  var placed=0,tries=0;
+  while(placed<26&&tries<900){
+    tries++;
+    var x=4+Math.random()*64,y=4+Math.random()*64;
+    var t=terrAt(Math.floor(x),Math.floor(y));
+    if(t!==T_ROAD&&t!==T_PLAZA)continue;
+    spawnNpc(x,y,false);
+    placed++;
+  }
+}
+function updateNpcs(dt){
+  for(var i=NPCS.length-1;i>=0;i--){
+    var n=NPCS[i];
+    if(n.life<9e8){n.life-=dt;if(n.life<=0){NPCS.splice(i,1);continue;}}
+    if(n.st>0){n.st-=dt;n.mv=false;if(n.st<=0){n.dir=Math.random()*6.2832;n.wt=3+Math.random()*5;}continue;}
+    n.wt-=dt;
+    if(n.wt<=0){n.st=2+Math.random()*4;continue;}
+    var sp=n.speed*dt;
+    var nx=n.x+Math.cos(n.dir)*sp,ny=n.y+Math.sin(n.dir)*sp;
+    if(walkable(nx,ny)){n.x=nx;n.y=ny;n.mv=true;n.anim+=dt*8;}
+    else{n.dir=Math.random()*6.2832;n.mv=false;}
+  }
+}
+function crowd(tx,ty,cnt,life){
+  var placed=0,tries=0;
+  while(placed<cnt&&tries<cnt*8){
+    tries++;
+    var a=Math.random()*6.2832,r=0.8+Math.random()*2.2;
+    var px=tx+Math.cos(a)*r,py=ty+Math.sin(a)*r;
+    if(walkable(px,py)){spawnNpc(px,py,true,life);placed++;}
+  }
+}
+function triggerScene(nearPlayer){
+  var tx,ty,tries=0;
+  if(nearPlayer){
+    do{tries++;var a=Math.random()*6.2832,d=7+Math.random()*7;
+      tx=player.x+Math.cos(a)*d;ty=player.y+Math.sin(a)*d;
+    }while(tries<40&&!walkable(tx,ty));
+    if(tries>=40)return;
+  }else{
+    do{tries++;tx=8+Math.random()*56;ty=8+Math.random()*56;}while(tries<80&&!walkable(tx,ty));
+    if(tries>=80)return;
+  }
+  var msg=AMBIENT_SCENES[Math.floor(Math.random()*AMBIENT_SCENES.length)];
+  state.history.push("<span class='log-year'>"+state.year+"</span> — "+msg);
+  renderLog();
+  crowd(tx,ty,5+Math.floor(Math.random()*4),20+Math.random()*15);
+}
+const FAIL_REASONS={
+"власть":"Власть ушла из твоих рук — тебя сняли с должности и проводили под свист.",
+"казна":"Казна пуста. Твоё дело кончилось: без серебра в этом городе не держится никто.",
+"народ":"Народ поднялся против тебя. Толпа выбила ворота твоего двора.",
+"вече":"Вече гремело три дня и поставило другого. Тебе указали на ворота."
 };
-
-const el = function(id) { return document.getElementById(id); };
-
-function init() {
-  const rolesEl = el("roles");
-  Object.keys(ROLES).forEach(function(key) {
-    const role = ROLES[key];
-    const card = document.createElement("button");
-    card.className = "role-card";
-    const hints = Object.keys(role.stats).map(function(k) { return STAT_INFO[k] + ": " + role.stats[k]; }).join(" · ");
-    card.innerHTML = "<h3>" + role.name + "</h3><p>" + role.desc + "</p><div class='stats-hint'>" + hints + "</div>";
-    card.onclick = function() { startGame(key); };
-    rolesEl.appendChild(card);
-  });
+function fmtFx(fx){
+  return Object.keys(fx).map(function(k){return STAT_INFO[k]+" "+(fx[k]>0?"+":"")+fx[k];}).join(", ");
 }
-
-function startGame(roleKey) {
-  state.role = roleKey;
-  state.stats = {};
-  Object.keys(ROLES[roleKey].stats).forEach(function(k) {
-    state.stats[k] = ROLES[roleKey].stats[k];
-  });
-  state.year = 1135;
-  state.usedHistorical = new Set();
-  state.usedRandom = new Set();
-  state.history = [];
-  state.gameOver = false;
-  el("start-screen").classList.add("hidden");
-  el("end-screen").classList.add("hidden");
-  el("game-screen").classList.remove("hidden");
-  state.history.push("<span class='log-year'>1135</span> — избран на должность: " + ROLES[roleKey].name + ".");
-  nextTurn();
-}
-
-function nextTurn() {
-  if (state.gameOver) return;
-  if (state.year >= 1260) { finishGame(); return; }
-  state.year += 5;
-  renderHud();
-  const event = pickEvent();
-  renderEvent(event);
-}
-
-function pickEvent() {
-  for (let i = 0; i < HISTORICAL_EVENTS.length; i++) {
-    const ev = HISTORICAL_EVENTS[i];
-    if (state.year >= ev.year && !state.usedHistorical.has(ev.year)) {
-      state.usedHistorical.add(ev.year);
-      ev._hist = true;
-      return ev;
-    }
-  }
-  let pool = [];
-  for (let i = 0; i < RANDOM_EVENTS.length; i++) {
-    const ev = RANDOM_EVENTS[i];
-    if (!state.usedRandom.has(i) && (ev.roles.indexOf("all") >= 0 || ev.roles.indexOf(state.role) >= 0)) {
-      pool.push(i);
-    }
-  }
-  if (pool.length === 0) {
-    state.usedRandom = new Set();
-    return pickRandomEvent();
-  }
-  const idx = pool[Math.floor(Math.random() * pool.length)];
-  state.usedRandom.add(idx);
-  RANDOM_EVENTS[idx]._hist = false;
-  return RANDOM_EVENTS[idx];
-}
-
-function pickRandomEvent() {
-  const pool = RANDOM_EVENTS.filter(function(ev) {
-    return ev.roles.indexOf("all") >= 0 || ev.roles.indexOf(state.role) >= 0;
-  });
-  const ev = pool[Math.floor(Math.random() * pool.length)];
-  ev._hist = false;
-  return ev;
-}
-
-function renderHud() {
-  el("year-label").textContent = state.year + " год";
-  const bars = el("bars");
-  bars.innerHTML = "";
-  Object.keys(state.stats).forEach(function(key) {
-    const value = state.stats[key];
-    const item = document.createElement("div");
-    item.className = "bar-item";
-    let cls = "";
-    if (value < 25) cls = "low";
-    else if (value < 50) cls = "mid";
-    item.innerHTML = "<div class='bar-label'><span>" + STAT_INFO[key] + "</span><span>" + value + "</span></div>" +
-      "<div class='bar-track'><div class='bar-fill " + cls + "' style='width:" + Math.max(0, Math.min(100, value)) + "%'></div></div>";
+function renderHud(){
+  el("year-label").textContent="Лето "+state.year;
+  var bars=el("bars");bars.innerHTML="";
+  Object.keys(state.stats).forEach(function(key){
+    var v=state.stats[key];
+    var item=document.createElement("div");item.className="bar-item";
+    var cls="";if(v<25)cls="low";else if(v<50)cls="mid";
+    item.innerHTML="<div class='bar-label'><span>"+STAT_INFO[key]+"</span><span>"+v+"</span></div><div class='bar-track'><div class='bar-fill "+cls+"' style='width:"+Math.max(0,Math.min(100,v))+"%'></div></div>";
     bars.appendChild(item);
   });
 }
-
-function fmtFx(fx) {
-  return Object.keys(fx).map(function(k) {
-    return STAT_INFO[k] + " " + (fx[k] > 0 ? "+" : "") + fx[k];
-  }).join(", ");
+function renderLog(){
+  el("log").innerHTML=state.history.slice(-5).map(function(h){return "<p>"+h+"</p>";}).join("");
 }
-
-function renderEvent(event) {
-  const area = el("event-area");
-  area.classList.remove("flash");
-  void area.offsetWidth;
-  area.classList.add("flash");
-  const tag = event._hist ? ("ИСТОРИЯ · " + event.tag + " · " + event.year) : ("ДЕЛО · " + event.tag);
-  let html = "<div class='event-card'><span class='event-tag'>" + tag + "</span><div class='event-text'>" + event.text + "</div></div>";
-  html += "<div class='choices'>";
-  event.choices.forEach(function(choice, i) {
-    html += "<button class='choice' data-i='" + i + "'>" + choice.text + "<span class='fx'>↳ " + fmtFx(choice.fx) + "</span></button>";
-  });
-  html += "</div>";
-  area.innerHTML = html;
-  const buttons = area.querySelectorAll(".choice");
-  for (let i = 0; i < buttons.length; i++) {
-    buttons[i].onclick = function() { makeChoice(event, Number(this.getAttribute("data-i"))); };
+function pickEvent(poi){
+  var i,ev;
+  for(i=0;i<HISTORICAL_EVENTS.length;i++){ev=HISTORICAL_EVENTS[i];
+    if(poi.hist.indexOf(ev.year)>=0&&state.year>=ev.year&&!state.usedHist.has(ev.year)){
+      state.usedHist.add(ev.year);ev._hist=true;return ev;}}
+  var pool=[];
+  for(i=0;i<RANDOM_EVENTS.length;i++){ev=RANDOM_EVENTS[i];
+    if(!state.usedRand.has(i)&&(ev.roles.indexOf("all")>=0||ev.roles.indexOf(state.role)>=0))pool.push(i);}
+  if(pool.length===0){
+    state.usedRand.clear();
+    for(i=0;i<RANDOM_EVENTS.length;i++){ev=RANDOM_EVENTS[i];
+      if(ev.roles.indexOf("all")>=0||ev.roles.indexOf(state.role)>=0)pool.push(i);}
   }
+  var idx=pool[Math.floor(Math.random()*pool.length)];
+  state.usedRand.add(idx);
+  RANDOM_EVENTS[idx]._hist=false;
+  return RANDOM_EVENTS[idx];
 }
-
-function makeChoice(event, i) {
-  const choice = event.choices[i];
-  Object.keys(choice.fx).forEach(function(k) {
-    if (k in state.stats) {
-      state.stats[k] = Math.max(0, Math.min(100, state.stats[k] + choice.fx[k]));
-    }
-  });
-  state.history.push("<span class='log-year'>" + state.year + "</span> — " + choice.result);
-  renderLog();
+function openEvent(poi){
+  state.year+=14;
+  poi.latch=true;
   renderHud();
-  const keys = Object.keys(state.stats);
-  let failedKey = null;
-  for (let j = 0; j < keys.length; j++) {
-    if (state.stats[keys[j]] <= 0) { failedKey = keys[j]; break; }
-  }
-  if (failedKey) {
-    state.gameOver = true;
-    renderEventResult(choice.result, true, failedKey);
-    return;
-  }
-  renderEventResult(choice.result, false, null);
+  crowd(player.x,player.y,10,60);
+  var ev=pickEvent(poi);
+  dialog.open=true;
+  el("dialog").classList.remove("hidden");
+  el("hint").classList.add("hidden");
+  el("dlg-tag").textContent=(ev._hist?"ИСТОРИЯ · "+ev.tag+" · "+ev.year:"ДЕЛО · "+ev.tag)+" · год "+state.year;
+  el("dlg-text").innerHTML=ev.text;
+  var box=el("dlg-choices");box.innerHTML="";
+  ev.choices.forEach(function(c,i){
+    var b=document.createElement("button");
+    b.className="choice";
+    b.innerHTML=c.text+"<span class='fx'>↳ "+fmtFx(c.fx)+"</span>";
+    b.onclick=function(){makeChoice(ev,i);};
+    box.appendChild(b);
+  });
 }
-
-function renderEventResult(text, failed, failedStat) {
-  const area = el("event-area");
-  let extra = "";
-  if (failed) {
-    const reasons = {
-      "власть": "Власть ушла из твоих рук — тебя сняли с должности и проводили под свист.",
-      "казна": "Казна пуста. Твоё дело кончилось: без серебра в этом городе не держится никто.",
-      "народ": "Народ поднялся против тебя. Толпа выбила ворота твоего двора.",
-      "вече": "Вече гремело три дня и поставило другого. Тебе указали на ворота."
-    };
-    extra = "<p style='color:#d96b5b; margin-top:10px;'><b>" + reasons[failedStat] + "</b></p>";
-  }
-  let html = "<div class='result'>" + text + extra + "</div>";
-  if (failed) {
-    html += "<button class='btn' id='end-btn'>Итог правления</button>";
-  } else {
-    html += "<button class='btn' id='next-btn'>Далее · лето " + (state.year + 5) + "</button>";
-  }
-  area.innerHTML = html;
-  if (failed) {
-    el("end-btn").onclick = finishGame;
-  } else {
-    el("next-btn").onclick = nextTurn;
+function makeChoice(ev,i){
+  var choice=ev.choices[i];
+  Object.keys(choice.fx).forEach(function(k){
+    if(k in state.stats)state.stats[k]=Math.max(0,Math.min(100,state.stats[k]+choice.fx[k]));
+  });
+  state.history.push("<span class='log-year'>"+state.year+"</span> — "+choice.result);
+  renderLog();renderHud();
+  var keysArr=Object.keys(state.stats),failedKey=null;
+  for(var j=0;j<keysArr.length;j++){if(state.stats[keysArr[j]]<=0){failedKey=keysArr[j];break;}}
+  if(failedKey){state.over=true;renderResult(choice.result,true,failedKey);return;}
+  renderResult(choice.result,false,null);
+}
+function renderResult(text,failed,failedStat){
+  var extra="";
+  if(failed)extra="<p style='color:#d96b5b;margin-top:10px;'><b>"+FAIL_REASONS[failedStat]+"</b></p>";
+  el("dlg-tag").textContent=failed?"ТВОЁ ВРЕМЯ ИСТЕКЛО":"ИТОГ · год "+state.year;
+  el("dlg-text").innerHTML=text+extra;
+  var box=el("dlg-choices");box.innerHTML="";
+  var b=document.createElement("button");
+  b.className="choice";b.textContent="Дальше";
+  b.onclick=closeDialog;
+  box.appendChild(b);
+}
+function closeDialog(){
+  dialog.open=false;
+  el("dialog").classList.add("hidden");
+  if(state.over||state.year>=1260)finishGame();
+}
+function finishGame(){
+  state.over=true;dialog.open=false;
+  el("dialog").classList.add("hidden");
+  el("end-screen").classList.remove("hidden");
+  var total=0;Object.keys(state.stats).forEach(function(k){total+=state.stats[k];});
+  var survived=state.year>=1260;
+  var title,text,rank;
+  if(survived&&total>=280){title="СЛАВА ГОСПОДИНУ ВЕЛИКОМУ НОВГОРОДУ";text=ENDINGS_GOOD;rank="Тебя называют Отцом города";}
+  else if(survived){title="ТЫ ДОЖИЛ ДО КОНЦА ЛЕТОПИСИ";text=ENDINGS_MIXED;rank="Тебя помнят без восторга и без злобы";}
+  else{title="ТВОЁ ВРЕМЯ ИСТЕКЛО";text=ENDINGS_BAD;rank="Тебя помнят мало и без тепла";}
+  el("end-title").textContent=title;
+  el("end-text").textContent=text;
+  el("end-rank").textContent=rank;
+  el("end-stats").textContent=Object.keys(state.stats).map(function(k){return STAT_INFO[k]+": "+state.stats[k];}).join(" · ")+" · год "+state.year;
+}
+function startFreeRoam(){
+  state.freeRoam=true;state.over=false;dialog.open=false;
+  el("end-screen").classList.add("hidden");
+  el("hud").classList.remove("hidden");
+  el("year-label").classList.remove("hidden");
+  el("minimap").classList.remove("hidden");
+  el("hint").classList.remove("hidden");
+  el("hint").innerHTML="Свободная прогулка по Новгороду · <b>Esc</b> — вернуться к итогам";
+  renderHud();
+}
+function restart(){
+  state.over=false;state.role=null;state.freeRoam=false;dialog.open=false;
+  el("end-screen").classList.add("hidden");
+  el("hud").classList.add("hidden");
+  el("year-label").classList.add("hidden");
+  el("minimap").classList.add("hidden");
+  el("log").innerHTML="";
+  el("start-screen").classList.remove("hidden");
+}
+function startGame(roleKey){
+  state.role=roleKey;
+  state.year=1135;
+  state.stats={};
+  Object.keys(ROLES[roleKey].stats).forEach(function(k){state.stats[k]=ROLES[roleKey].stats[k];});
+  state.usedHist=new Set();state.usedRand=new Set();
+  state.history=[];state.over=false;state.freeRoam=false;
+  POIS.forEach(function(p){p.latch=false;});
+  spawnCityNpcs();
+  player.x=START_POS[roleKey][0];player.y=START_POS[roleKey][1];
+  player.anim=0;player.moving=false;
+  el("start-screen").classList.add("hidden");
+  el("end-screen").classList.add("hidden");
+  el("hud").classList.remove("hidden");
+  el("year-label").classList.remove("hidden");
+  el("minimap").classList.remove("hidden");
+  el("role-label").textContent=ROLES[roleKey].name;
+  state.history.push("<span class='log-year'>1135</span> — ты принял на себя: "+ROLES[roleKey].name+". Ходи по городу (WASD), у зданий жми E.");
+  renderLog();renderHud();
+  el("hint").classList.remove("hidden");
+  el("hint").innerHTML="Дойди до здания с золотой надписью и нажми <b>E</b>";
+  setTimeout(function(){el("hint").classList.add("hidden");},7000);
+}
+function tryInteract(){
+  if(!state.role||state.over||dialog.open||state.freeRoam)return;
+  var poi=nearPoi();
+  if(poi)openEvent(poi);
+}
+window.addEventListener("keydown",function(e){
+  keys[e.code]=true;
+  if(e.code==="KeyE")tryInteract();
+  if(e.code==="Escape"&&state.freeRoam){state.freeRoam=false;el("hint").classList.add("hidden");finishGame();}
+  if(e.code.indexOf("Arrow")===0||e.code==="Space")e.preventDefault();
+});
+window.addEventListener("keyup",function(e){keys[e.code]=false;});
+window.addEventListener("resize",function(){resize();});
+function update(dt){
+  updateNpcs(dt);
+  if(!state.role||dialog.open||(state.over&&!state.freeRoam)){player.moving=false;return;}
+  var dx=0,dy=0;
+  if(keys.KeyW||keys.ArrowUp)dy-=1;
+  if(keys.KeyS||keys.ArrowDown)dy+=1;
+  if(keys.KeyA||keys.ArrowLeft)dx-=1;
+  if(keys.KeyD||keys.ArrowRight)dx+=1;
+  if(dx||dy){
+    var l=Math.hypot(dx,dy);dx/=l;dy/=l;
+    var sp=player.speed*dt;
+    var nx=player.x+dx*sp,ny=player.y+dy*sp;
+    if(walkable(nx,player.y))player.x=nx;
+    if(walkable(player.x,ny))player.y=ny;
+    player.moving=true;player.anim+=dt*9;
+  }else player.moving=false;
+  unlatch();
+  sceneTimer-=dt;
+  if(sceneTimer<=0){
+    triggerScene(!state.freeRoam);
+    sceneTimer=state.freeRoam?25+Math.random()*25:20+Math.random()*20;
   }
 }
-
-function renderLog() {
-  const log = el("log");
-  log.innerHTML = state.history.map(function(h) { return "<p>" + h + "</p>"; }).reverse().join("");
+var lastT=0;
+function tick(t){
+  var dt=Math.min(0.05,(t-lastT)/1000||0.016);lastT=t;
+  update(dt);draw();
+  requestAnimationFrame(tick);
 }
-
-function finishGame() {
-  el("game-screen").classList.add("hidden");
-  const end = el("end-screen");
-  end.classList.remove("hidden");
-  let total = 0;
-  Object.keys(state.stats).forEach(function(k) { total += state.stats[k]; });
-  const survived = state.year >= 1260;
-  let title, text, rank;
-  if (survived && total >= 280) {
-    title = "СЛАВА ГОСПОДИНУ ВЕЛИКОМУ НОВГОРОДУ";
-    text = ENDINGS_GOOD;
-    rank = "Тебя называют Отцем города";
-  } else if (survived) {
-    title = "ТЫ ПРАВИЛ ДО КОНЦА";
-    text = ENDINGS_MIXED;
-    rank = "Тебя помнят без восторга и без злобы";
-  } else {
-    title = "ТВОЁ ВРЕМЯ ИСТЕКЛО";
-    text = ENDINGS_BAD;
-    rank = "Тебя помнят мало и без тепла";
-  }
-  const statLine = Object.keys(state.stats).map(function(k) {
-    return STAT_INFO[k] + ": " + state.stats[k];
-  }).join(" · ");
-  end.innerHTML = "<div class='ending'>" +
-    "<h2>" + title + "</h2>" +
-    "<div class='rank'>" + rank + "</div>" +
-    "<p>" + text + "</p>" +
-    "<p style='color:#a89878; font-size:14px;'>" + ROLES[state.role].name + " · " + state.year + " год · " + statLine + "</p>" +
-    "<div class='ornament'>✦ ✦ ✦</div>" +
-    "<button class='btn' onclick='location.reload()'>Играть заново</button>" +
-    "</div>";
+function init(){
+  prerenderTerrain();buildMiniBase();resize();
+  var rolesEl=el("roles");
+  Object.keys(ROLES).forEach(function(key){
+    var role=ROLES[key];
+    var card=document.createElement("button");
+    card.className="role-card";
+    var hints=Object.keys(role.stats).map(function(k){return STAT_INFO[k]+": "+role.stats[k];}).join(" · ");
+    card.innerHTML="<h3>"+role.name+"</h3><p>"+role.desc+"</p><div class='stats-hint'>"+hints+"</div>";
+    card.onclick=function(){startGame(key);};
+    rolesEl.appendChild(card);
+  });
+  el("restart-btn").onclick=restart;
+  el("roam-btn").onclick=startFreeRoam;
+  requestAnimationFrame(tick);
 }
-
 init();
 </script>
 </body>
