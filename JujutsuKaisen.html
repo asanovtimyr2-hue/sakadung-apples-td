@@ -105,6 +105,11 @@
     background:rgba(0,0,0,.35);border:1px solid rgba(148,163,255,.4);border-radius:8px;color:#fff;padding:8px 10px;font-family:inherit;min-width:150px;}
   .danger-btn{border-color:rgba(248,113,113,.6);color:#fecaca;}
 
+  .token-pill{color:#f0abfc;border-color:rgba(240,171,252,.55);box-shadow:0 0 16px rgba(240,171,252,.22);}
+  .shop-card{padding:18px;border-radius:16px;border:1px solid rgba(240,171,252,.45);background:linear-gradient(145deg,rgba(76,29,149,.35),rgba(15,9,36,.85));text-align:center;max-width:560px;}
+  .shop-card h3{color:#f0abfc;font-size:22px;margin-bottom:8px;}.shop-card p{color:#c7d2fe;line-height:1.6;margin-bottom:12px;}
+  .quest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;width:100%;}.quest-card{padding:12px;border-radius:12px;border:1px solid rgba(148,163,255,.35);background:rgba(0,0,0,.22);text-align:left;}.quest-card.done{border-color:#34d399;}.quest-card h3{font-size:14px;color:#fff;margin-bottom:5px;}.quest-card p{font-size:11px;color:#c7d2fe;line-height:1.45;}.quest-card .quest-reward{color:#fbbf24;font-weight:800;margin-top:7px;}.quest-bar{height:7px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px;}.quest-bar span{display:block;height:100%;background:linear-gradient(90deg,#a855f7,#67e8f9);}
+
   /* game */
   html.fullscreen-fallback,html.fullscreen-fallback body{width:100%;height:100%;overflow:hidden;}
   html.fullscreen-fallback #game-screen{position:fixed;inset:0;z-index:100;}
@@ -161,10 +166,12 @@
       <h1 class="logo">JUJUTSU<br>KAISEN</h1>
     </div>
     <div class="logo-sub">Tower Defens · Curse Arena</div>
-    <div class="currency-pill">◈ <span data-currency>100</span> юаней</div>
+    <div class="currency-pill">◈ <span data-currency>100</span> юаней</div><div class="currency-pill token-pill">✦ <span data-tokens>0</span> проклятых токенов</div>
     <div class="menu-grid">
       <button id="play-btn" class="magic-btn">⚔ Играть</button>
       <button id="gacha-btn" class="magic-btn">🎁 Gacha</button>
+      <button id="shop-btn" class="magic-btn">🏪 Магазин</button>
+      <button id="quests-btn" class="magic-btn">✅ Квесты</button>
       <button id="inventory-btn" class="magic-btn">🎒 Инвентарь</button>
       <button id="settings-btn" class="magic-btn">⚙ Настройки</button>
     </div>
@@ -192,7 +199,7 @@
         <button class="difficulty-card" data-diff="nightmare"><span class="d-icon">🔴</span><span class="d-name">Кошмар</span><span class="d-waves">50 волн</span><span class="d-req">Нужен мифик<br>или выше</span></button>
       </div>
     </div>
-    <div id="endless-note" class="endless-note hidden">∞ Бесконечный режим: волны не заканчиваются. За каждую прожитую волну — <b>20 монет матча</b>. Сложность врагов растёт бесконечно.</div>
+    <div id="endless-note" class="endless-note hidden">∞ Бесконечный режим: за каждую волну — <b>20 монет матча</b>, а каждые <b>15 волн</b> дают <b>5 проклятых токенов</b>. Сложность врагов растёт бесконечно.</div>
     <div class="loadout-box">Экипировка: <b id="play-loadout">пуста</b><br><span id="play-requirement"></span></div>
     <div class="btn-row"><button id="start-match-btn" class="magic-btn">✨ Начать битву</button><button id="play-back-btn" class="magic-btn ghost">← Назад</button></div>
   </div>
@@ -209,6 +216,29 @@
       <span class="odds-item rarity-common">Коммон 49.89%</span><span class="odds-item rarity-uncommon">Анкоммон 30%</span><span class="odds-item rarity-rare">Редкий 15%</span><span class="odds-item rarity-epic">Эпик 4%</span><span class="odds-item rarity-legendary">Легендарный 1%</span><span class="odds-item rarity-mythic">Мифик 0.1%</span><span class="odds-item rarity-godly">Годли 0.01%</span>
     </div>
     <div class="btn-row"><button id="gacha-back-btn" class="magic-btn ghost">← Назад</button></div>
+  </div>
+</div>
+
+<div id="shop-screen" class="screen hidden">
+  <div class="scroll-panel wide">
+    <h2>🏪 Магазин проклятых токенов</h2>
+    <div class="currency-pill token-pill">✦ <span data-tokens>0</span> проклятых токенов</div>
+    <div class="shop-card"><h3>Крейт десяти теней</h3><p>Стоимость: <b>25 токенов</b>.<br>90% — 10 токенов · 9% — Меги Фусигуро (мифик)<br>1% — Махорага (годли)</p><button id="shop-crate-btn" class="magic-btn">✦ Открыть за 25 токенов</button></div>
+    <div id="shop-result" class="gacha-result">Токены даются за квесты и каждые 15 волн бесконечного режима.</div>
+    <div class="btn-row"><button id="shop-back-btn" class="magic-btn ghost">← Назад</button></div>
+  </div>
+</div>
+
+<div id="quests-screen" class="screen hidden">
+  <div class="scroll-panel wide">
+    <h2>✅ Квесты</h2>
+    <div class="currency-pill token-pill">✦ <span data-tokens>0</span> проклятых токенов</div>
+    <div class="opt-label">Ежедневные · обновление в 00:00 МСК · награда 5 токенов</div>
+    <div id="daily-quests" class="quest-grid"></div>
+    <div class="opt-label">Трёхчасовые · обновление каждые 3 часа · награда 2 токена</div>
+    <div id="short-quests" class="quest-grid"></div>
+    <div class="loadout-box">Награды выдаются автоматически при выполнении. Прогресс сохраняется между матчами.</div>
+    <div class="btn-row"><button id="quests-back-btn" class="magic-btn ghost">← Назад</button></div>
   </div>
 </div>
 
@@ -275,6 +305,7 @@
     <div class="admin-grid">
       <div class="admin-section-title">ПРОФИЛЬ</div>
       <label>Количество юаней<input id="admin-amount-input" type="number" value="1000" min="1"></label><button id="admin-give-currency-btn" class="magic-btn small">Выдать юани</button>
+      <label>Проклятые токены<input id="admin-tokens-input" type="number" value="100" min="1"></label><button id="admin-give-tokens-btn" class="magic-btn small">Выдать токены</button>
       <label>Юнит<select id="admin-unit-select"></select></label><button id="admin-give-unit-btn" class="magic-btn small">Выдать юнита</button>
     </div>
     <div class="btn-row"><button id="admin-close-btn" class="magic-btn ghost">Закрыть</button></div>
@@ -389,11 +420,10 @@ function U(id, name, version, rarity, damage, rate, range, kind, color, hair, ou
 }
 const UNITS = [
   U('panda', 'Панда', 'Jujutsu Kaisen', 'common', 7, 1, 130, 'ranged', '#94a3b8', '#e5e7eb', '#374151', '#f9fafb'),
-  U('megumi', 'Меги Фусигуро', '1 сезон', 'common', 9, .9, 140, 'ranged', '#38bdf8', '#1f2937', '#111827', '#67e8f9'),
   U('nobara', 'Нобара Кугисаки', '1 сезон', 'common', 11, .75, 150, 'melee', '#f87171', '#7f1d1d', '#450a0a', '#fecaca'),
   U('todo', 'Тодороки', '1 сезон', 'uncommon', 16, 1.1, 120, 'melee', '#fbbf24', '#111827', '#1e293b', '#fde047'),
   U('maki', 'Маки Дзэнъин', '1 сезон', 'uncommon', 18, 1, 145, 'ranged', '#fb7185', '#111827', '#111827', '#f43f5e'),
-  U('megumi-s2', 'Меги Фусигуро', '2 сезон', 'uncommon', 22, 1.05, 145, 'ranged', '#38bdf8', '#1f2937', '#172554', '#a5f3fc'),
+  U('megumi-spawner', 'Меги Фусигуро', 'Спавнер теней', 'mythic', 0, 0, 0, 'spawner', '#38bdf8', '#1f2937', '#111827', '#67e8f9'),
   U('yuji-s1', 'Юджи Итораи', '1 сезон', 'rare', 28, 1.25, 135, 'melee', '#fb923c', '#111827', '#1e293b', '#fdba74'),
   U('yuji-clamp', 'Юджи Итораи', 'Cursed Clamp', 'rare', 36, 1.2, 145, 'aoe', '#a78bfa', '#111827', '#312e81', '#c4b5fd'),
   U('gojo-student', 'Годжо Сатору', 'ученик', 'rare', 32, 1.1, 155, 'ranged', '#67e8f9', '#f8fafc', '#0f172a', '#a5f3fc'),
@@ -411,19 +441,21 @@ const UNITS = [
   U('inumaki', 'Toge Inumaki', '1 сезон', 'uncommon', 20, .85, 135, 'melee', '#a3e635', '#111827', '#422006', '#bef264'),
   U('yuta', 'Yuta Okkotsu', '3 сезон', 'legendary', 118, 1.2, 185, 'aoe', '#f87171', '#111827', '#111827', '#fbbf24'),
   U('choso', 'Choso', '3 сезон', 'epic', 72, 1.35, 155, 'melee', '#60a5fa', '#fde68a', '#eff6ff', '#93c5fd'),
-  U('mahoraga', 'Махорага', 'Божественный Генерал', 'legendary', 75, 1 / 2.75, 175, 'melee', '#fbbf24', '#f8fafc', '#111827', '#fbbf24')
+  U('mahoraga', 'Махорага', 'Божественный Генерал', 'godly', 75, 1 / 2.75, 175, 'melee', '#fbbf24', '#f8fafc', '#111827', '#fbbf24')
 ];
+UNITS.find(u => u.id === 'megumi-spawner').gacha = false;
 function calcUnitLimit(u) {
   const power = u.damage * u.rate * (1 + u.range / 250);
   return power >= 180 ? 1 : power >= 90 ? 2 : power >= 45 ? 3 : power >= 25 ? 4 : 5;
 }
-const UNIT_SIZES = { panda: .82, megumi: .88, nobara: .94, todo: 1.04, maki: .9, 'megumi-s2': .92, 'yuji-s1': 1, 'yuji-clamp': 1.02, 'gojo-student': 1.12, 'gojo-teacher': 1.22, 'yuji-s3': 1.08, 'sukuna-finger': 1.35, mahto: 1.12, 'gojo-void': 1.35, 'sukuna-king': 1.42, 'yuji-prime': 1.18, 'gojo-infinite': 1.38, 'sukuna-unnamed': 1.5, 'yuji-king': 1.25, nanami: 1.05, inumaki: .9, yuta: 1.15, choso: 1.02, mahoraga: 1.3 };
-const UNIT_MAX_LEVELS = { panda: 5, megumi: 5, nobara: 4, todo: 4, maki: 4, 'megumi-s2': 4, 'yuji-s1': 3, 'yuji-clamp': 3, 'gojo-student': 3, 'gojo-teacher': 3, 'yuji-s3': 3, 'sukuna-finger': 2, mahto: 2, 'gojo-void': 2, 'sukuna-king': 2, 'yuji-prime': 2, 'gojo-infinite': 2, 'sukuna-unnamed': 2, 'yuji-king': 2, nanami: 3, inumaki: 4, yuta: 2, choso: 3, mahoraga: 5 };
-const UNIT_ABILITIES = { panda: 'aoe', megumi: 'slow', nobara: 'pierce', todo: 'burn', maki: 'slow', 'megumi-s2': 'slow', 'yuji-s1': 'aoe', 'yuji-clamp': 'aoe', 'gojo-student': 'pierce', 'gojo-teacher': 'pierce', 'yuji-s3': 'aoe', 'sukuna-finger': 'burn', mahto: 'burn', 'gojo-void': 'pierce', 'sukuna-king': 'aoe', 'yuji-prime': 'aoe', 'gojo-infinite': 'pierce', 'sukuna-unnamed': 'burn', 'yuji-king': 'aoe', nanami: 'pierce', inumaki: 'slow', yuta: 'aoe', choso: 'pierce', mahoraga: 'aoe' };
-const ABILITY_NAMES = { aoe: 'AOE splash', pierce: 'Пробитие', burn: 'Поджигание', slow: 'Замедление' };
+const UNIT_SIZES = { panda: .82, 'megumi-spawner': 1.05, megumi: .88, nobara: .94, todo: 1.04, maki: .9, 'megumi-s2': .92, 'yuji-s1': 1, 'yuji-clamp': 1.02, 'gojo-student': 1.12, 'gojo-teacher': 1.22, 'yuji-s3': 1.08, 'sukuna-finger': 1.35, mahto: 1.12, 'gojo-void': 1.35, 'sukuna-king': 1.42, 'yuji-prime': 1.18, 'gojo-infinite': 1.38, 'sukuna-unnamed': 1.5, 'yuji-king': 1.25, nanami: 1.05, inumaki: .9, yuta: 1.15, choso: 1.02, mahoraga: 1.3 };
+const UNIT_MAX_LEVELS = { panda: 5, 'megumi-spawner': 5, megumi: 5, nobara: 4, todo: 4, maki: 4, 'megumi-s2': 4, 'yuji-s1': 3, 'yuji-clamp': 3, 'gojo-student': 3, 'gojo-teacher': 3, 'yuji-s3': 3, 'sukuna-finger': 2, mahto: 2, 'gojo-void': 2, 'sukuna-king': 2, 'yuji-prime': 2, 'gojo-infinite': 2, 'sukuna-unnamed': 2, 'yuji-king': 2, nanami: 3, inumaki: 4, yuta: 2, choso: 3, mahoraga: 5 };
+const UNIT_ABILITIES = { panda: 'aoe', 'megumi-spawner': 'spawner', megumi: 'slow', nobara: 'pierce', todo: 'burn', maki: 'slow', 'megumi-s2': 'slow', 'yuji-s1': 'aoe', 'yuji-clamp': 'aoe', 'gojo-student': 'pierce', 'gojo-teacher': 'pierce', 'yuji-s3': 'aoe', 'sukuna-finger': 'burn', mahto: 'burn', 'gojo-void': 'pierce', 'sukuna-king': 'aoe', 'yuji-prime': 'aoe', 'gojo-infinite': 'pierce', 'sukuna-unnamed': 'burn', 'yuji-king': 'aoe', nanami: 'pierce', inumaki: 'slow', yuta: 'aoe', choso: 'pierce', mahoraga: 'aoe' };
+const ABILITY_NAMES = { aoe: 'AOE splash', pierce: 'Пробитие', burn: 'Поджигание', slow: 'Замедление', spawner: 'Спавнер союзников' };
 const RARITY_COST = { common: 1, uncommon: 1.15, rare: 1.35, epic: 1.6, legendary: 1.9, mythic: 2.2, godly: 2.5 };
 const TECHNIQUES = {
   panda: { name: 'Cursed Corpse Shockwave', style: 'shockwave', color: '#f9fafb' },
+  'megumi-spawner': { name: 'Ten Shadows Spawn', style: 'shadows', color: '#67e8f9' },
   megumi: { name: 'Ten Shadows Technique', style: 'shadows', color: '#67e8f9' },
   'megumi-s2': { name: 'Ten Shadows Technique', style: 'shadows', color: '#a5f3fc' },
   nobara: { name: 'Resonance', style: 'needles', color: '#f87171' },
@@ -443,7 +475,7 @@ function techniqueFor(def) {
   if (id.indexOf('sukuna') === 0) return { name: 'Palatial Garden', style: 'domain', color: '#f87171' };
   return TECHNIQUES[id] || { name: 'Cursed Art', style: 'orb', color: def.accent || '#c4b5fd' };
 }
-UNITS.forEach(u => { u.limit = calcUnitLimit(u); u.size = UNIT_SIZES[u.id] || 1; u.maxLevel = UNIT_MAX_LEVELS[u.id] || 2; u.ability = UNIT_ABILITIES[u.id] || 'aoe'; const tech = techniqueFor(u); u.technique = tech.name; u.techniqueStyle = tech.style; u.techniqueColor = tech.color; if (u.id === 'mahoraga') u.limit = 1; });
+UNITS.forEach(u => { u.limit = calcUnitLimit(u); u.size = UNIT_SIZES[u.id] || 1; u.maxLevel = UNIT_MAX_LEVELS[u.id] || 2; u.ability = UNIT_ABILITIES[u.id] || 'aoe'; const tech = techniqueFor(u); u.technique = tech.name; u.techniqueStyle = tech.style; u.techniqueColor = tech.color; if (u.id === 'mahoraga' || u.kind === 'spawner') u.limit = 1; });
 const MAHORAGA_LEVELS = [
   { damage: 75, cd: 2.75, range: 175 },
   { damage: 100, cd: 2.5, range: 190 },
@@ -453,8 +485,17 @@ const MAHORAGA_LEVELS = [
 ];
 const MAHORAGA_UPGRADE_COSTS = [1000, 2000, 2500, 4000];
 const ENEMY_STUN_DURATION = 1.75;
+const MEGUMI_LEVELS = [
+  { interval: 25, units: [{ type: 'rabbit', count: 2, hp: 25 }] },
+  { interval: 22, units: [{ type: 'frog', count: 2, hp: 55 }] },
+  { interval: 22, units: [{ type: 'wolf', count: 1, hp: 125 }] },
+  { interval: 20, units: [{ type: 'orochi', count: 1, hp: 200 }, { type: 'elephant', count: 1, hp: 400 }] },
+  { interval: 30, units: [{ type: 'mahoraga-mini', count: 1, hp: 900 }] }
+];
+const MEGUMI_UPGRADE_COSTS = [750, 1250, 1450, 2650];
 function unitStats(def, level, unit) {
   const maxLevel = def.maxLevel || 2;
+  if (def.kind === 'spawner') { const config = MEGUMI_LEVELS[Math.max(0, Math.min(MEGUMI_LEVELS.length - 1, (level || 1) - 1))]; return { damage: 0, rate: 0, range: 0, cd: config.interval, splash: 0, pierce: 0, level, maxLevel, final: level >= maxLevel, ability: 'spawner' }; }
   if (def.id === 'mahoraga') {
     const index = Math.max(0, Math.min(MAHORAGA_LEVELS.length - 1, (level || 1) - 1)), base = MAHORAGA_LEVELS[index], adaptation = unit && unit.mahoraga ? unit.mahoraga : null, damageBonus = adaptation ? adaptation.damageBonus : 0, speedMul = adaptation ? adaptation.speedMul : 1, rate = speedMul / base.cd;
     return { damage: base.damage * (1 + damageBonus), rate, range: base.range, cd: base.cd / speedMul, splash: base.range * .55, pierce: 1, level, maxLevel, final: level >= maxLevel, ability: def.ability };
@@ -462,8 +503,8 @@ function unitStats(def, level, unit) {
   const final = level >= maxLevel, damage = def.damage * (1 + (level - 1) * .32 + (final ? .75 : 0)), rate = def.rate * (1 + (level - 1) * .07 + (final ? .15 : 0)), range = def.range + (level - 1) * 8 + (final ? 18 : 0);
   return { damage, rate, range, cd: 1 / rate, splash: 45 + level * 8 + (final ? 25 : 0), pierce: 1 + level + (final ? 2 : 0), level, maxLevel, final, ability: def.ability };
 }
-function placementCost(def) { if (def.id === 'mahoraga') return 1000; return Math.round((15 + Math.sqrt(def.damage) * 8 + def.range * .05) * (RARITY_COST[def.rarity] || 1)); }
-function upgradeCost(def, level) { if (def.id === 'mahoraga') return MAHORAGA_UPGRADE_COSTS[level - 1] || 0; return Math.round(placementCost(def) * (.45 + level * .35)); }
+function placementCost(def) { if (def.kind === 'spawner') return 500; if (def.id === 'mahoraga') return 1000; return Math.round((15 + Math.sqrt(def.damage) * 8 + def.range * .05) * (RARITY_COST[def.rarity] || 1)); }
+function upgradeCost(def, level) { if (def.kind === 'spawner') return MEGUMI_UPGRADE_COSTS[level - 1] || 0; if (def.id === 'mahoraga') return MAHORAGA_UPGRADE_COSTS[level - 1] || 0; return Math.round(placementCost(def) * (.45 + level * .35)); }
 const UNIT_MAP = {}; UNITS.forEach(u => { UNIT_MAP[u.id] = u; });
 function E(id, name, tier, hp, speed, r, color, hair, outfit, accent, boss) {
   return { id, name, tier, baseHp: hp, baseSpeed: speed, r, color, hair, outfit, accent, skin: '#c7a27a', boss: !!boss, kind: boss ? 'aoe' : 'melee' };
@@ -506,7 +547,7 @@ const DIFFICULTIES = {
 /* ---------- persistent meta progression ---------- */
 const SAVE_KEY = 'magical-battle-curse-arena-v2';
 let firstLaunch = false, storageOk = true;
-function freshMeta() { return { currency: 100, owned: {}, equipped: [], settings: { sound: true, autoSkip: true } }; }
+function freshMeta() { return { currency: 100, tokens: 0, owned: {}, equipped: [], quests: { dailyKey: '', shortKey: '', daily: {}, short: {} }, settings: { sound: true, autoSkip: true } }; }
 function loadMeta() {
   const base = freshMeta();
   try {
@@ -515,10 +556,14 @@ function loadMeta() {
     if (!raw) { firstLaunch = true; return base; }
     const saved = JSON.parse(raw);
     base.currency = Math.max(0, Math.floor(Number(saved.currency) || 0));
-    if (saved.owned && typeof saved.owned === 'object') for (const id of Object.keys(saved.owned)) if (UNIT_MAP[id]) base.owned[id] = Math.max(1, Math.floor(Number(saved.owned[id]) || 1));
+    base.tokens = Math.max(0, Math.floor(Number(saved.tokens) || 0));
+    if (saved.quests && typeof saved.quests === 'object') { base.quests.dailyKey = String(saved.quests.dailyKey || ''); base.quests.shortKey = String(saved.quests.shortKey || ''); for (const group of ['daily', 'short']) if (saved.quests[group] && typeof saved.quests[group] === 'object') base.quests[group] = saved.quests[group]; }
+    const legacyMegumi = saved.owned ? Math.max(0, Math.floor(Number(saved.owned.megumi) || 0) + Math.floor(Number(saved.owned['megumi-s2']) || 0)) : 0;
+    if (legacyMegumi) base.owned['megumi-spawner'] = legacyMegumi;
+    if (saved.owned && typeof saved.owned === 'object') for (const id of Object.keys(saved.owned)) if (UNIT_MAP[id]) base.owned[id] = (base.owned[id] || 0) + Math.max(1, Math.floor(Number(saved.owned[id]) || 1));
     if (Array.isArray(saved.equipped)) {
       const counts = {};
-      base.equipped = saved.equipped.filter(id => UNIT_MAP[id] && base.owned[id]).slice(0, 5).filter(id => { counts[id] = (counts[id] || 0) + 1; return counts[id] <= base.owned[id]; });
+      base.equipped = saved.equipped.map(id => id === 'megumi' || id === 'megumi-s2' ? 'megumi-spawner' : id).filter(id => UNIT_MAP[id] && base.owned[id]).slice(0, 5).filter(id => { counts[id] = (counts[id] || 0) + 1; return counts[id] <= base.owned[id]; });
     }
     if (saved.settings) { base.settings.sound = saved.settings.sound !== false; base.settings.autoSkip = saved.settings.autoSkip !== false; }
   } catch (e) { firstLaunch = true; }
@@ -535,8 +580,43 @@ function saveMeta() {
     storageOk = false; const status = $('#save-status'); if (status) status.textContent = 'Хранилище недоступно'; return false;
   }
 }
-function updateCurrencyUI() { $$('[data-currency]').forEach(el => { el.textContent = Math.floor(meta.currency); }); }
+function updateCurrencyUI() { $$('[data-currency]').forEach(el => { el.textContent = Math.floor(meta.currency); }); $$('[data-tokens]').forEach(el => { el.textContent = Math.floor(meta.tokens); }); }
 function addCurrency(amount) { meta.currency = Math.max(0, Math.floor(meta.currency + amount)); saveMeta(); updateCurrencyUI(); }
+function addTokens(amount) { meta.tokens = Math.max(0, Math.floor(meta.tokens + amount)); saveMeta(); updateCurrencyUI(); }
+
+const QUEST_DEFS = {
+  daily: [
+    { id: 'daily-waves', event: 'waves', target: 5, reward: 5, title: 'Пройди 5 волн', description: 'Заверши 5 волн в любом режиме.' },
+    { id: 'daily-kills', event: 'kills', target: 50, reward: 5, title: 'Убей 50 врагов', description: 'Уничтожь 50 врагов за все матчи.' },
+    { id: 'daily-place', event: 'placements', target: 3, reward: 5, title: 'Поставь 3 юнита', description: 'Размести 3 юнита в матчах.' }
+  ],
+  short: [
+    { id: 'short-waves', event: 'waves', target: 2, reward: 2, title: 'Пройди 2 волны', description: 'Заверши 2 волны за три часа.' },
+    { id: 'short-kills', event: 'kills', target: 20, reward: 2, title: 'Убей 20 врагов', description: 'Уничтожь 20 врагов за три часа.' },
+    { id: 'short-place', event: 'placements', target: 1, reward: 2, title: 'Поставь 1 юнита', description: 'Размести одного юнита в матче.' }
+  ]
+};
+function questKeys(now) { const msk = new Date(now + 3 * 60 * 60 * 1000); return { daily: msk.toISOString().slice(0, 10), short: String(Math.floor(msk.getTime() / 10800000)) }; }
+function refreshQuests() {
+  const keys = questKeys(Date.now()); let changed = false;
+  for (const group of ['daily', 'short']) {
+    const keyName = group + 'Key';
+    if (meta.quests[keyName] !== keys[group]) { meta.quests[keyName] = keys[group]; meta.quests[group] = {}; changed = true; }
+    for (const q of QUEST_DEFS[group]) if (!meta.quests[group][q.id]) { meta.quests[group][q.id] = { progress: 0, claimed: false }; changed = true; }
+  }
+  if (changed) saveMeta(); return meta.quests;
+}
+function questCard(group, q) { const state = meta.quests[group][q.id] || { progress: 0, claimed: false }, progress = Math.min(q.target, state.progress || 0), done = !!state.claimed; return '<div class="quest-card' + (done ? ' done' : '') + '"><h3>' + q.title + '</h3><p>' + q.description + '</p><div class="quest-bar"><span style="width:' + Math.min(100, progress / q.target * 100) + '%"></span></div><p>' + progress + ' / ' + q.target + (done ? ' · выполнено' : '') + '</p><div class="quest-reward">+' + q.reward + ' токенов</div></div>'; }
+function renderQuests() { refreshQuests(); $('#daily-quests').innerHTML = QUEST_DEFS.daily.map(q => questCard('daily', q)).join(''); $('#short-quests').innerHTML = QUEST_DEFS.short.map(q => questCard('short', q)).join(''); updateCurrencyUI(); }
+function questEvent(type, amount) {
+  refreshQuests(); let changed = false; const completed = [];
+  for (const group of ['daily', 'short']) for (const q of QUEST_DEFS[group]) {
+    const state = meta.quests[group][q.id]; if (!state || q.event !== type || state.claimed) continue;
+    state.progress = (state.progress || 0) + amount;
+    if (state.progress >= q.target) { state.claimed = true; meta.tokens += q.reward; changed = true; completed.push(q.title + ' +' + q.reward); }
+  }
+  if (changed) { saveMeta(); updateCurrencyUI(); if (!$('#quests-screen').classList.contains('hidden')) renderQuests(); for (const text of completed) toast('Квест выполнен: ' + text); }
+}
 function ownedUnits() { return UNITS.filter(u => (meta.owned[u.id] || 0) > 0); }
 function equippedUnits() { return meta.equipped.map(id => UNIT_MAP[id]).filter(Boolean); }
 function equippedCount(id) { return meta.equipped.filter(x => x === id).length; }
@@ -558,7 +638,7 @@ function maxEquippedRank() { return equippedUnits().reduce((m, u) => Math.max(m,
 
 /* ---------- screens and play setup ---------- */
 let playMode = 'campaign', playDiff = 'easy', playMap = 'shibuya';
-const SCREEN_IDS = ['menu-screen', 'play-screen', 'gacha-screen', 'inventory-screen', 'settings-screen', 'game-screen', 'gameover-screen'];
+const SCREEN_IDS = ['menu-screen', 'play-screen', 'gacha-screen', 'shop-screen', 'quests-screen', 'inventory-screen', 'settings-screen', 'game-screen', 'gameover-screen'];
 function showOnly(id) {
   SCREEN_IDS.forEach(s => $('#' + s).classList.toggle('hidden', s !== id));
   if (id === 'game-screen') MenuFX.stop(); else MenuFX.start();
@@ -611,7 +691,7 @@ function rollRarity() {
   for (const id of RARITY_ORDER) { sum += RARITIES[id].chance; if (roll < sum) return id; }
   return 'godly';
 }
-function rollUnit() { const rarity = rollRarity(), pool = UNITS.filter(u => u.rarity === rarity); return pool[randi(0, pool.length - 1)]; }
+function rollUnit() { const rarity = rollRarity(), pool = UNITS.filter(u => u.rarity === rarity && u.gacha !== false); return pool.length ? pool[randi(0, pool.length - 1)] : UNITS.find(u => u.gacha !== false); }
 let gachaSpin = null;
 function startGacha(count) {
   if (gachaSpin) return;
@@ -653,6 +733,15 @@ function renderGachaResults(results) {
 }
 function closeGacha() { if (gachaSpin && gachaSpin.raf) cancelAnimationFrame(gachaSpin.raf); gachaSpin = null; $('#gacha-overlay').classList.add('hidden'); renderInventory(); renderPlay(); }
 
+function openShopCrate() {
+  if (meta.tokens < 25) { Sound.error(); toast('Нужно 25 проклятых токенов'); return; }
+  const roll = Math.random() * 100; meta.tokens -= 25; let result = '';
+  if (roll < 90) { meta.tokens += 10; result = 'Выпало <b>+10 проклятых токенов</b>'; }
+  else if (roll < 99) { const unit = UNIT_MAP['megumi-spawner']; meta.owned[unit.id] = (meta.owned[unit.id] || 0) + 1; result = 'Выпал <b class="rarity-mythic">' + unit.name + ' · ' + unit.version + '</b>'; }
+  else { const unit = UNIT_MAP.mahoraga; meta.owned[unit.id] = (meta.owned[unit.id] || 0) + 1; result = 'Выпал <b class="rarity-godly">' + unit.name + ' · ' + unit.version + '</b>'; }
+  saveMeta(); updateCurrencyUI(); $('#shop-result').innerHTML = result; Sound.win();
+}
+
 /* ---------- settings and local admin panel ---------- */
 const ADMIN_CODE = String.fromCharCode(77, 66, 45, 65, 68, 77, 73, 78, 45, 50, 48, 50, 53);
 function isMatchActive() { return !$('#game-screen').classList.contains('hidden') && !G.over; }
@@ -686,7 +775,7 @@ const G = {
   mode: 'campaign', difficulty: 'easy', mapId: 'shibuya', map: MAPS.shibuya, segs: [], totalLen: 0,
   baseHP: 1250, baseMax: 1250, wave: 0, waveActive: false, spawnQueue: [], spawnTimer: 0,
   waveElapsed: 0, waveTotal: 0, waveResolved: 0, nextWaveTimer: 0, autoSkip: true, skipRequested: false,
-  enemies: [], units: [], projectiles: [], particles: [], numbers: [], beams: [], bolts: [], rings: [], techniques: [],
+  enemies: [], allies: [], units: [], projectiles: [], particles: [], numbers: [], beams: [], bolts: [], rings: [], techniques: [],
   selectedUnit: null, selectedSlot: null, selectedPlaced: null, adaptation: null, placedCounts: {}, totalPlaced: 0, nextInstanceId: 1,
   speed: 1, paused: false, over: false, time: 0, shake: 0, money: 0, kills: 0,
   mouse: { sx: 0, sy: 0, wx: 0, wy: 0, inside: false }
@@ -1325,7 +1414,7 @@ function ring(x, y, r0, r1, color, width) { G.rings.push({ x, y, r0, r1, c: colo
 function damageEnemy(e, dmg, color) {
   if (e.dead) return; e.hp -= dmg; addNumber(e.x + rand(-6, 6), toScreenY(e.y) - 75 * (e.r / 18) - 12, Math.round(dmg), color, 15); burst(e.x, toScreenY(e.y) - e.r, 3, color, 70);
   if (e.hp <= 0) {
-    e.dead = true; G.kills++; G.waveResolved++; const sy = toScreenY(e.y), bounty = e.boss ? 80 + G.wave * 5 : 5 + G.wave * 2; G.money += bounty;
+    e.dead = true; G.kills++; G.waveResolved++; questEvent('kills', 1); const sy = toScreenY(e.y), bounty = e.boss ? 80 + G.wave * 5 : 5 + G.wave * 2; G.money += bounty;
     burst(e.x, sy - e.r, e.boss ? 42 : 14, e.color, e.boss ? 260 : 150); ring(e.x, sy - e.r, 6, e.boss ? 90 : 34, e.color); addNumber(e.x, sy - e.r * 2 - 35, '+' + bounty, '#fbbf24', 13);
     if (e.boss) { G.shake = .5; Sound.boom(); } Sound.coin();
   }
@@ -1337,7 +1426,7 @@ function hurtBase(dmg) {
 function completeWave() {
   if (!G.waveActive) return; G.waveActive = false; G.spawnQueue = []; G.nextWaveTimer = 3; G.skipRequested = false;
   const diff = DIFFICULTIES[G.difficulty], reward = G.mode === 'endless' ? 20 : diff.rewardBase + G.wave * diff.rewardStep;
-  G.money += reward; addNumber(640, 155, '+' + reward + ' монет матча', '#fbbf24', 20); Sound.coin();
+  G.money += reward; if (G.mode === 'endless' && G.wave % 15 === 0) { addTokens(5); toast('Бесконечный режим: +5 проклятых токенов'); } questEvent('waves', 1); addNumber(640, 155, '+' + reward + ' монет матча', '#fbbf24', 20); Sound.coin();
   if (G.mode === 'campaign' && G.wave >= diff.waves) endGame(true);
 }
 function canSkipWave() { return G.waveActive && !G.skipRequested && (G.waveElapsed >= 20 || G.waveTotal > 0 && G.waveResolved / G.waveTotal >= .75); }
@@ -1379,8 +1468,9 @@ function tryPlace(wx, wy) {
   G.money -= cost;
   const placed = { isUnit: true, uid: id, slot, instanceId: G.nextInstanceId++, x: wx, y: wy, cd: 0, seed: rand(0, 10), level: 1, invested: cost };
   if (id === 'mahoraga') placed.mahoraga = { attempts: 0, damageBonus: 0, speedMul: 1, stunStage: 0 };
+  if (def.kind === 'spawner') placed.spawnCd = 0;
   G.units.push(placed);
-  G.placedCounts[key] = (G.placedCounts[key] || 0) + 1; G.totalPlaced++;
+  G.placedCounts[key] = (G.placedCounts[key] || 0) + 1; G.totalPlaced++; questEvent('placements', 1);
   burst(wx, toScreenY(wy), 16, def.color, 120); ring(wx, toScreenY(wy), 10, 50, def.color); Sound.place();
   if ((G.placedCounts[key] || 0) >= def.limit || G.totalPlaced >= 15) cancelSelection(); renderUnitPanel(); updateHUD();
 }
@@ -1441,10 +1531,19 @@ function positionUnitInfo() {
   left = clamp(left, 8, Math.max(8, wrap.clientWidth - pw - 8)); top = clamp(top, 8, Math.max(8, wrap.clientHeight - ph - 8));
   panel.style.left = left + 'px'; panel.style.top = top + 'px'; panel.style.right = 'auto';
 }
+function spawnerUnitText(config) { return config.units.map(x => ALLY_DEFS[x.type].name + ' ×' + x.count + ' · HP ' + x.hp).join(' + '); }
 function renderUnitInfo() {
   const panel = $('#unit-info'), u = G.selectedPlaced;
   if (!u || !G.units.includes(u)) { panel.classList.add('hidden'); return; }
   const def = UNIT_MAP[u.uid], level = u.level || 1, stats = unitStats(def, level, u), next = level < def.maxLevel ? unitStats(def, level + 1, u) : null, cost = next ? upgradeCost(def, level) : 0, refund = Math.floor((u.invested || 0) * .5);
+  if (def.kind === 'spawner') {
+    const config = MEGUMI_LEVELS[level - 1], nextConfig = level < def.maxLevel ? MEGUMI_LEVELS[level] : null;
+    panel.innerHTML = '<h3>' + def.name + '</h3><div class="info-sub">' + def.version + ' · уровень ' + level + '/' + def.maxLevel + '</div>' +
+      '<div class="info-ability">Спавн: ' + spawnerUnitText(config) + '<br>Каждые ' + config.interval + ' секунд' + (nextConfig ? '<br>Следующий уровень: ' + spawnerUnitText(nextConfig) + ' · ' + nextConfig.interval + 'с' : '') + '</div>' +
+      (next ? '<div class="info-cost">Прокачка: ' + cost + ' монет</div>' : '<div class="info-cost">Максимальный уровень</div>') +
+      '<div class="info-actions"><button id="unit-upgrade-btn" class="magic-btn small" ' + (next && G.money >= cost ? '' : 'disabled') + '>E Прокачать</button><button id="unit-sell-btn" class="magic-btn small ghost">Q Продать +' + refund + '</button></div>';
+    panel.classList.remove('hidden'); $('#unit-upgrade-btn').addEventListener('click', upgradeSelected); $('#unit-sell-btn').addEventListener('click', sellSelected); positionUnitInfo(); return;
+  }
   panel.innerHTML = '<h3>' + def.name + '</h3><div class="info-sub">' + def.version + ' · уровень ' + level + '/' + def.maxLevel + (u.mahoraga ? ' · адаптация ' + u.mahoraga.attempts + '/9' : '') + '</div>' +
     '<table><tr><td>Урон</td><td>' + Math.round(stats.damage) + (next ? ' → ' + Math.round(next.damage) : '') + '</td></tr>' +
     '<tr><td>Дальность / радиус</td><td>' + Math.round(stats.range) + (next ? ' → ' + Math.round(next.range) : '') + '</td></tr>' +
@@ -1530,6 +1629,43 @@ function renderAdaptationHUD() {
   for (let i = 0; i < 8; i++) { const a = i * TAU / 8; c.beginPath(); c.moveTo(Math.cos(a) * radius * .35, Math.sin(a) * radius * .35); c.lineTo(Math.cos(a) * radius, Math.sin(a) * radius); c.stroke(); } c.restore();
   c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = 5; c.beginPath(); c.arc(cx, cy, radius + 8, 0, TAU); c.stroke(); c.strokeStyle = adaptation.color; c.beginPath(); c.arc(cx, cy, radius + 8, -Math.PI / 2, -Math.PI / 2 + TAU * adaptation.progressValue); c.stroke();
 }
+const ALLY_DEFS = {
+  rabbit: { name: 'Заяц', hp: 25, speed: 68, r: 10, color: '#e5e7eb', accent: '#f8fafc' },
+  frog: { name: 'Лягушка', hp: 55, speed: 52, r: 12, color: '#9ca3af', accent: '#d1d5db' },
+  wolf: { name: 'Гончий', hp: 125, speed: 76, r: 14, color: '#6b7280', accent: '#e5e7eb' },
+  orochi: { name: 'Орочи', hp: 200, speed: 64, r: 15, color: '#4b5563', accent: '#a3e635', damage: 25, attackCd: 1 },
+  elephant: { name: 'Слон', hp: 400, speed: 24, r: 22, color: '#9ca3af', accent: '#e5e7eb' },
+  'mahoraga-mini': { name: 'Мини-Махорага', hp: 900, speed: 56, r: 17, color: '#f8fafc', accent: '#fbbf24', damage: 40, attackCd: 2 }
+};
+function spawnAlly(type, owner) {
+  const def = ALLY_DEFS[type], lane = rand(-10, 10), p = pathPos(G.totalLen, lane);
+  const a = { isAlly: true, type, def, owner: owner ? owner.instanceId : 0, hp: def.hp, maxHp: def.hp, speed: def.speed, d: 0, lane, x: p.x, y: p.y, r: def.r, attackCd: 0, attackAnim: 0, dead: false, seed: rand(0, 10) };
+  G.allies.push(a); return a;
+}
+function spawnMegumiWave(u) {
+  const config = MEGUMI_LEVELS[Math.max(0, Math.min(MEGUMI_LEVELS.length - 1, (u.level || 1) - 1))];
+  for (const group of config.units) for (let i = 0; i < group.count; i++) spawnAlly(group.type, u);
+  ring(G.map.crystal.x, toScreenY(G.map.crystal.y), 10, 65, '#67e8f9', 3);
+}
+function updateAllies(dt) {
+  for (const a of G.allies) {
+    if (a.dead) continue; a.attackAnim = Math.max(0, (a.attackAnim || 0) - dt); a.attackCd -= dt;
+    const range = a.type === 'orochi' ? 42 : a.type === 'mahoraga-mini' ? 80 : 0;
+    if (range && a.attackCd <= 0) {
+      let target = null, best = Infinity;
+      for (const e of G.enemies) if (!e.dead) { const d = Math.hypot(a.x - e.x, a.y - e.y); if (d <= range && d < best) { best = d; target = e; } }
+      if (target) { a.attackCd = a.def.attackCd; a.attackAnim = .25; damageEnemy(target, a.def.damage, a.def.accent); if (a.type === 'orochi') { target.allyPoisonLeft = 20; target.allyPoisonUntil = G.time + 2; target.allyPoisonTick = .5; } }
+    }
+    a.d += a.speed * dt; if (a.d >= G.totalLen) { a.dead = true; continue; }
+    const p = pathPos(G.totalLen - a.d, a.lane); a.x = p.x; a.y = p.y;
+    for (const e of G.enemies) {
+      if (e.dead || Math.hypot(a.x - e.x, a.y - e.y) >= a.r + e.r + 4) continue;
+      const allyDamage = Math.max(0, a.hp), enemyDamage = Math.max(0, e.hp); a.hp -= enemyDamage; damageEnemy(e, allyDamage, a.def.accent);
+      if (a.hp <= 0) { a.dead = true; burst(a.x, toScreenY(a.y) - 15, 10, a.def.color, 100); } break;
+    }
+  }
+  G.allies = G.allies.filter(a => !a.dead);
+}
 function update(dt) {
   G.time += dt; if (G.waveActive) G.waveElapsed += dt;
   if (!G.waveActive && !G.over && (G.mode === 'endless' || G.wave < DIFFICULTIES[G.difficulty].waves)) {
@@ -1540,22 +1676,27 @@ function update(dt) {
   for (const e of G.enemies) {
     if (e.dead) continue; e.attackAnim = Math.max(0, (e.attackAnim || 0) - dt);
     if (e.burnUntil > G.time) { e.burnTick -= dt; if (e.burnTick <= 0) { e.burnTick = .5; damageEnemy(e, e.burnDps * .5, '#fb923c'); if (e.dead) continue; } }
+    if (e.allyPoisonLeft > 0) { e.allyPoisonTick -= dt; if (e.allyPoisonTick <= 0) { e.allyPoisonTick = .5; const poisonDamage = Math.min(5, e.allyPoisonLeft); e.allyPoisonLeft -= poisonDamage; if (e.allyPoisonLeft <= 0) e.allyPoisonUntil = 0; damageEnemy(e, poisonDamage, '#a3e635'); if (e.dead) continue; } }
     const frozen = e.freezeUntil > G.time;
     if (!frozen && enemyCanStun(e)) {
       e.specialCd -= dt;
       if (e.specialCd <= 0) {
-        e.specialCd = 6; e.attackAnim = .35; let stunned = 0, adapted = 0;
+        let stunned = 0, adapted = 0;
         for (const u of G.units) if (Math.hypot(u.x - e.x, u.y - e.y) < 190) { const result = applyEnemyStun(u, e); if (result.stunned) stunned++; if (result.adapted) adapted++; }
-        if (stunned || adapted) { ring(e.x, toScreenY(e.y), 10, 190, adapted ? '#fbbf24' : '#c084fc', 4); G.shake = .25; if (stunned) toast('Босс оглушил юнитов!'); }
+        if (stunned || adapted) { e.attackAnim = .35; e.specialCd = 6; ring(e.x, toScreenY(e.y), 10, 190, adapted ? '#fbbf24' : '#c084fc', 4); G.shake = .25; if (stunned) toast('Босс оглушил юнитов!'); }
+        else e.specialCd = .5;
       }
     }
     if (!frozen) { let sp = e.speed; if (e.slowUntil > G.time) sp *= 1 - (e.slowFactor || .45); e.d += sp * dt; if (e.d >= G.totalLen) { e.dead = true; hurtBase(e.hp); continue; } }
     const p = pathPos(e.d, e.lane); e.x = p.x; e.y = p.y;
   }
+  updateAllies(dt);
   for (const u of G.units) {
     u.attackAnim = Math.max(0, (u.attackAnim || 0) - dt);
     if (u.stunUntil > G.time) { u.cd = Math.max(u.cd, .2); continue; }
-    u.cd -= dt; if (u.cd > 0) continue; const def = UNIT_MAP[u.uid], stats = unitStats(def, u.level || 1, u); let target = null, bestD = -1;
+    const def = UNIT_MAP[u.uid];
+    if (def.kind === 'spawner') { u.spawnCd = (u.spawnCd || 0) - dt; if (u.spawnCd <= 0) { u.spawnCd = unitStats(def, u.level || 1, u).cd; spawnMegumiWave(u); } continue; }
+    u.cd -= dt; if (u.cd > 0) continue; const stats = unitStats(def, u.level || 1, u); let target = null, bestD = -1;
     for (const e of G.enemies) if (!e.dead && dist2(u.x, u.y, e.x, e.y) <= stats.range * stats.range && e.d > bestD) { bestD = e.d; target = e; }
     if (target) { u.cd = stats.cd; fireUnit(u, def, target); }
   }
@@ -1578,6 +1719,20 @@ function drawPlacedUnit(u) {
   drawCharacterModel(ctx, def, sx, sy, .72 * (def.size || 1), G.time + u.seed, { aura: true, attack: clamp((u.attackAnim || 0) / .3, 0, 1) });
   ctx.fillStyle = def.accent; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center'; ctx.fillText('L' + (u.level || 1), sx, sy - 64 * (def.size || 1));
   if (u.stunUntil > G.time) { ctx.fillStyle = '#c084fc'; ctx.font = 'bold 12px system-ui'; ctx.fillText('STUN', sx, sy - 82 * (def.size || 1)); for (let i = 0; i < 3; i++) { const a = G.time * 5 + i * TAU / 3; ctx.beginPath(); ctx.arc(sx + Math.cos(a) * 18, sy - 72 + Math.sin(a) * 6, 2.5, 0, TAU); ctx.fill(); } }
+}
+function drawAlly(a) {
+  const def = a.def, sx = a.x, sy = toScreenY(a.y), scale = a.type === 'elephant' ? 1.05 : a.type === 'mahoraga-mini' ? .48 : .72;
+  if (a.type === 'mahoraga-mini') drawMahoragaUnit(ctx, Object.assign({}, def, { id: 'mahoraga' }), sx, sy, scale, G.time + a.seed, { attack: clamp((a.attackAnim || 0) / .25, 0, 1) });
+  else {
+    ctx.save(); ctx.translate(sx, sy); ctx.scale(scale, scale); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(0, 0, 20, 6, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = '#111827'; ctx.lineWidth = 2; ctx.fillStyle = def.color;
+    if (a.type === 'rabbit') { ctx.beginPath(); ctx.ellipse(0, -15, 12, 16, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(0, -34, 10, 0, TAU); ctx.fill(); ctx.stroke(); ctx.fillStyle = def.accent; roundedRect(ctx, -8, -58, 6, 25, 3); ctx.fill(); roundedRect(ctx, 3, -58, 6, 25, 3); ctx.fill(); }
+    else if (a.type === 'frog') { ctx.beginPath(); ctx.ellipse(0, -14, 19, 14, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.fillStyle = def.accent; ctx.beginPath(); ctx.arc(-8, -29, 6, 0, TAU); ctx.arc(8, -29, 6, 0, TAU); ctx.fill(); ctx.fillStyle = '#111827'; ctx.beginPath(); ctx.arc(-8, -30, 2, 0, TAU); ctx.arc(8, -30, 2, 0, TAU); ctx.fill(); }
+    else if (a.type === 'orochi') { ctx.strokeStyle = def.color; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-20, -5); ctx.quadraticCurveTo(-5, -35, 12, -12); ctx.quadraticCurveTo(25, 5, 30, -20); ctx.stroke(); ctx.strokeStyle = def.accent; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(30, -22, 7, 0, TAU); ctx.stroke(); }
+    else { ctx.beginPath(); ctx.ellipse(0, -22, a.type === 'elephant' ? 25 : 21, a.type === 'elephant' ? 20 : 15, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(a.type === 'elephant' ? 20 : 17, -35, a.type === 'elephant' ? 13 : 10, 0, TAU); ctx.fill(); ctx.stroke(); if (a.type === 'elephant') { ctx.strokeStyle = def.accent; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(27, -32); ctx.quadraticCurveTo(38, -15, 27, -3); ctx.stroke(); } else { ctx.fillStyle = def.accent; ctx.beginPath(); ctx.moveTo(12, -43); ctx.lineTo(17, -53); ctx.lineTo(22, -42); ctx.fill(); } }
+    ctx.restore();
+  }
+  const top = sy - (a.type === 'elephant' ? 70 : 55) * scale, w = 34; ctx.fillStyle = 'rgba(5,2,15,.8)'; ctx.fillRect(sx - w / 2 - 1, top - 1, w + 2, 7); ctx.fillStyle = '#67e8f9'; ctx.fillRect(sx - w / 2, top, w * clamp(a.hp / a.maxHp, 0, 1), 5); ctx.fillStyle = def.accent; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'center'; ctx.fillText(def.name, sx, top - 5);
 }
 function drawEnemy(e) {
   const sx = e.x, sy = toScreenY(e.y), scale = e.r / 18 * (e.def.size || 1), frozen = e.freezeUntil > G.time, slowed = e.slowUntil > G.time, burning = e.burnUntil > G.time;
@@ -1674,7 +1829,7 @@ function render() {
   drawMapBackground(ctx, G.mapId, GAME_W, GAME_H, G.time, false);
   drawPortal(ctx, G.map.path[0][0], toScreenY(G.map.path[0][1]), G.time, G.map.accent);
   drawBaseCrystal(ctx, G.map.crystal.x, toScreenY(G.map.crystal.y), clamp(G.baseHP / G.baseMax, 0, 1), G.time);
-  const sorted = G.units.concat(G.enemies).sort((a, b) => a.y - b.y); for (const u of sorted) { if (u.isUnit) drawPlacedUnit(u); else drawEnemy(u); }
+  const sorted = G.units.concat(G.enemies, G.allies).sort((a, b) => a.y - b.y); for (const u of sorted) { if (u.isUnit) drawPlacedUnit(u); else if (u.isAlly) drawAlly(u); else drawEnemy(u); }
   drawProjectiles(); drawEffects(); drawGhost(); ctx.restore(); drawVignette();
 }
 
@@ -1714,7 +1869,7 @@ function startGame() {
   const req = matchRequirement(); if (!req.ok) { Sound.error(); toast(req.text); return; }
   G.mode = playMode; G.difficulty = playMode === 'endless' ? 'endless' : playDiff; G.mapId = playMap; G.map = MAPS[playMap]; setMapSegments();
   G.baseHP = G.baseMax = 1250; G.wave = 0; G.waveActive = false; G.spawnQueue = []; G.spawnTimer = 0; G.waveElapsed = 0; G.waveTotal = 0; G.waveResolved = 0; G.skipRequested = false;
-  G.enemies = []; G.units = []; G.projectiles = []; G.particles = []; G.numbers = []; G.beams = []; G.bolts = []; G.rings = []; G.techniques = []; G.adaptation = null; G.selectedUnit = null; G.selectedSlot = null; G.selectedPlaced = null; G.placedCounts = {}; G.totalPlaced = 0; G.nextInstanceId = 1; G.money = 500 + DIFFICULTIES[G.difficulty].req * 100; hideUnitInfo();
+  G.enemies = []; G.allies = []; G.units = []; G.projectiles = []; G.particles = []; G.numbers = []; G.beams = []; G.bolts = []; G.rings = []; G.techniques = []; G.adaptation = null; G.selectedUnit = null; G.selectedSlot = null; G.selectedPlaced = null; G.placedCounts = {}; G.totalPlaced = 0; G.nextInstanceId = 1; G.money = 500 + DIFFICULTIES[G.difficulty].req * 100; hideUnitInfo();
   G.speed = 1; G.paused = false; G.over = false; G.time = 0; G.shake = 0; G.kills = 0; G.nextWaveTimer = 5; G.autoSkip = meta.settings.autoSkip !== false; saveMeta();
   $('#pause-overlay').classList.add('hidden'); showOnly('game-screen'); fitCanvas(); renderUnitPanel(); startGameLoop(); updateHUD();
 }
@@ -1732,10 +1887,13 @@ function togglePause(force) { if (G.over) return; G.paused = force !== undefined
 
 /* ---------- UI wiring ---------- */
 $('#play-btn').addEventListener('click', () => { Sound.ensure(); Sound.click(); renderPlay(); showOnly('play-screen'); });
+$('#shop-btn').addEventListener('click', () => { Sound.click(); updateCurrencyUI(); showOnly('shop-screen'); });
+$('#quests-btn').addEventListener('click', () => { Sound.click(); renderQuests(); showOnly('quests-screen'); });
+$('#shop-crate-btn').addEventListener('click', openShopCrate);
 $('#gacha-btn').addEventListener('click', () => { Sound.click(); updateCurrencyUI(); showOnly('gacha-screen'); });
 $('#inventory-btn').addEventListener('click', () => { Sound.click(); renderInventory(); showOnly('inventory-screen'); });
 $('#settings-btn').addEventListener('click', () => { Sound.click(); syncSettings(); showOnly('settings-screen'); });
-['play-back-btn', 'gacha-back-btn', 'inventory-back-btn', 'settings-back-btn'].forEach(id => $('#' + id).addEventListener('click', () => { Sound.click(); toMenu(); }));
+['play-back-btn', 'gacha-back-btn', 'shop-back-btn', 'quests-back-btn', 'inventory-back-btn', 'settings-back-btn'].forEach(id => $('#' + id).addEventListener('click', () => { Sound.click(); toMenu(); }));
 $$('.mode-btn').forEach(b => b.addEventListener('click', () => { playMode = b.dataset.mode; Sound.click(); renderPlay(); }));
 $$('.difficulty-card').forEach(b => b.addEventListener('click', () => { playDiff = b.dataset.diff; Sound.click(); renderPlay(); }));
 $$('.map-card').forEach(b => b.addEventListener('click', () => { playMap = b.dataset.map; Sound.click(); renderPlay(); }));
@@ -1747,6 +1905,7 @@ $('#save-now-btn').addEventListener('click', () => { if (saveMeta()) toast('Пр
 $('#admin-open-btn').addEventListener('click', () => openAdmin()); $('#pause-admin-btn').addEventListener('click', () => openAdmin($('#pause-admin-code-input'))); $('#admin-close-btn').addEventListener('click', () => $('#admin-overlay').classList.add('hidden'));
 $('#admin-give-match-money-btn').addEventListener('click', adminGiveMatchMoney); $('#admin-skip-wave-btn').addEventListener('click', adminSkipWave); $('#admin-spawn-enemy-btn').addEventListener('click', adminSpawnEnemy);
 $('#admin-give-currency-btn').addEventListener('click', () => { const n = Math.max(1, Math.floor(Number($('#admin-amount-input').value) || 0)); addCurrency(n); toast('Выдано ' + n + ' юаней'); });
+$('#admin-give-tokens-btn').addEventListener('click', () => { const n = Math.max(1, Math.floor(Number($('#admin-tokens-input').value) || 0)); addTokens(n); toast('Выдано ' + n + ' проклятых токенов'); });
 $('#admin-give-unit-btn').addEventListener('click', () => { const id = $('#admin-unit-select').value; if (!UNIT_MAP[id]) return; meta.owned[id] = (meta.owned[id] || 0) + 1; saveMeta(); renderInventory(); toast('Юнит добавлен в коллекцию'); });
 $('#reset-save-btn').addEventListener('click', resetProgress);
 $('#next-wave-btn').addEventListener('click', () => { Sound.ensure(); startNextWave(); }); $('#skip-wave-btn').addEventListener('click', skipWave);
@@ -1775,7 +1934,7 @@ document.addEventListener('fullscreenchange', fitCanvas);
 document.addEventListener('visibilitychange', () => { if (document.hidden && !$('#game-screen').classList.contains('hidden') && !G.over && !G.paused) togglePause(true); });
 
 /* ---------- init ---------- */
-MenuFX.init($('#menu-fx')); if (firstLaunch) { saveMeta(); setTimeout(() => toast('Первый вход: +100 юаней'), 400); } window.addEventListener('beforeunload', saveMeta); Sound.muted = !meta.settings.sound; updateCurrencyUI(); populateAdminUnits(); populateAdminEnemies(); renderPlay(); renderInventory(); syncSettings(); setMapSegments();
+MenuFX.init($('#menu-fx')); if (firstLaunch) { saveMeta(); setTimeout(() => toast('Первый вход: +100 юаней'), 400); } window.addEventListener('beforeunload', saveMeta); Sound.muted = !meta.settings.sound; updateCurrencyUI(); populateAdminUnits(); populateAdminEnemies(); refreshQuests(); renderQuests(); renderPlay(); renderInventory(); syncSettings(); setMapSegments();
 </script>
 </body>
 </html>
