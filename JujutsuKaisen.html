@@ -89,12 +89,12 @@
   .equip-slots{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;width:100%;}
   .equip-slot{width:112px;height:92px;border-radius:12px;border:1px dashed rgba(196,181,253,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#a5b4fc;font-size:11px;background:rgba(0,0,0,.18);cursor:pointer;overflow:hidden;}
   .equip-slot.filled{border-style:solid;border-color:#c4b5fd;background:rgba(76,29,149,.25);color:#fff;}
-  .equip-slot canvas{width:58px;height:58px;}.equip-slot span{font-size:10px;max-width:105px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .equip-slot canvas{width:68px;height:68px;}.equip-slot span{font-size:10px;max-width:105px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .inventory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;width:100%;max-height:390px;overflow:auto;padding:3px;}
   .unit-card{position:relative;cursor:pointer;color:var(--text);border:1px solid rgba(148,163,255,.3);border-radius:13px;background:linear-gradient(160deg,rgba(59,42,99,.5),rgba(18,11,38,.85));padding:8px;display:flex;flex-direction:column;align-items:center;gap:3px;transition:.15s;}
   .unit-card:hover{transform:translateY(-3px);border-color:#c4b5fd;box-shadow:0 0 15px rgba(168,85,247,.5);}
   .unit-card.equipped{border-color:#f0abfc;box-shadow:0 0 17px rgba(217,70,239,.65);background:linear-gradient(160deg,rgba(124,58,237,.5),rgba(59,7,100,.85));}
-  .unit-card canvas{width:82px;height:82px;}.unit-card .u-name{font-size:13px;font-weight:750;text-align:center;}.unit-card .u-version{font-size:10px;color:#c4b5fd;text-align:center;}
+  .unit-card canvas{width:112px;height:112px;}.unit-card .u-name{font-size:13px;font-weight:750;text-align:center;}.unit-card .u-version{font-size:10px;color:#c4b5fd;text-align:center;}
   .unit-card .u-stats{font-size:10px;color:#a5b4fc;text-align:center;line-height:1.45;}.unit-card .u-limit{font-size:11px;color:#7dd3fc;font-weight:700;}
   .unit-card .u-equipped{position:absolute;top:5px;right:6px;color:#f0abfc;font-size:15px;}
   .empty-note{color:#a5b4fc;font-size:14px;text-align:center;padding:25px;line-height:1.7;}
@@ -106,7 +106,7 @@
   .danger-btn{border-color:rgba(248,113,113,.6);color:#fecaca;}
 
   .token-pill{color:#f0abfc;border-color:rgba(240,171,252,.55);box-shadow:0 0 16px rgba(240,171,252,.22);}
-  .shop-card{padding:18px;border-radius:16px;border:1px solid rgba(240,171,252,.45);background:linear-gradient(145deg,rgba(76,29,149,.35),rgba(15,9,36,.85));text-align:center;max-width:560px;}
+  .shop-card{padding:18px;border-radius:16px;border:1px solid rgba(240,171,252,.45);background:linear-gradient(145deg,rgba(76,29,149,.35),rgba(15,9,36,.85));text-align:center;max-width:900px;}.shop-visual{display:block;width:100%;height:auto;max-height:300px;border-radius:14px;border:1px solid rgba(248,113,113,.55);background:#3b0712;box-shadow:0 0 28px rgba(248,113,113,.25);}.unit-info-portrait{float:right;width:72px;height:72px;margin:0 0 6px 8px;border-radius:10px;background:rgba(0,0,0,.25);}
   .shop-card h3{color:#f0abfc;font-size:22px;margin-bottom:8px;}.shop-card p{color:#c7d2fe;line-height:1.6;margin-bottom:12px;}
   .quest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;width:100%;}.quest-card{padding:12px;border-radius:12px;border:1px solid rgba(148,163,255,.35);background:rgba(0,0,0,.22);text-align:left;}.quest-card.done{border-color:#34d399;}.quest-card h3{font-size:14px;color:#fff;margin-bottom:5px;}.quest-card p{font-size:11px;color:#c7d2fe;line-height:1.45;}.quest-card .quest-reward{color:#fbbf24;font-weight:800;margin-top:7px;}.quest-bar{height:7px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px;}.quest-bar span{display:block;height:100%;background:linear-gradient(90deg,#a855f7,#67e8f9);}
 
@@ -223,7 +223,7 @@
   <div class="scroll-panel wide">
     <h2>🏪 Магазин проклятых токенов</h2>
     <div class="currency-pill token-pill">✦ <span data-tokens>0</span> проклятых токенов</div>
-    <div class="shop-card"><h3>Крейт десяти теней</h3><p>Стоимость: <b>25 токенов</b>.<br>90% — 10 токенов · 9% — Меги Фусигуро (мифик)<br>1% — Махорага (годли)</p><button id="shop-crate-btn" class="magic-btn">✦ Открыть за 25 токенов</button></div>
+    <div class="shop-card"><h3>Крейт десяти теней</h3><canvas id="shop-crate-canvas" class="shop-visual" width="900" height="300" role="img" aria-label="Крейт десяти теней и превью наград"></canvas><p>Стоимость: <b>25 токенов</b>.<br>90% — 10 токенов · 9% — Меги Фусигуро (мифик)<br>1% — Махорага (годли)</p><button id="shop-crate-btn" class="magic-btn">✦ Открыть за 25 токенов</button></div>
     <div id="shop-result" class="gacha-result">Токены даются за квесты и каждые 15 волн бесконечного режима.</div>
     <div class="btn-row"><button id="shop-back-btn" class="magic-btn ghost">← Назад</button></div>
   </div>
@@ -733,13 +733,44 @@ function renderGachaResults(results) {
 }
 function closeGacha() { if (gachaSpin && gachaSpin.raf) cancelAnimationFrame(gachaSpin.raf); gachaSpin = null; $('#gacha-overlay').classList.add('hidden'); renderInventory(); renderPlay(); }
 
+function drawSpeakerBot(c, x, y, scale, time, accent) {
+  const walk = Math.sin(time * 8 + x) * 3; c.save(); c.translate(x, y); c.scale(scale, scale); c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.ellipse(0, 0, 25, 7, 0, 0, TAU); c.fill();
+  c.strokeStyle = '#111827'; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(-10, -20); c.lineTo(-14 + walk, 0); c.moveTo(10, -20); c.lineTo(14 - walk, 0); c.stroke();
+  const body = c.createLinearGradient(-25, -75, 25, -15); body.addColorStop(0, '#374151'); body.addColorStop(1, '#030712'); c.fillStyle = body; roundedRect(c, -25, -75, 50, 58, 10); c.fill(); c.strokeStyle = accent; c.lineWidth = 2; c.stroke();
+  c.fillStyle = '#111827'; c.beginPath(); c.arc(0, -82, 22, 0, TAU); c.fill(); c.strokeStyle = accent; c.lineWidth = 3; c.beginPath(); c.arc(0, -82, 15, 0, TAU); c.stroke(); c.fillStyle = accent; c.beginPath(); c.arc(0, -82, 6 + Math.sin(time * 5) * 1.5, 0, TAU); c.fill();
+  c.strokeStyle = '#374151'; c.lineWidth = 7; c.beginPath(); c.moveTo(-23, -60); c.lineTo(-38, -35 + walk); c.moveTo(23, -60); c.lineTo(38, -35 - walk); c.stroke(); c.restore();
+}
+function drawShopCrate(c, x, y, scale, time) {
+  c.save(); c.translate(x, y); c.scale(scale, scale); const pulse = 1 + Math.sin(time * 3) * .025; c.scale(pulse, pulse); c.fillStyle = 'rgba(0,0,0,.45)'; c.beginPath(); c.ellipse(0, 5, 105, 20, 0, 0, TAU); c.fill();
+  const body = c.createLinearGradient(-80, -150, 80, 0); body.addColorStop(0, '#4b5563'); body.addColorStop(.45, '#111827'); body.addColorStop(1, '#030712'); c.fillStyle = body; roundedRect(c, -82, -145, 164, 140, 18); c.fill(); c.strokeStyle = '#f87171'; c.lineWidth = 3; c.stroke();
+  c.fillStyle = '#1f2937'; roundedRect(c, -105, -135, 30, 120, 8); c.fill(); roundedRect(c, 75, -135, 30, 120, 8); c.fill(); c.fillStyle = '#f87171'; for (const side of [-1, 1]) { c.beginPath(); c.arc(side * 90, -105, 9, 0, TAU); c.fill(); c.beginPath(); c.arc(side * 90, -65, 9, 0, TAU); c.fill(); }
+  c.fillStyle = '#374151'; c.beginPath(); c.moveTo(-82, -145); c.lineTo(-55, -175); c.lineTo(65, -175); c.lineTo(82, -145); c.closePath(); c.fill(); c.strokeStyle = '#9ca3af'; c.lineWidth = 2; c.stroke();
+  for (const side of [-1, 1]) { const glow = c.createRadialGradient(side * 38, -80, 3, side * 38, -80, 34); glow.addColorStop(0, '#fecaca'); glow.addColorStop(.35, '#ef4444'); glow.addColorStop(1, '#450a0a'); c.fillStyle = glow; c.beginPath(); c.arc(side * 38, -80, 31, 0, TAU); c.fill(); c.strokeStyle = '#f87171'; c.lineWidth = 3; c.stroke(); }
+  c.fillStyle = '#f87171'; c.shadowColor = '#ef4444'; c.shadowBlur = 18; c.beginPath(); c.arc(0, -35, 10 + Math.sin(time * 4) * 2, 0, TAU); c.fill(); c.shadowBlur = 0; c.restore();
+}
+function drawTokenIcon(c, x, y, radius) {
+  const g = c.createRadialGradient(x - radius * .3, y - radius * .3, 2, x, y, radius); g.addColorStop(0, '#fef08a'); g.addColorStop(.5, '#fbbf24'); g.addColorStop(1, '#a855f7'); c.fillStyle = g; c.beginPath(); c.arc(x, y, radius, 0, TAU); c.fill(); c.strokeStyle = '#fef08a'; c.lineWidth = 3; c.stroke(); c.fillStyle = '#451a03'; c.font = 'bold ' + Math.round(radius) + 'px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('✦', x, y + 2);
+}
+function renderShopVisuals() {
+  const cnv = $('#shop-crate-canvas'); if (!cnv) return; const c = cnv.getContext('2d'), w = cnv.width, h = cnv.height; c.clearRect(0, 0, w, h);
+  const bg = c.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#450a0a'); bg.addColorStop(.55, '#9f1239'); bg.addColorStop(1, '#3b0712'); c.fillStyle = bg; c.fillRect(0, 0, w, h);
+  c.fillStyle = 'rgba(255,255,255,.08)'; for (let i = 0; i < 14; i++) { c.beginPath(); c.arc((i * 83) % w, (i * 47) % h, 2 + i % 3, 0, TAU); c.fill(); }
+  drawSpeakerBot(c, 55, 275, .72, 0, '#f87171'); drawSpeakerBot(c, 295, 275, .72, 0, '#f87171'); drawShopCrate(c, 175, 265, 1.05, 0);
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.font = 'bold 22px system-ui'; c.fillText('КРЕЙТ ДЕСЯТИ ТЕНЕЙ', 590, 28);
+  const rewards = [{ x: 450, label: '90% · +10 токенов', unit: null }, { x: 640, label: '9% · Меги', unit: UNIT_MAP['megumi-spawner'] }, { x: 830, label: '1% · Махорага', unit: UNIT_MAP.mahoraga }];
+  for (const reward of rewards) {
+    const x = reward.x, y = 145, r = 64, glow = c.createRadialGradient(x, y, 5, x, y, r); glow.addColorStop(0, '#f0abfc'); glow.addColorStop(1, '#6b21a8'); c.fillStyle = glow; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.strokeStyle = '#f5d0fe'; c.lineWidth = 3; c.stroke();
+    c.save(); c.beginPath(); c.arc(x, y, r - 3, 0, TAU); c.clip(); if (reward.unit) drawCharacterModel(c, reward.unit, x, y + 58, .95, 0, { still: true, aura: false }); else drawTokenIcon(c, x, y, 35); c.restore();
+    c.fillStyle = '#fff'; c.font = 'bold 15px system-ui'; c.fillText(reward.label, x, 235);
+  }
+}
 function openShopCrate() {
   if (meta.tokens < 25) { Sound.error(); toast('Нужно 25 проклятых токенов'); return; }
   const roll = Math.random() * 100; meta.tokens -= 25; let result = '';
-  if (roll < 90) { meta.tokens += 10; result = 'Выпало <b>+10 проклятых токенов</b>'; }
-  else if (roll < 99) { const unit = UNIT_MAP['megumi-spawner']; meta.owned[unit.id] = (meta.owned[unit.id] || 0) + 1; result = 'Выпал <b class="rarity-mythic">' + unit.name + ' · ' + unit.version + '</b>'; }
-  else { const unit = UNIT_MAP.mahoraga; meta.owned[unit.id] = (meta.owned[unit.id] || 0) + 1; result = 'Выпал <b class="rarity-godly">' + unit.name + ' · ' + unit.version + '</b>'; }
-  saveMeta(); updateCurrencyUI(); $('#shop-result').innerHTML = result; Sound.win();
+  if (roll < 90) { meta.tokens += 10; result = '<b>✦ +10 проклятых токенов</b>'; }
+  else if (roll < 99) { const unit = UNIT_MAP['megumi-spawner']; meta.owned[unit.id] = (meta.owned[unit.id] || 0) + 1; result = '<canvas width="140" height="140" data-unit="' + unit.id + '"></canvas><div><b class="rarity-mythic">' + unit.name + ' · ' + unit.version + '</b></div>'; }
+  else { const unit = UNIT_MAP.mahoraga; meta.owned[unit.id] = (meta.owned[unit.id] || 0) + 1; result = '<canvas width="140" height="140" data-unit="' + unit.id + '"></canvas><div><b class="rarity-godly">' + unit.name + ' · ' + unit.version + '</b></div>'; }
+  saveMeta(); updateCurrencyUI(); $('#shop-result').innerHTML = result; paintUnitCanvases($('#shop-result')); Sound.win();
 }
 
 /* ---------- settings and local admin panel ---------- */
@@ -839,17 +870,17 @@ function roundedRect(c, x, y, w, h, r) {
 }
 function hashString(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
 function heroMotion(c, entity, x, y, scale, time, options) {
-  const seed = hashString(entity.id || entity.name || 'hero') % 100, bob = options.still ? 0 : Math.sin(time * 3 + seed) * 2;
+  const seed = hashString(entity.id || entity.name || 'hero') % 100, walk = options.moving && !options.still ? Math.sin(time * 9 + seed) : 0, bob = options.still ? 0 : Math.sin(time * 3 + seed) * 2 + (walk ? Math.abs(walk) * 2 : 0);
   const attack = options.attack || 0, swing = attack > 0 ? Math.sin((1 - attack) * Math.PI) : 0, accent = entity.accent || '#c4b5fd';
   c.save(); c.translate(x, y); c.scale(scale, scale); c.globalAlpha = options.alpha == null ? 1 : options.alpha;
   c.beginPath(); c.ellipse(0, 0, 22, 6, 0, 0, TAU); c.fillStyle = 'rgba(0,0,0,.42)'; c.fill();
   if (options.aura || entity.rarity && RARITIES[entity.rarity].rank >= 3) { const aura = c.createRadialGradient(0, -44, 3, 0, -44, 52); aura.addColorStop(0, hexA(accent, .25)); aura.addColorStop(1, hexA(accent, 0)); c.fillStyle = aura; c.beginPath(); c.arc(0, -44, 52, 0, TAU); c.fill(); }
-  c.translate(swing * 5, bob); return { seed, swing };
+  c.translate(swing * 5 + walk * 2, bob); c.rotate(walk * .025); return { seed, swing, walk };
 }
 function drawHeroUnit(c, entity, x, y, scale, time, options) {
   const id = entity.id || '', m = heroMotion(c, entity, x, y, scale, time, options), hair = entity.hair || '#111827', outfit = entity.outfit || '#1e293b', accent = entity.accent || '#c4b5fd', skin = entity.skin || '#f2c9a0';
   const yuji = id.indexOf('yuji') === 0, megumi = id.indexOf('megumi') === 0, nobara = id === 'nobara', todo = id === 'todo', maki = id === 'maki', nanami = id === 'nanami', inumaki = id === 'inumaki', yuta = id === 'yuta', choso = id === 'choso';
-  c.fillStyle = '#111827'; roundedRect(c, -10, -22, 8, 22, 3); c.fill(); roundedRect(c, 2, -22, 8, 22, 3); c.fill(); c.fillStyle = accent; roundedRect(c, -12, -4, 11, 5, 2); c.fill(); roundedRect(c, 1, -4, 11, 5, 2); c.fill();
+  c.fillStyle = '#111827'; roundedRect(c, -10 + m.walk * 3, -22, 8, 22, 3); c.fill(); roundedRect(c, 2 - m.walk * 3, -22, 8, 22, 3); c.fill(); c.fillStyle = accent; roundedRect(c, -12 + m.walk * 3, -4, 11, 5, 2); c.fill(); roundedRect(c, 1 - m.walk * 3, -4, 11, 5, 2); c.fill();
   c.fillStyle = hair;
   if (nobara) { c.beginPath(); c.ellipse(-18, -51, 7, 22, .35, 0, TAU); c.fill(); c.beginPath(); c.ellipse(18, -51, 7, 22, -.35, 0, TAU); c.fill(); }
   else if (maki) { c.beginPath(); c.ellipse(17, -47, 7, 23, -.25, 0, TAU); c.fill(); }
@@ -952,7 +983,7 @@ function drawGenericCharacterModel(c, entity, x, y, scale, time, options) {
   const dark = !!options.shadow, enemy = !!options.enemy, seed = hashString(entity.id || entity.name || 'x') % 100;
   const color = dark ? '#111827' : entity.color, hair = dark ? '#030712' : entity.hair, outfit = dark ? '#030712' : entity.outfit;
   const accent = dark ? '#1f2937' : entity.accent, skin = dark ? '#111827' : (entity.skin || '#f2c9a0');
-  const bob = options.still ? 0 : Math.sin(time * 3 + seed) * 2;
+  const walk = options.moving && !options.still ? Math.sin(time * 9 + seed) : 0, bob = options.still ? 0 : Math.sin(time * 3 + seed) * 2 + (walk ? Math.abs(walk) * 2 : 0);
   const attack = options.attack || 0, swing = attack > 0 ? Math.sin((1 - attack) * Math.PI) : 0;
   c.save(); c.translate(x, y); c.scale(scale, scale); c.globalAlpha = options.alpha == null ? 1 : options.alpha;
   if (!options.noShadow) { c.beginPath(); c.ellipse(0, 0, 21, 6, 0, 0, TAU); c.fillStyle = 'rgba(0,0,0,.42)'; c.fill(); }
@@ -960,10 +991,10 @@ function drawGenericCharacterModel(c, entity, x, y, scale, time, options) {
     const aura = c.createRadialGradient(0, -43, 3, 0, -43, 48);
     aura.addColorStop(0, hexA(accent, enemy ? .32 : .22)); aura.addColorStop(1, hexA(accent, 0)); c.fillStyle = aura; c.beginPath(); c.arc(0, -43, 48, 0, TAU); c.fill();
   }
-  c.translate(0, bob); c.translate(swing * 5, 0);
+  c.translate(walk * 2, bob); c.translate(swing * 5, 0); c.rotate(walk * .02);
   /* legs and feet */
-  c.fillStyle = dark ? '#030712' : '#111827'; roundedRect(c, -10, -21, 8, 21, 3); c.fill(); roundedRect(c, 2, -21, 8, 21, 3); c.fill();
-  c.fillStyle = accent; roundedRect(c, -12, -4, 11, 5, 2); c.fill(); roundedRect(c, 1, -4, 11, 5, 2); c.fill();
+  c.fillStyle = dark ? '#030712' : '#111827'; roundedRect(c, -10 + walk * 3, -21, 8, 21, 3); c.fill(); roundedRect(c, 2 - walk * 3, -21, 8, 21, 3); c.fill();
+  c.fillStyle = accent; roundedRect(c, -12 + walk * 3, -4, 11, 5, 2); c.fill(); roundedRect(c, 1 - walk * 3, -4, 11, 5, 2); c.fill();
   /* back hair */
   c.fillStyle = hair; c.beginPath(); c.arc(0, -61, 17, 0, TAU); c.fill();
   if (seed % 3 === 0) { roundedRect(c, -18, -61, 7, 30, 3); c.fill(); roundedRect(c, 11, -61, 7, 30, 3); c.fill(); }
@@ -1029,7 +1060,7 @@ function drawGenericCharacterModel(c, entity, x, y, scale, time, options) {
 }
 function curseMotion(c, entity, x, y, scale, time, options) {
   const seed = hashString(entity.id || entity.name || 'curse') % 100;
-  const walk = options.still ? 0 : Math.sin(time * 7 + seed), bob = options.still ? 0 : Math.abs(Math.sin(time * 7 + seed)) * 3;
+  const moving = options.moving !== false && !options.still, walk = moving ? Math.sin(time * 7 + seed) : 0, bob = moving ? Math.abs(Math.sin(time * 7 + seed)) * 3 : 0;
   const attack = options.attack || 0, lunge = attack > 0 ? Math.sin((1 - attack) * Math.PI) * 9 : 0, accent = entity.accent || '#f87171';
   c.save(); c.translate(x, y); c.scale(scale, scale); c.globalAlpha = options.alpha == null ? 1 : options.alpha;
   c.beginPath(); c.ellipse(0, 0, 25, 7, 0, 0, TAU); c.fillStyle = 'rgba(0,0,0,.52)'; c.fill();
@@ -1170,7 +1201,7 @@ function drawCurseModel(c, entity, x, y, scale, time, options) {
 function drawGenericCurseModel(c, entity, x, y, scale, time, options) {
   options = options || {};
   const id = entity.id || '', seed = hashString(id) % 100, boss = !!entity.boss;
-  const walk = options.still ? 0 : Math.sin(time * 7 + seed), bob = options.still ? 0 : Math.abs(Math.sin(time * 7 + seed)) * 3;
+  const moving = options.moving !== false && !options.still, walk = moving ? Math.sin(time * 7 + seed) : 0, bob = moving ? Math.abs(Math.sin(time * 7 + seed)) * 3 : 0;
   const attack = options.attack || 0, lunge = attack > 0 ? Math.sin((1 - attack) * Math.PI) * 9 : 0;
   const body = entity.color || '#64748b', accent = entity.accent || '#f87171', dark = '#090516';
   c.save(); c.translate(x, y); c.scale(scale, scale); c.globalAlpha = options.alpha == null ? 1 : options.alpha;
@@ -1538,13 +1569,13 @@ function renderUnitInfo() {
   const def = UNIT_MAP[u.uid], level = u.level || 1, stats = unitStats(def, level, u), next = level < def.maxLevel ? unitStats(def, level + 1, u) : null, cost = next ? upgradeCost(def, level) : 0, refund = Math.floor((u.invested || 0) * .5);
   if (def.kind === 'spawner') {
     const config = MEGUMI_LEVELS[level - 1], nextConfig = level < def.maxLevel ? MEGUMI_LEVELS[level] : null;
-    panel.innerHTML = '<h3>' + def.name + '</h3><div class="info-sub">' + def.version + ' · уровень ' + level + '/' + def.maxLevel + '</div>' +
+    panel.innerHTML = '<canvas class="unit-info-portrait" width="100" height="100" data-unit="' + u.uid + '"></canvas><h3>' + def.name + '</h3><div class="info-sub">' + def.version + ' · уровень ' + level + '/' + def.maxLevel + '</div>' +
       '<div class="info-ability">Спавн: ' + spawnerUnitText(config) + '<br>Каждые ' + config.interval + ' секунд' + (nextConfig ? '<br>Следующий уровень: ' + spawnerUnitText(nextConfig) + ' · ' + nextConfig.interval + 'с' : '') + '</div>' +
       (next ? '<div class="info-cost">Прокачка: ' + cost + ' монет</div>' : '<div class="info-cost">Максимальный уровень</div>') +
       '<div class="info-actions"><button id="unit-upgrade-btn" class="magic-btn small" ' + (next && G.money >= cost ? '' : 'disabled') + '>E Прокачать</button><button id="unit-sell-btn" class="magic-btn small ghost">Q Продать +' + refund + '</button></div>';
-    panel.classList.remove('hidden'); $('#unit-upgrade-btn').addEventListener('click', upgradeSelected); $('#unit-sell-btn').addEventListener('click', sellSelected); positionUnitInfo(); return;
+    panel.classList.remove('hidden'); $('#unit-upgrade-btn').addEventListener('click', upgradeSelected); $('#unit-sell-btn').addEventListener('click', sellSelected); paintUnitCanvases(panel); positionUnitInfo(); return;
   }
-  panel.innerHTML = '<h3>' + def.name + '</h3><div class="info-sub">' + def.version + ' · уровень ' + level + '/' + def.maxLevel + (u.mahoraga ? ' · адаптация ' + u.mahoraga.attempts + '/9' : '') + '</div>' +
+  panel.innerHTML = '<canvas class="unit-info-portrait" width="100" height="100" data-unit="' + u.uid + '"></canvas><h3>' + def.name + '</h3><div class="info-sub">' + def.version + ' · уровень ' + level + '/' + def.maxLevel + (u.mahoraga ? ' · адаптация ' + u.mahoraga.attempts + '/9' : '') + '</div>' +
     '<table><tr><td>Урон</td><td>' + Math.round(stats.damage) + (next ? ' → ' + Math.round(next.damage) : '') + '</td></tr>' +
     '<tr><td>Дальность / радиус</td><td>' + Math.round(stats.range) + (next ? ' → ' + Math.round(next.range) : '') + '</td></tr>' +
     '<tr><td>AOE радиус</td><td>' + (def.ability === 'aoe' ? Math.round(stats.splash) + (next ? ' → ' + Math.round(next.splash) : '') : '—') + '</td></tr>' +
@@ -1553,7 +1584,7 @@ function renderUnitInfo() {
     '<div class="info-ability">' + def.technique + ' · ' + ABILITY_NAMES[def.ability] + ' · ' + (def.ability === 'aoe' ? 'радиус ' + Math.round(stats.splash) : def.ability === 'pierce' ? 'целей ' + stats.pierce : def.ability === 'burn' ? 'урон со временем' : 'замедление') + '</div>' +
     (next ? '<div class="info-cost">Прокачка: ' + cost + ' монет</div>' : '<div class="info-cost">Максимальный уровень</div>') +
     '<div class="info-actions"><button id="unit-upgrade-btn" class="magic-btn small" ' + (next && G.money >= cost ? '' : 'disabled') + '>E Прокачать</button><button id="unit-sell-btn" class="magic-btn small ghost">Q Продать +' + refund + '</button></div>';
-  panel.classList.remove('hidden'); $('#unit-upgrade-btn').addEventListener('click', upgradeSelected); $('#unit-sell-btn').addEventListener('click', sellSelected); positionUnitInfo();
+  panel.classList.remove('hidden'); $('#unit-upgrade-btn').addEventListener('click', upgradeSelected); $('#unit-sell-btn').addEventListener('click', sellSelected); paintUnitCanvases(panel); positionUnitInfo();
 }
 function hideUnitInfo() { $('#unit-info').classList.add('hidden'); }
 function upgradeSelected() {
@@ -1722,9 +1753,9 @@ function drawPlacedUnit(u) {
 }
 function drawAlly(a) {
   const def = a.def, sx = a.x, sy = toScreenY(a.y), scale = a.type === 'elephant' ? 1.05 : a.type === 'mahoraga-mini' ? .48 : .72;
-  if (a.type === 'mahoraga-mini') drawMahoragaUnit(ctx, Object.assign({}, def, { id: 'mahoraga' }), sx, sy, scale, G.time + a.seed, { attack: clamp((a.attackAnim || 0) / .25, 0, 1) });
+  if (a.type === 'mahoraga-mini') drawMahoragaUnit(ctx, Object.assign({}, def, { id: 'mahoraga' }), sx, sy, scale, G.time + a.seed, { moving: true, attack: clamp((a.attackAnim || 0) / .25, 0, 1) });
   else {
-    ctx.save(); ctx.translate(sx, sy); ctx.scale(scale, scale); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(0, 0, 20, 6, 0, 0, TAU); ctx.fill();
+    ctx.save(); ctx.translate(sx, sy); ctx.scale(scale, scale); const walk = Math.sin(G.time * 10 + a.seed); ctx.translate(walk * 2, -Math.abs(walk) * 2); ctx.rotate(walk * .025); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(0, 0, 20, 6, 0, 0, TAU); ctx.fill();
     ctx.strokeStyle = '#111827'; ctx.lineWidth = 2; ctx.fillStyle = def.color;
     if (a.type === 'rabbit') { ctx.beginPath(); ctx.ellipse(0, -15, 12, 16, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(0, -34, 10, 0, TAU); ctx.fill(); ctx.stroke(); ctx.fillStyle = def.accent; roundedRect(ctx, -8, -58, 6, 25, 3); ctx.fill(); roundedRect(ctx, 3, -58, 6, 25, 3); ctx.fill(); }
     else if (a.type === 'frog') { ctx.beginPath(); ctx.ellipse(0, -14, 19, 14, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.fillStyle = def.accent; ctx.beginPath(); ctx.arc(-8, -29, 6, 0, TAU); ctx.arc(8, -29, 6, 0, TAU); ctx.fill(); ctx.fillStyle = '#111827'; ctx.beginPath(); ctx.arc(-8, -30, 2, 0, TAU); ctx.arc(8, -30, 2, 0, TAU); ctx.fill(); }
@@ -1736,7 +1767,7 @@ function drawAlly(a) {
 }
 function drawEnemy(e) {
   const sx = e.x, sy = toScreenY(e.y), scale = e.r / 18 * (e.def.size || 1), frozen = e.freezeUntil > G.time, slowed = e.slowUntil > G.time, burning = e.burnUntil > G.time;
-  drawCurseModel(ctx, e.def, sx, sy, scale, G.time + e.seed, { enemy: true, aura: e.boss, attack: clamp((e.attackAnim || 0) / .35, 0, 1) });
+  drawCurseModel(ctx, e.def, sx, sy, scale, G.time + e.seed, { enemy: true, aura: e.boss, moving: !frozen, attack: clamp((e.attackAnim || 0) / .35, 0, 1) });
   if (burning) { ctx.fillStyle = 'rgba(251,146,60,.18)'; ctx.beginPath(); ctx.arc(sx, sy - 40 * scale, 28 * scale, 0, TAU); ctx.fill(); }
   const top = sy - 100 * scale, w = Math.max(44, e.r * 2.7), hpPct = clamp(e.hp / e.maxHp, 0, 1), panelW = Math.max(62, Math.min(150, w + 14));
   ctx.fillStyle = 'rgba(5,2,15,.76)'; roundedRect(ctx, sx - panelW / 2, top - 28, panelW, 44, 5); ctx.fill();
@@ -1887,7 +1918,7 @@ function togglePause(force) { if (G.over) return; G.paused = force !== undefined
 
 /* ---------- UI wiring ---------- */
 $('#play-btn').addEventListener('click', () => { Sound.ensure(); Sound.click(); renderPlay(); showOnly('play-screen'); });
-$('#shop-btn').addEventListener('click', () => { Sound.click(); updateCurrencyUI(); showOnly('shop-screen'); });
+$('#shop-btn').addEventListener('click', () => { Sound.click(); updateCurrencyUI(); showOnly('shop-screen'); renderShopVisuals(); });
 $('#quests-btn').addEventListener('click', () => { Sound.click(); renderQuests(); showOnly('quests-screen'); });
 $('#shop-crate-btn').addEventListener('click', openShopCrate);
 $('#gacha-btn').addEventListener('click', () => { Sound.click(); updateCurrencyUI(); showOnly('gacha-screen'); });
@@ -1934,7 +1965,7 @@ document.addEventListener('fullscreenchange', fitCanvas);
 document.addEventListener('visibilitychange', () => { if (document.hidden && !$('#game-screen').classList.contains('hidden') && !G.over && !G.paused) togglePause(true); });
 
 /* ---------- init ---------- */
-MenuFX.init($('#menu-fx')); if (firstLaunch) { saveMeta(); setTimeout(() => toast('Первый вход: +100 юаней'), 400); } window.addEventListener('beforeunload', saveMeta); Sound.muted = !meta.settings.sound; updateCurrencyUI(); populateAdminUnits(); populateAdminEnemies(); refreshQuests(); renderQuests(); renderPlay(); renderInventory(); syncSettings(); setMapSegments();
+MenuFX.init($('#menu-fx')); if (firstLaunch) { saveMeta(); setTimeout(() => toast('Первый вход: +100 юаней'), 400); } window.addEventListener('beforeunload', saveMeta); Sound.muted = !meta.settings.sound; updateCurrencyUI(); populateAdminUnits(); populateAdminEnemies(); refreshQuests(); renderQuests(); renderShopVisuals(); renderPlay(); renderInventory(); syncSettings(); setMapSegments();
 </script>
 </body>
 </html>
