@@ -122,8 +122,8 @@
   .speed-btn{width:48px;font-weight:800;color:#7dd3fc;}#autoskip-btn{width:64px;font-size:12px;}.speed-btn.disabled{opacity:.45;filter:grayscale(.7);}.icon-btn:hover,.speed-btn:hover{box-shadow:0 0 14px rgba(168,85,247,.7);transform:scale(1.08);}
   #canvas-wrap{flex:1;width:100%;position:relative;min-height:0;overflow:hidden;}
   #game-canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:6px;box-shadow:0 0 60px rgba(88,28,135,.35);cursor:crosshair;}
-  #bottom-bar{display:flex;width:100%;flex-wrap:wrap;gap:10px;align-items:stretch;justify-content:space-between;padding:9px 18px 7px;background:linear-gradient(0deg,rgba(23,12,48,.98),rgba(23,12,48,.85));border-top:1px solid rgba(168,85,247,.35);box-shadow:0 -4px 24px rgba(0,0,0,.5);z-index:3;}
-  #unit-panel{display:flex;gap:8px;flex-wrap:wrap;}.unit-slot{position:relative;width:142px;cursor:pointer;color:var(--text);border:1px solid rgba(148,163,255,.35);border-radius:11px;background:linear-gradient(160deg,rgba(59,42,99,.55),rgba(18,11,38,.85));padding:6px;display:flex;align-items:center;gap:5px;transition:.15s;}
+  #bottom-bar{display:flex;width:100%;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;flex-direction:column;padding:9px 18px 7px;background:linear-gradient(0deg,rgba(23,12,48,.98),rgba(23,12,48,.85));border-top:1px solid rgba(168,85,247,.35);box-shadow:0 -4px 24px rgba(0,0,0,.5);z-index:3;}
+  #unit-panel{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;}.unit-slot{position:relative;width:142px;cursor:pointer;color:var(--text);border:1px solid rgba(148,163,255,.35);border-radius:11px;background:linear-gradient(160deg,rgba(59,42,99,.55),rgba(18,11,38,.85));padding:6px;display:flex;align-items:center;gap:5px;transition:.15s;}
   .unit-slot:hover{transform:translateY(-2px);border-color:#c4b5fd;box-shadow:0 0 14px rgba(168,85,247,.5);}.unit-slot.selected{border-color:#f0abfc;box-shadow:0 0 17px rgba(217,70,239,.8);}.unit-slot.empty{opacity:.35;filter:grayscale(.7);cursor:default;}
   .unit-slot canvas{width:48px;height:48px;flex:none;}.unit-slot .us-info{display:flex;flex-direction:column;gap:2px;min-width:0;}.unit-slot .us-name{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70px;}.unit-slot .us-limit{font-size:10px;color:#7dd3fc;}.unit-slot .us-key{position:absolute;top:3px;right:5px;font-size:9px;color:#a5b4fc;}
   .money-pill{color:#fbbf24;border-color:rgba(251,191,36,.5);box-shadow:0 0 16px rgba(251,191,36,.2);text-shadow:0 0 8px rgba(251,191,36,.7);}
@@ -175,9 +175,9 @@
     <div class="mode-row"><button class="mode-btn selected" data-mode="campaign">Покорение</button><button class="mode-btn" data-mode="endless">∞ Бесконечный</button></div>
     <div class="opt-label">Локация</div>
     <div id="map-row" class="map-row">
-      <button class="map-card selected" data-map="shibuya"><canvas width="340" height="170" data-map-preview="shibuya"></canvas><span>Сибуя</span><small>Неоновые перекрёстки</small></button>
-      <button class="map-card" data-map="academy"><canvas width="340" height="170" data-map-preview="academy"></canvas><span>Академия Джудзцу</span><small>Двор школы и сакура</small></button>
-      <button class="map-card" data-map="shinjuku"><canvas width="340" height="170" data-map-preview="shinjuku"></canvas><span>Синдзюку</span><small>Ночной небоскрёбный район</small></button>
+      <button class="map-card selected" data-map="shibuya"><canvas width="340" height="170" data-map-preview="shibuya"></canvas><span>Сибуя</span><small>Неоновый лабиринт</small></button>
+      <button class="map-card" data-map="academy"><canvas width="340" height="170" data-map-preview="academy"></canvas><span>Академия Джудзцу</span><small>Спираль сакуры</small></button>
+      <button class="map-card" data-map="tokyo1"><canvas width="340" height="170" data-map-preview="tokyo1"></canvas><span>Токио №1</span><small>Колония «Игры на выбывание»</small></button>
     </div>
     <div id="difficulty-section">
       <div class="opt-label">Сложность</div>
@@ -392,15 +392,19 @@ const UNITS = [
   U('yuji-prime', 'Юджи Итораи', 'Первородное проклятие', 'mythic', 180, 1.4, 200, 'aoe', '#c084fc', '#111827', '#4c1d95', '#e9d5ff'),
   U('gojo-infinite', 'Годжо Сатору', 'Бесконечная пустота', 'mythic', 220, 1.2, 210, 'ranged', '#a5f3fc', '#f8fafc', '#0c4a6e', '#ecfeff'),
   U('sukuna-unnamed', 'Сукуна', 'Безымянный', 'godly', 320, 1.5, 230, 'aoe', '#f472b6', '#0f172a', '#111827', '#fbcfe8'),
-  U('yuji-king', 'Юджи Итораи', 'Король проклятий', 'godly', 400, 1.6, 240, 'melee', '#fbbf24', '#111827', '#7f1d1d', '#fef08a')
+  U('yuji-king', 'Юджи Итораи', 'Король проклятий', 'godly', 400, 1.6, 240, 'melee', '#fbbf24', '#111827', '#7f1d1d', '#fef08a'),
+  U('nanami', 'Kento Nanami', '1 сезон', 'rare', 34, 1, 170, 'ranged', '#64748b', '#111827', '#1e293b', '#f87171'),
+  U('inumaki', 'Toge Inumaki', '1 сезон', 'uncommon', 20, .85, 135, 'melee', '#a3e635', '#111827', '#422006', '#bef264'),
+  U('yuta', 'Yuta Okkotsu', '3 сезон', 'legendary', 118, 1.2, 185, 'aoe', '#f87171', '#111827', '#111827', '#fbbf24'),
+  U('choso', 'Choso', '3 сезон', 'epic', 72, 1.35, 155, 'melee', '#60a5fa', '#fde68a', '#eff6ff', '#93c5fd')
 ];
 function calcUnitLimit(u) {
   const power = u.damage * u.rate * (1 + u.range / 250);
   return power >= 180 ? 1 : power >= 90 ? 2 : power >= 45 ? 3 : power >= 25 ? 4 : 5;
 }
-const UNIT_SIZES = { panda: .82, megumi: .88, nobara: .94, todo: 1.04, maki: .9, 'megumi-s2': .92, 'yuji-s1': 1, 'yuji-clamp': 1.02, 'gojo-student': 1.12, 'gojo-teacher': 1.22, 'yuji-s3': 1.08, 'sukuna-finger': 1.35, mahto: 1.12, 'gojo-void': 1.35, 'sukuna-king': 1.42, 'yuji-prime': 1.18, 'gojo-infinite': 1.38, 'sukuna-unnamed': 1.5, 'yuji-king': 1.25 };
-const UNIT_MAX_LEVELS = { panda: 5, megumi: 5, nobara: 4, todo: 4, maki: 4, 'megumi-s2': 4, 'yuji-s1': 3, 'yuji-clamp': 3, 'gojo-student': 3, 'gojo-teacher': 3, 'yuji-s3': 3, 'sukuna-finger': 2, mahto: 2, 'gojo-void': 2, 'sukuna-king': 2, 'yuji-prime': 2, 'gojo-infinite': 2, 'sukuna-unnamed': 2, 'yuji-king': 2 };
-const UNIT_ABILITIES = { panda: 'aoe', megumi: 'slow', nobara: 'pierce', todo: 'burn', maki: 'slow', 'megumi-s2': 'slow', 'yuji-s1': 'aoe', 'yuji-clamp': 'aoe', 'gojo-student': 'pierce', 'gojo-teacher': 'pierce', 'yuji-s3': 'aoe', 'sukuna-finger': 'burn', mahto: 'burn', 'gojo-void': 'pierce', 'sukuna-king': 'aoe', 'yuji-prime': 'aoe', 'gojo-infinite': 'pierce', 'sukuna-unnamed': 'burn', 'yuji-king': 'aoe' };
+const UNIT_SIZES = { panda: .82, megumi: .88, nobara: .94, todo: 1.04, maki: .9, 'megumi-s2': .92, 'yuji-s1': 1, 'yuji-clamp': 1.02, 'gojo-student': 1.12, 'gojo-teacher': 1.22, 'yuji-s3': 1.08, 'sukuna-finger': 1.35, mahto: 1.12, 'gojo-void': 1.35, 'sukuna-king': 1.42, 'yuji-prime': 1.18, 'gojo-infinite': 1.38, 'sukuna-unnamed': 1.5, 'yuji-king': 1.25, nanami: 1.05, inumaki: .9, yuta: 1.15, choso: 1.02 };
+const UNIT_MAX_LEVELS = { panda: 5, megumi: 5, nobara: 4, todo: 4, maki: 4, 'megumi-s2': 4, 'yuji-s1': 3, 'yuji-clamp': 3, 'gojo-student': 3, 'gojo-teacher': 3, 'yuji-s3': 3, 'sukuna-finger': 2, mahto: 2, 'gojo-void': 2, 'sukuna-king': 2, 'yuji-prime': 2, 'gojo-infinite': 2, 'sukuna-unnamed': 2, 'yuji-king': 2, nanami: 3, inumaki: 4, yuta: 2, choso: 3 };
+const UNIT_ABILITIES = { panda: 'aoe', megumi: 'slow', nobara: 'pierce', todo: 'burn', maki: 'slow', 'megumi-s2': 'slow', 'yuji-s1': 'aoe', 'yuji-clamp': 'aoe', 'gojo-student': 'pierce', 'gojo-teacher': 'pierce', 'yuji-s3': 'aoe', 'sukuna-finger': 'burn', mahto: 'burn', 'gojo-void': 'pierce', 'sukuna-king': 'aoe', 'yuji-prime': 'aoe', 'gojo-infinite': 'pierce', 'sukuna-unnamed': 'burn', 'yuji-king': 'aoe', nanami: 'pierce', inumaki: 'slow', yuta: 'aoe', choso: 'pierce' };
 const ABILITY_NAMES = { aoe: 'AOE splash', pierce: 'Пробитие', burn: 'Поджигание', slow: 'Замедление' };
 const RARITY_COST = { common: 1, uncommon: 1.15, rare: 1.35, epic: 1.6, legendary: 1.9, mythic: 2.2, godly: 2.5 };
 UNITS.forEach(u => { u.limit = calcUnitLimit(u); u.size = UNIT_SIZES[u.id] || 1; u.maxLevel = UNIT_MAX_LEVELS[u.id] || 2; u.ability = UNIT_ABILITIES[u.id] || 'aoe'; });
@@ -420,26 +424,27 @@ function E(id, name, tier, hp, speed, r, color, hair, outfit, accent, boss) {
 const ENEMY_DEFS = [
   E('hand-curse', 'Рукотворное проклятие', 0, 48, 54, 14, '#64748b', '#1f2937', '#111827', '#f87171'),
   E('finger-curse', 'Палец проклятия', 0, 65, 58, 13, '#94a3b8', '#0f172a', '#1e293b', '#f87171'),
-  E('bone-curse', 'Костяное проклятие', 1, 120, 46, 17, '#cbd5e1', '#e5e7eb', '#334155', '#f87171'),
-  E('dismember-curse', 'Проклятие расчленения', 1, 155, 42, 18, '#ef4444', '#450a0a', '#7f1d1d', '#fecaca'),
-  E('hanami', 'Ханами', 2, 250, 48, 19, '#f472b6', '#111827', '#4c1d95', '#f87171'),
-  E('pino', 'Пино', 2, 280, 44, 18, '#a3e635', '#f8fafc', '#111827', '#f87171'),
-  E('daiki', 'Дайки', 3, 330, 40, 20, '#fbbf24', '#111827', '#1e293b', '#f87171'),
+  E('bone-curse', 'Костяное проклятие', 0, 120, 46, 17, '#cbd5e1', '#e5e7eb', '#334155', '#f87171'),
+  E('dismember-curse', 'Проклятие расчленения', 0, 155, 42, 18, '#ef4444', '#450a0a', '#7f1d1d', '#fecaca'),
+  E('hanami', 'Ханами', 1, 250, 48, 19, '#f472b6', '#111827', '#4c1d95', '#f87171'),
+  E('shigemo', 'Shigemo', 1, 300, 50, 20, '#38bdf8', '#0c4a6e', '#082f49', '#a5f3fc'),
+  E('daiki', 'Дайки', 1, 330, 40, 20, '#fbbf24', '#111827', '#1e293b', '#f87171'),
   E('geto', 'Кендзаки Гето', 2, 300, 50, 20, '#f87171', '#111827', '#7f1d1d', '#fbbf24'),
   E('jike', 'Джике', 2, 220, 62, 16, '#c084fc', '#1e1b4b', '#312e81', '#e9d5ff'),
-  E('kiichi', 'Киичи', 3, 420, 38, 22, '#f472b6', '#450a0a', '#4c1d95', '#fbcfe8'),
+  E('kiichi', 'Киичи', 2, 420, 38, 22, '#f472b6', '#450a0a', '#4c1d95', '#fbcfe8'),
+  E('kenjaku', 'Kenjaku', 3, 850, 36, 26, '#e5e7eb', '#f8fafc', '#111827', '#c084fc', true),
   E('sukuna', 'Сукуна', 3, 620, 28, 28, '#ef4444', '#0f172a', '#450a0a', '#fde047', true),
   E('mahto', 'Махито', 3, 760, 32, 25, '#a3e635', '#e5e7eb', '#111827', '#f87171', true)
 ];
 
 /* ---------- maps ---------- */
-const ENEMY_SIZES = { 'hand-curse': .9, 'finger-curse': .85, 'bone-curse': 1.05, 'dismember-curse': 1.1, hanami: 1.1, pino: .95, daiki: 1.15, geto: 1.08, jike: .92, kiichi: 1.18, sukuna: 1.35, mahto: 1.15 };
+const ENEMY_SIZES = { 'hand-curse': .9, 'finger-curse': .85, 'bone-curse': 1.05, 'dismember-curse': 1.1, hanami: 1.1, shigemo: 1.12, daiki: 1.15, geto: 1.08, jike: .92, kiichi: 1.18, sukuna: 1.35, mahto: 1.15, kenjaku: 1.25 };
 ENEMY_DEFS.forEach(e => { e.size = ENEMY_SIZES[e.id] || 1; });
 
 const MAPS = {
-  shibuya: { name: 'Сибуя', subtitle: 'Неоновые перекрёстки', accent: '#22d3ee', crystal: { x: 1215, y: 430 }, path: [[25, 540], [155, 540], [155, 190], [365, 190], [365, 650], [575, 650], [575, 275], [790, 275], [790, 710], [1010, 710], [1010, 430], [1215, 430]] },
-  academy: { name: 'Академия Джудзцу', subtitle: 'Двор школы и сакура', accent: '#f0abfc', crystal: { x: 1215, y: 355 }, path: [[25, 560], [170, 560], [170, 300], [335, 300], [335, 735], [545, 735], [545, 180], [745, 180], [745, 610], [935, 610], [935, 355], [1215, 355]] },
-  shinjuku: { name: 'Синдзюку', subtitle: 'Ночной небоскрёбный район', accent: '#a78bfa', crystal: { x: 1215, y: 545 }, path: [[25, 480], [145, 480], [145, 770], [390, 770], [390, 245], [610, 245], [610, 690], [850, 690], [850, 305], [1040, 305], [1040, 545], [1215, 545]] }
+  shibuya: { name: 'Сибуя', subtitle: 'Неоновый лабиринт', accent: '#22d3ee', crystal: { x: 1215, y: 430 }, path: [[25, 540], [155, 540], [155, 190], [365, 190], [365, 650], [575, 650], [575, 275], [790, 275], [790, 710], [1010, 710], [1010, 430], [1215, 430]] },
+  academy: { name: 'Академия Джудзцу', subtitle: 'Спираль сакуры', accent: '#f0abfc', crystal: { x: 800, y: 420 }, path: [[25, 650], [170, 650], [170, 180], [1080, 180], [1080, 710], [300, 710], [300, 300], [950, 300], [950, 580], [500, 580], [500, 420], [800, 420]] },
+  tokyo1: { name: 'Токио №1', subtitle: 'Колония «Игры на выбывание»', accent: '#a78bfa', crystal: { x: 1215, y: 180 }, path: [[25, 650], [180, 650], [360, 180], [540, 180], [720, 650], [900, 650], [1080, 180], [1215, 180]] }
 };
 const DIFFICULTY_NAMES = { easy: 'Легкий', normal: 'Нормальный', hard: 'Сложный', madness: 'Безумие', nightmare: 'Кошмар' };
 const DIFFICULTIES = {
@@ -729,7 +734,11 @@ function drawCharacterModel(c, entity, x, y, scale, time, options) {
     if (signatureId === 'maki') { c.fillStyle = hair; c.beginPath(); c.ellipse(15, -48, 6, 18, -.3, 0, TAU); c.fill(); c.fillStyle = accent; c.fillRect(12, -66, 6, 3); }
     if (signatureId === 'nobara') { c.fillStyle = hair; c.beginPath(); c.ellipse(-17, -53, 5, 15, .4, 0, TAU); c.fill(); c.beginPath(); c.ellipse(17, -53, 5, 15, -.4, 0, TAU); c.fill(); c.fillStyle = accent; c.fillRect(-19, -65, 5, 3); c.fillRect(14, -65, 5, 3); }
     if (signatureId === 'panda') { c.fillStyle = '#111827'; c.beginPath(); c.arc(-12, -70, 6, 0, TAU); c.fill(); c.beginPath(); c.arc(12, -70, 6, 0, TAU); c.fill(); c.fillStyle = '#f9fafb'; c.beginPath(); c.arc(-12, -70, 3, 0, TAU); c.fill(); c.beginPath(); c.arc(12, -70, 3, 0, TAU); c.fill(); }
-    if (signatureId.indexOf('mahto') === 0 || signatureId === 'pino') { c.strokeStyle = accent; c.lineWidth = 2; c.beginPath(); c.moveTo(7, -72); c.lineTo(12, -62); c.stroke(); }
+    if (signatureId === 'nanami') { c.strokeStyle = '#111827'; c.lineWidth = 1; c.strokeRect(-11, -63, 9, 6); c.strokeRect(2, -63, 9, 6); c.fillStyle = '#f87171'; c.fillRect(-1, -49, 2, 12); }
+    if (signatureId === 'inumaki') { c.fillStyle = '#f5f5f4'; c.beginPath(); c.moveTo(-9, -53); c.lineTo(0, -43); c.lineTo(9, -53); c.closePath(); c.fill(); c.fillStyle = '#a3e635'; c.fillRect(-13, -68, 26, 3); }
+    if (signatureId === 'yuta') { c.fillStyle = '#f87171'; c.fillRect(-8, -60, 3, 2); c.fillRect(5, -60, 3, 2); c.fillStyle = '#111827'; c.fillRect(-14, -47, 28, 4); }
+    if (signatureId === 'choso') { c.fillStyle = '#60a5fa'; c.fillRect(-14, -49, 28, 4); c.fillStyle = '#eff6ff'; c.fillRect(-10, -68, 20, 3); }
+    if (signatureId.indexOf('mahto') === 0 || signatureId === 'shigemo') { c.strokeStyle = accent; c.lineWidth = 2; c.beginPath(); c.moveTo(7, -72); c.lineTo(12, -62); c.stroke(); }
     if (signatureId === 'hanami') { c.strokeStyle = '#f472b6'; c.lineWidth = 2; c.beginPath(); c.moveTo(-10, -72); c.lineTo(-15, -55); c.stroke(); }
     if (signatureId === 'daiki') { c.strokeStyle = accent; c.lineWidth = 2; c.beginPath(); c.moveTo(8, -72); c.lineTo(12, -62); c.stroke(); }
     if (signatureId === 'hand-curse') { c.strokeStyle = outfit; c.lineWidth = 5; for (const side of [-1, 1]) { c.beginPath(); c.moveTo(side * 13, -40); c.lineTo(side * 29, -55); c.stroke(); c.fillStyle = skin; c.beginPath(); c.arc(side * 29, -55, 4, 0, TAU); c.fill(); } }
@@ -756,7 +765,147 @@ function drawCharacterModel(c, entity, x, y, scale, time, options) {
   }
   c.restore();
 }
+function curseMotion(c, entity, x, y, scale, time, options) {
+  const seed = hashString(entity.id || entity.name || 'curse') % 100;
+  const walk = options.still ? 0 : Math.sin(time * 7 + seed), bob = options.still ? 0 : Math.abs(Math.sin(time * 7 + seed)) * 3;
+  const attack = options.attack || 0, lunge = attack > 0 ? Math.sin((1 - attack) * Math.PI) * 9 : 0, accent = entity.accent || '#f87171';
+  c.save(); c.translate(x, y); c.scale(scale, scale); c.globalAlpha = options.alpha == null ? 1 : options.alpha;
+  c.beginPath(); c.ellipse(0, 0, 25, 7, 0, 0, TAU); c.fillStyle = 'rgba(0,0,0,.52)'; c.fill();
+  const aura = c.createRadialGradient(0, -45, 4, 0, -45, 62); aura.addColorStop(0, hexA(accent, entity.boss ? .38 : .2)); aura.addColorStop(1, hexA(accent, 0)); c.fillStyle = aura; c.beginPath(); c.arc(0, -45, 62, 0, TAU); c.fill();
+  c.translate(lunge, bob); return { seed, walk, attack, lunge };
+}
+function drawDismemberCurse(c, entity, x, y, scale, time, options) {
+  const m = curseMotion(c, entity, x, y, scale, time, options), walk = m.walk;
+  c.lineCap = 'round'; c.strokeStyle = '#173f4c'; c.lineWidth = 14;
+  c.beginPath(); c.moveTo(-17, -25); c.lineTo(-22 + walk * 4, -3); c.moveTo(17, -25); c.lineTo(22 - walk * 4, -3); c.stroke();
+  for (const side of [-1, 1]) {
+    c.strokeStyle = '#1d5963'; c.lineWidth = 13; c.beginPath(); c.moveTo(side * 27, -59); c.quadraticCurveTo(side * 48, -39 + walk * side * 3, side * 42, -7); c.stroke();
+    c.strokeStyle = '#8bc7c2'; c.lineWidth = 2; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(side * (37 + i * 3), -15); c.lineTo(side * (43 + i * 4), -4); c.stroke(); }
+  }
+  const body = c.createLinearGradient(-35, -85, 35, -5); body.addColorStop(0, '#4b9da0'); body.addColorStop(.55, '#2d7881'); body.addColorStop(1, '#173f4c'); c.fillStyle = body;
+  c.beginPath(); c.ellipse(0, -45, 38, 43, 0, 0, TAU); c.fill();
+  for (const side of [-1, 1]) { c.fillStyle = '#35868c'; c.beginPath(); c.ellipse(side * 29, -63, 18, 22, side * .25, 0, TAU); c.fill(); }
+  c.strokeStyle = '#17434f'; c.lineWidth = 3; for (let i = 0; i  < 4; i++) { c.beginPath(); c.moveTo(-29 + i * 5, -72); c.quadraticCurveTo(-18 + i * 8, -58, -25 + i * 7, -48); c.stroke(); }
+  c.fillStyle = '#160b16'; c.beginPath(); c.ellipse(0, -38, 29, 23, 0, 0, TAU); c.fill();
+  c.fillStyle = '#7f1d1d'; c.beginPath(); c.ellipse(0, -28, 20, 9, 0, 0, TAU); c.fill();
+  for (let i = 0; i < 6; i++) { const tx = -24 + i * 9; c.fillStyle = i % 2 ? '#f5e7ce' : '#fff4df'; roundedRect(c, tx, -55 + (i % 2) * 2, 7, 12, 1); c.fill(); roundedRect(c, tx, -34 - (i % 2) * 2, 7, 11, 1); c.fill(); }
+  c.fillStyle = '#3b8d92'; c.beginPath(); c.ellipse(0, -88, 17, 19, 0, 0, TAU); c.fill();
+  c.fillStyle = '#102a35'; c.beginPath(); c.ellipse(-6, -91, 4, 6, -.2, 0, TAU); c.fill(); c.beginPath(); c.ellipse(6, -91, 4, 6, .2, 0, TAU); c.fill();
+  c.fillStyle = '#7f1d1d'; c.beginPath(); c.moveTo(0, -85); c.lineTo(-4, -79); c.lineTo(4, -79); c.closePath(); c.fill(); c.fillStyle = '#e5e7eb'; for (let i = -1; i <= 1; i++) c.fillRect(i * 5 - 2, -75, 3, 5);
+  c.restore();
+}
+function drawDaikiCurse(c, entity, x, y, scale, time, options) {
+  const m = curseMotion(c, entity, x, y, scale, time, options), walk = m.walk;
+  c.strokeStyle = '#8a6418'; c.lineWidth = 10; c.lineCap = 'round'; c.beginPath(); c.moveTo(-13, -20); c.lineTo(-16 + walk * 3, -2); c.moveTo(13, -20); c.lineTo(16 - walk * 3, -2); c.stroke();
+  const robe = c.createLinearGradient(-30, -70, 30, -5); robe.addColorStop(0, '#f8dc4d'); robe.addColorStop(1, '#c59a22'); c.fillStyle = robe; c.beginPath(); c.ellipse(0, -39, 32, 39, 0, 0, TAU); c.fill();
+  for (const side of [-1, 1]) { c.strokeStyle = '#e7bd32'; c.lineWidth = 12; c.beginPath(); c.moveTo(side * 25, -51); c.lineTo(side * 38, -25 + walk * side * 2); c.stroke(); c.fillStyle = '#f2cf6a'; c.beginPath(); c.arc(side * 38, -23 + walk * side * 2, 6, 0, TAU); c.fill(); }
+  c.fillStyle = '#f4e5b0'; c.beginPath(); c.ellipse(0, -73, 25, 23, 0, 0, TAU); c.fill();
+  c.fillStyle = '#3b2118'; roundedRect(c, -15, -108, 30, 25, 5); c.fill(); c.fillStyle = '#5a3423'; roundedRect(c, -20, -87, 40, 7, 3); c.fill(); c.fillStyle = '#2b1714'; c.beginPath(); c.ellipse(0, -87, 20, 5, 0, 0, TAU); c.fill();
+  c.fillStyle = '#2b1714'; c.beginPath(); c.arc(0, -82, 24, Math.PI, TAU); c.lineTo(22, -72); c.lineTo(14, -78); c.lineTo(8, -70); c.lineTo(0, -79); c.lineTo(-8, -70); c.lineTo(-15, -78); c.lineTo(-22, -72); c.closePath(); c.fill();
+  for (const side of [-1, 1]) { c.fillStyle = '#fffdf0'; c.beginPath(); c.ellipse(side * 9, -72, 8, 5, 0, 0, TAU); c.fill(); c.fillStyle = '#171321'; c.beginPath(); c.arc(side * 9, -72, 2.5, 0, TAU); c.fill(); c.strokeStyle = '#6b4b2a'; c.lineWidth = 2; c.beginPath(); c.moveTo(side * 16, -77); c.lineTo(side * 3, -76); c.stroke(); }
+  c.fillStyle = '#4a2920'; c.beginPath(); c.ellipse(0, -58, 15, 8, 0, 0, TAU); c.fill(); c.fillStyle = '#fff4df'; c.fillRect(-10, -63, 20, 4);
+  c.fillStyle = '#2b1714'; for (const spot of [[-19,-42,5], [17,-35,6], [-8,-20,4], [23,-55,3], [-25,-57,3]]) { c.beginPath(); c.arc(spot[0], spot[1], spot[2], 0, TAU); c.fill(); }
+  c.restore();
+}
+function drawSukunaCurse(c, entity, x, y, scale, time, options) {
+  const m = curseMotion(c, entity, x, y, scale, time, options), walk = m.walk;
+  c.strokeStyle = '#251329'; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(-8, -24); c.lineTo(-10 + walk * 3, -2); c.moveTo(8, -24); c.lineTo(10 - walk * 3, -2); c.stroke();
+  c.fillStyle = '#f4e8f2'; c.beginPath(); c.moveTo(-18, -57); c.lineTo(-26, -13); c.lineTo(0, -20); c.lineTo(26, -13); c.lineTo(18, -57); c.closePath(); c.fill();
+  c.fillStyle = '#d8b6d4'; c.beginPath(); c.moveTo(-18, -54); c.lineTo(-8, -23); c.lineTo(0, -20); c.lineTo(0, -55); c.closePath(); c.fill();
+  c.fillStyle = '#251329'; c.fillRect(-19, -34, 38, 6);
+  for (const side of [-1, 1]) { c.strokeStyle = '#f0d5e7'; c.lineWidth = 8; c.beginPath(); c.moveTo(side * 15, -51); c.lineTo(side * 27, -30); c.stroke(); c.fillStyle = '#f4d7e5'; c.beginPath(); c.arc(side * 27, -28, 4, 0, TAU); c.fill(); }
+  c.fillStyle = '#b91f45'; for (let i = 0; i < 7; i++) { const a = i * TAU / 7; c.beginPath(); c.moveTo(Math.cos(a) * 11, -79 + Math.sin(a) * 10); c.lineTo(Math.cos(a) * 24, -101 + Math.sin(a) * 15); c.lineTo(Math.cos(a + .35) * 13, -75 + Math.sin(a + .35) * 10); c.closePath(); c.fill(); }
+  c.fillStyle = '#f4d7e5'; c.beginPath(); c.ellipse(0, -76, 14, 17, 0, 0, TAU); c.fill();
+  c.fillStyle = '#b91f45'; c.beginPath(); c.moveTo(-13, -86); c.lineTo(-20, -105); c.lineTo(-5, -91); c.lineTo(0, -110); c.lineTo(6, -91); c.lineTo(20, -105); c.lineTo(13, -86); c.closePath(); c.fill();
+  c.strokeStyle = '#7f1d1d'; c.lineWidth = 2; c.beginPath(); c.moveTo(-10, -81); c.lineTo(-3, -79); c.moveTo(10, -81); c.lineTo(3, -79); c.stroke();
+  c.fillStyle = '#f87171'; c.shadowColor = '#f87171'; c.shadowBlur = 7; c.beginPath(); c.ellipse(-5, -76, 2.5, 1.8, 0, 0, TAU); c.fill(); c.beginPath(); c.ellipse(5, -76, 2.5, 1.8, 0, 0, TAU); c.fill(); c.shadowBlur = 0;
+  c.strokeStyle = '#9f5262'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-5, -65); c.quadraticCurveTo(0, -61, 7, -67); c.stroke();
+  c.fillStyle = '#251329'; for (let i = 0; i < 7; i++) { const a = Math.PI * .15 + i * Math.PI * .7 / 6; c.beginPath(); c.arc(Math.cos(a) * 16, -59 + Math.sin(a) * 5, 2.5, 0, TAU); c.fill(); }
+  c.strokeStyle = '#f4d7e5'; c.lineWidth = 8; c.beginPath(); c.moveTo(15, -50); c.lineTo(28, -72); c.lineTo(34, -61); c.stroke();
+  c.save(); c.translate(35, -75); c.rotate(-.35 + m.walk * .08); c.fillStyle = '#15101f'; c.beginPath(); c.moveTo(-4, 8); c.quadraticCurveTo(-10, -8, 2, -20); c.quadraticCurveTo(12, -8, 5, 8); c.closePath(); c.fill(); c.strokeStyle = '#67e8f9'; c.lineWidth = 2; c.shadowColor = '#67e8f9'; c.shadowBlur = 10; c.beginPath(); c.moveTo(0, 5); c.lineTo(2, -15); c.stroke(); c.shadowBlur = 0; c.restore();
+  if (entity.boss) { c.strokeStyle = '#fbbf24'; c.lineWidth = 2; c.beginPath(); c.ellipse(0, -48, 35, 18, time * .5, 0, TAU); c.stroke(); }
+  c.restore();
+}
+function drawHandCurse(c, entity, x, y, scale, time, options) {
+  curseMotion(c, entity, x, y, scale, time, options);
+  c.fillStyle = '#111827'; c.beginPath(); c.ellipse(0, -40, 17, 25, 0, 0, TAU); c.fill();
+  for (let i = 0; i < 3; i++) { const a = time * 2 + i * TAU / 3, hx = Math.cos(a) * 31, hy = -40 + Math.sin(a) * 19; c.save(); c.translate(hx, hy); c.rotate(a); c.fillStyle = '#64748b'; roundedRect(c, -6, -5, 12, 20, 4); c.fill(); c.strokeStyle = '#cbd5e1'; c.lineWidth = 2; for (let f = -1; f <= 1; f++) { c.beginPath(); c.moveTo(f * 4, -4); c.lineTo(f * 5, -15); c.stroke(); } c.restore(); }
+  c.restore();
+}
+function drawFingerCurse(c, entity, x, y, scale, time, options) {
+  curseMotion(c, entity, x, y, scale, time, options);
+  c.fillStyle = '#111827'; c.beginPath(); c.arc(0, -42, 17, 0, TAU); c.fill();
+  for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + time * .7; c.save(); c.translate(Math.cos(a) * 17, -42 + Math.sin(a) * 17); c.rotate(a + Math.PI / 2); c.fillStyle = i % 2 ? '#94a3b8' : '#cbd5e1'; roundedRect(c, -3, -18, 6, 22, 3); c.fill(); c.strokeStyle = '#f87171'; c.lineWidth = 1; c.beginPath(); c.moveTo(-3, -8); c.lineTo(3, -8); c.stroke(); c.restore(); }
+  c.restore();
+}
+function drawBoneCurse(c, entity, x, y, scale, time, options) {
+  const m = curseMotion(c, entity, x, y, scale, time, options), walk = m.walk;
+  c.strokeStyle = '#cbd5e1'; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, -52); c.lineTo(0, -15); c.moveTo(-8, -18); c.lineTo(-13 + walk * 3, -2); c.moveTo(8, -18); c.lineTo(13 - walk * 3, -2); c.stroke();
+  for (let i = 0; i < 4; i++) { c.strokeStyle = i % 2 ? '#e5e7eb' : '#94a3b8'; c.lineWidth = 3; c.beginPath(); c.moveTo(-17, -48 + i * 7); c.quadraticCurveTo(0, -39 + i * 7, 17, -48 + i * 7); c.stroke(); }
+  for (const side of [-1, 1]) { c.strokeStyle = '#cbd5e1'; c.lineWidth = 4; c.beginPath(); c.moveTo(side * 12, -48); c.lineTo(side * 28, -28); c.lineTo(side * 24, -12); c.stroke(); }
+  c.fillStyle = '#e5e7eb'; c.beginPath(); c.arc(0, -68, 16, 0, TAU); c.fill(); c.fillStyle = '#111827'; c.beginPath(); c.arc(-6, -70, 4, 0, TAU); c.fill(); c.beginPath(); c.arc(6, -70, 4, 0, TAU); c.fill(); c.fillStyle = '#f87171'; c.beginPath(); c.arc(-6, -70, 1.5, 0, TAU); c.fill(); c.beginPath(); c.arc(6, -70, 1.5, 0, TAU); c.fill();
+  c.restore();
+}
+function drawHanamiCurse(c, entity, x, y, scale, time, options) {
+  const m = curseMotion(c, entity, x, y, scale, time, options);
+  c.fillStyle = '#fbcfe8'; c.beginPath(); c.moveTo(-17, -55); c.lineTo(-25, -12); c.lineTo(0, -20); c.lineTo(25, -12); c.lineTo(17, -55); c.closePath(); c.fill();
+  c.fillStyle = '#f472b6'; c.beginPath(); c.ellipse(0, -72, 22, 30, 0, 0, TAU); c.fill(); c.fillStyle = '#f9d5e5'; c.beginPath(); c.ellipse(0, -73, 13, 15, 0, 0, TAU); c.fill();
+  c.fillStyle = '#111827'; c.beginPath(); c.ellipse(-5, -75, 3, 5, 0, 0, TAU); c.fill(); c.beginPath(); c.ellipse(5, -75, 3, 5, 0, 0, TAU); c.fill();
+  c.strokeStyle = '#9f1239'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-4, -64); c.lineTo(4, -64); c.stroke();
+  for (let i = 0; i < 9; i++) { const a = i * TAU / 9 + time * .35; c.fillStyle = i % 2 ? '#f472b6' : '#fbcfe8'; c.beginPath(); c.ellipse(Math.cos(a) * 30, -43 + Math.sin(a) * 25, 7, 3, a, 0, TAU); c.fill(); }
+  c.restore();
+}
+function drawShigemoCurse(c, entity, x, y, scale, time, options) {
+  const m = curseMotion(c, entity, x, y, scale, time, options), walk = m.walk;
+  c.lineCap = 'round'; c.strokeStyle = '#082f49'; c.lineWidth = 19; c.beginPath(); c.moveTo(-28, -3); c.bezierCurveTo(-38, -28, 25, -22, 18, -48); c.bezierCurveTo(12, -67, -18, -56, -10, -78); c.stroke();
+  c.strokeStyle = '#38bdf8'; c.lineWidth = 11; c.beginPath(); c.moveTo(-28, -3); c.bezierCurveTo(-38, -28, 25, -22, 18, -48); c.bezierCurveTo(12, -67, -18, -56, -10, -78); c.stroke();
+  c.strokeStyle = '#a5f3fc'; c.lineWidth = 2; c.beginPath(); c.moveTo(-25, -5); c.bezierCurveTo(-30, -25, 20, -25, 14, -47); c.stroke();
+  c.fillStyle = '#0c4a6e'; c.beginPath(); c.ellipse(-7, -79, 22, 15, -.25, 0, TAU); c.fill();
+  c.fillStyle = '#38bdf8'; c.beginPath(); c.moveTo(-25, -82); c.lineTo(-42, -94); c.lineTo(-30, -72); c.closePath(); c.fill(); c.beginPath(); c.moveTo(7, -88); c.lineTo(20, -103); c.lineTo(17, -82); c.closePath(); c.fill();
+  c.fillStyle = '#fbbf24'; c.shadowColor = '#fbbf24'; c.shadowBlur = 9; c.beginPath(); c.arc(-13, -82, 3, 0, TAU); c.fill(); c.beginPath(); c.arc(-2, -84, 3, 0, TAU); c.fill(); c.shadowBlur = 0;
+  c.strokeStyle = '#e0f2fe'; c.lineWidth = 2; c.beginPath(); c.moveTo(-25, -73); c.lineTo(-35, -68); c.moveTo(-20, -69); c.lineTo(-28, -62); c.stroke();
+  for (let i = 0; i < 5; i++) { const a = time * 1.5 + i * TAU / 5; c.fillStyle = 'rgba(165,243,252,.65)'; c.beginPath(); c.arc(Math.cos(a) * 30, -42 + Math.sin(a) * 28, 2.5, 0, TAU); c.fill(); }
+  c.restore();
+}
+function drawKenjakuCurse(c, entity, x, y, scale, time, options) {
+  const m = curseMotion(c, entity, x, y, scale, time, options), walk = m.walk;
+  c.strokeStyle = '#111827'; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(-8, -24); c.lineTo(-10 + walk * 3, -2); c.moveTo(8, -24); c.lineTo(10 - walk * 3, -2); c.stroke();
+  c.fillStyle = '#111827'; c.beginPath(); c.moveTo(-19, -58); c.lineTo(-27, -12); c.lineTo(0, -20); c.lineTo(27, -12); c.lineTo(19, -58); c.closePath(); c.fill();
+  c.fillStyle = '#374151'; c.beginPath(); c.moveTo(-18, -54); c.lineTo(-7, -22); c.lineTo(0, -20); c.lineTo(0, -54); c.closePath(); c.fill();
+  c.fillStyle = '#f3e8ff'; c.beginPath(); c.ellipse(0, -76, 14, 17, 0, 0, TAU); c.fill();
+  c.fillStyle = '#f8fafc'; for (let i = 0; i < 8; i++) { const a = i * TAU / 8; c.beginPath(); c.moveTo(Math.cos(a) * 11, -80 + Math.sin(a) * 11); c.lineTo(Math.cos(a) * 25, -103 + Math.sin(a) * 16); c.lineTo(Math.cos(a + .35) * 13, -76 + Math.sin(a + .35) * 11); c.closePath(); c.fill(); }
+  c.fillStyle = '#c084fc'; c.shadowColor = '#c084fc'; c.shadowBlur = 8; c.beginPath(); c.ellipse(-5, -76, 2.5, 1.8, 0, 0, TAU); c.fill(); c.beginPath(); c.ellipse(5, -76, 2.5, 1.8, 0, 0, TAU); c.fill(); c.shadowBlur = 0;
+  c.strokeStyle = '#6b7280'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-5, -65); c.lineTo(6, -65); c.stroke();
+  for (const side of [-1, 1]) { c.strokeStyle = '#111827'; c.lineWidth = 8; c.beginPath(); c.moveTo(side * 15, -51); c.lineTo(side * 28, -28); c.stroke(); c.fillStyle = '#f3e8ff'; c.beginPath(); c.arc(side * 28, -26, 4, 0, TAU); c.fill(); }
+  c.strokeStyle = '#a78bfa'; c.lineWidth = 4; c.shadowColor = '#a78bfa'; c.shadowBlur = 12; c.beginPath(); c.moveTo(28, -25); c.lineTo(39, -92); c.stroke(); c.shadowBlur = 0;
+  if (entity.boss) { c.strokeStyle = '#c084fc'; c.lineWidth = 2; c.beginPath(); c.ellipse(0, -48, 36, 19, time * .5, 0, TAU); c.stroke(); }
+  c.restore();
+}
+
+function drawMahitoCurse(c, entity, x, y, scale, time, options) {
+  const m = curseMotion(c, entity, x, y, scale, time, options), walk = m.walk;
+  for (const side of [-1, 1]) { c.fillStyle = side < 0 ? '#3f6212' : '#4d7c0f'; c.beginPath(); c.moveTo(side * 12, -48); c.lineTo(side * 48, -75 - walk * side * 4); c.lineTo(side * 34, -25); c.closePath(); c.fill(); c.strokeStyle = '#a3e635'; c.lineWidth = 2; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(side * 18, -43); c.lineTo(side * (35 + i * 5), -59 - i * 5); c.stroke(); } }
+  c.fillStyle = '#1a2e05'; c.beginPath(); c.ellipse(0, -38, 20, 30, 0, 0, TAU); c.fill();
+  c.fillStyle = '#d9f99d'; c.beginPath(); c.arc(0, -72, 14, 0, TAU); c.fill(); c.fillStyle = '#111827'; c.beginPath(); c.arc(-5, -75, 3, 0, TAU); c.fill(); c.beginPath(); c.arc(5, -75, 3, 0, TAU); c.fill();
+  c.fillStyle = '#fbbf24'; c.beginPath(); c.moveTo(-5, -67); c.lineTo(0, -52); c.lineTo(6, -67); c.closePath(); c.fill();
+  c.restore();
+}
 function drawCurseModel(c, entity, x, y, scale, time, options) {
+  options = options || {}; const id = entity.id || '';
+  if (id === 'dismember-curse') { drawDismemberCurse(c, entity, x, y, scale, time, options); return; }
+  if (id === 'daiki') { drawDaikiCurse(c, entity, x, y, scale, time, options); return; }
+  if (id === 'sukuna') { drawSukunaCurse(c, entity, x, y, scale, time, options); return; }
+  if (id === 'hand-curse') { drawHandCurse(c, entity, x, y, scale, time, options); return; }
+  if (id === 'finger-curse') { drawFingerCurse(c, entity, x, y, scale, time, options); return; }
+  if (id === 'bone-curse') { drawBoneCurse(c, entity, x, y, scale, time, options); return; }
+  if (id === 'hanami') { drawHanamiCurse(c, entity, x, y, scale, time, options); return; }
+  if (id === 'shigemo') { drawShigemoCurse(c, entity, x, y, scale, time, options); return; }
+  if (id === 'kenjaku') { drawKenjakuCurse(c, entity, x, y, scale, time, options); return; }
+  if (id === 'mahto') { drawMahitoCurse(c, entity, x, y, scale, time, options); return; }
+  drawGenericCurseModel(c, entity, x, y, scale, time, options);
+}
+
+function drawGenericCurseModel(c, entity, x, y, scale, time, options) {
   options = options || {};
   const id = entity.id || '', seed = hashString(id) % 100, boss = !!entity.boss;
   const walk = options.still ? 0 : Math.sin(time * 7 + seed), bob = options.still ? 0 : Math.abs(Math.sin(time * 7 + seed)) * 3;
@@ -767,7 +916,7 @@ function drawCurseModel(c, entity, x, y, scale, time, options) {
   const aura = c.createRadialGradient(0, -42, 4, 0, -42, 58);
   aura.addColorStop(0, hexA(accent, boss ? .38 : .2)); aura.addColorStop(1, hexA(accent, 0)); c.fillStyle = aura; c.beginPath(); c.arc(0, -42, 58, 0, TAU); c.fill();
   c.translate(lunge, bob);
-  const floating = id === 'hand-curse' || id === 'finger-curse' || id === 'hanami' || id === 'pino' || id === 'jike';
+  const floating = id === 'hand-curse' || id === 'finger-curse' || id === 'hanami' || id === 'shigemo' || id === 'jike';
   if (!floating) {
     c.strokeStyle = dark; c.lineWidth = 7; c.lineCap = 'round';
     c.beginPath(); c.moveTo(-7, -23); c.lineTo(-10 + walk * 5, -2); c.moveTo(7, -23); c.lineTo(10 - walk * 5, -2); c.stroke();
@@ -807,7 +956,7 @@ function drawCurseModel(c, entity, x, y, scale, time, options) {
   if (id === 'hanami') {
     for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + time * .35; c.fillStyle = i % 2 ? '#f472b6' : '#fbcfe8'; c.beginPath(); c.ellipse(Math.cos(a) * 29, -43 + Math.sin(a) * 23, 7, 3, a, 0, TAU); c.fill(); }
   }
-  if (id === 'pino') {
+  if (id === 'shigemo') {
     c.strokeStyle = '#65a30d'; c.lineWidth = 4; for (const side of [-1, 1]) { c.beginPath(); c.moveTo(side * 12, -25); c.quadraticCurveTo(side * 35, -45, side * 28, -70); c.stroke(); c.fillStyle = '#a3e635'; c.beginPath(); c.ellipse(side * 29, -57, 10, 5, side * .5, 0, TAU); c.fill(); }
   }
   if (id === 'daiki' || id === 'kiichi') {
@@ -846,11 +995,11 @@ function paintUnitCanvases(root) {
 /* ---------- map painting ---------- */
 function drawMapBackground(c, mapId, w, h, time, preview) {
   const map = MAPS[mapId], palettes = {
-    shibuya: ['#102a56', '#070515', '#22d3ee'], academy: ['#6b355f', '#160b2d', '#f0abfc'], shinjuku: ['#2e1755', '#070312', '#a78bfa']
+    shibuya: ['#102a56', '#070515', '#22d3ee'], academy: ['#6b355f', '#160b2d', '#f0abfc'], tokyo1: ['#2e1755', '#070312', '#a78bfa']
   }, pal = palettes[mapId] || palettes.shibuya;
   const sky = c.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, pal[0]); sky.addColorStop(.62, pal[1]); sky.addColorStop(1, '#090515'); c.fillStyle = sky; c.fillRect(0, 0, w, h);
   for (let i = 0; i < 45; i++) { const x = (i * 197 % 997) / 997 * w, y = (i * 83 % 331) / 331 * h * .55, a = .25 + .65 * Math.abs(Math.sin(time * .7 + i)); c.globalAlpha = a; c.fillStyle = '#e9e4ff'; c.beginPath(); c.arc(x, y, preview ? 1 : 1.3, 0, TAU); c.fill(); } c.globalAlpha = 1;
-  if (mapId === 'shibuya' || mapId === 'shinjuku') {
+  if (mapId === 'shibuya' || mapId === 'tokyo1') {
     const count = preview ? 7 : 11;
     for (let i = 0; i < count; i++) {
       const bw = w / count * .82, bx = i * w / count, bh = h * (.13 + ((i * 37) % 10) / 10 * .22), by = h * .34 - bh;
@@ -859,7 +1008,7 @@ function drawMapBackground(c, mapId, w, h, time, preview) {
       for (let wy = by + 8; wy < h * .32; wy += 13) for (let wx = bx + 5; wx < bx + bw - 4; wx += 12) if ((wx + wy + i) % 3) c.fillRect(wx, wy, 3, 5);
       if (i % 3 === 0) { c.fillStyle = hexA(i % 2 ? '#f472b6' : '#22d3ee', .75); c.fillRect(bx + bw * .2, by + 8, bw * .6, 4); }
     }
-    if (mapId === 'shinjuku') { c.fillStyle = '#e9d5ff'; c.shadowColor = '#c4b5fd'; c.shadowBlur = 20; c.beginPath(); c.arc(w * .82, h * .13, preview ? 12 : 24, 0, TAU); c.fill(); c.shadowBlur = 0; }
+    if (mapId === 'tokyo1') { c.fillStyle = '#e9d5ff'; c.shadowColor = '#c4b5fd'; c.shadowBlur = 20; c.beginPath(); c.arc(w * .82, h * .13, preview ? 12 : 24, 0, TAU); c.fill(); c.shadowBlur = 0; }
   } else {
     const bx = w * .27, by = h * .07, bw = w * .46, bh = h * .25;
     c.fillStyle = '#2b1a3d'; c.fillRect(bx, by + bh * .25, bw, bh);
@@ -895,7 +1044,8 @@ function drawMapBackground(c, mapId, w, h, time, preview) {
   } else {
     c.strokeStyle = 'rgba(148,163,255,.35)'; c.lineWidth = 3 * q; c.beginPath(); c.moveTo(0, h * .27); c.lineTo(w, h * .27); c.stroke();
     const trainX = ((time * 45) % (w + 180 * q)) - 90 * q; c.fillStyle = '#312e81'; roundedRect(c, trainX, h * .22, 100 * q, 18 * q, 4 * q); c.fill(); c.fillStyle = '#67e8f9'; for (let i = 0; i < 5; i++) c.fillRect(trainX + 8 * q + i * 18 * q, h * .225, 10 * q, 5 * q);
-    c.textAlign = 'center'; c.font = 'bold ' + (preview ? 8 : 18) + 'px system-ui'; c.fillStyle = 'rgba(167,139,250,.75)'; c.fillText('SHINJUKU', w * .5, h * .12); c.fillStyle = 'rgba(34,211,238,.6)'; c.font = 'bold ' + (preview ? 6 : 12) + 'px system-ui'; c.fillText('TOKYO NIGHT LINE', w * .5, h * .18);
+    c.strokeStyle = 'rgba(196,181,253,.28)'; c.lineWidth = 2 * q; c.beginPath(); c.ellipse(w * .5, h * .53, w * .48, h * .43, 0, 0, TAU); c.stroke();
+    c.textAlign = 'center'; c.font = 'bold ' + (preview ? 8 : 18) + 'px system-ui'; c.fillStyle = 'rgba(167,139,250,.75)'; c.fillText('TOKYO COLONY 01', w * .5, h * .12); c.fillStyle = 'rgba(34,211,238,.6)'; c.font = 'bold ' + (preview ? 6 : 12) + 'px system-ui'; c.fillText('CULLING GAME', w * .5, h * .18);
   }
   if (mapId === 'shibuya') {
     for (const side of [.18, .82]) {
@@ -975,7 +1125,7 @@ function buildWave(n) {
   const tierMax = Math.min(G.difficulty === 'easy' ? 1 : 3, Math.floor(n / 5));
   const pool = ENEMY_DEFS.filter(e => !e.boss && e.tier <= tierMax);
   const finalBoss = G.mode === 'campaign' && n === DIFFICULTIES[G.difficulty].waves;
-  if (n % 5 === 0 || finalBoss) queue.push({ type: finalBoss ? 'sukuna' : n % 10 === 0 ? 'mahto' : 'sukuna', gap: 1.2, final: finalBoss });
+  if (n % 5 === 0 || finalBoss) queue.push({ type: finalBoss ? 'sukuna' : n % 15 === 0 ? 'kenjaku' : n % 10 === 0 ? 'mahto' : 'sukuna', gap: 1.2, final: finalBoss });
   for (let i = 0; i < count; i++) queue.push({ type: pool[randi(0, pool.length - 1)].id, gap: Math.max(.3, .86 - n * .006) });
   return queue;
 }
