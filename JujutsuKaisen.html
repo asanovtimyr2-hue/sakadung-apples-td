@@ -117,7 +117,7 @@
   @keyframes pulseGlow{0%,100%{box-shadow:0 0 10px rgba(236,72,153,.45),inset 0 0 10px rgba(236,72,153,.15);}50%{box-shadow:0 0 28px rgba(236,72,153,.95),inset 0 0 18px rgba(236,72,153,.35);}}
   @keyframes skipReady{0%,100%{box-shadow:0 0 8px rgba(34,211,238,.4);}50%{box-shadow:0 0 22px rgba(34,211,238,.9);}}
   .icon-btn,.speed-btn{width:40px;height:40px;border-radius:10px;cursor:pointer;font-size:16px;background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(148,163,255,.3);transition:.15s;}
-  .speed-btn{width:48px;font-weight:800;color:#7dd3fc;}.icon-btn:hover,.speed-btn:hover{box-shadow:0 0 14px rgba(168,85,247,.7);transform:scale(1.08);}
+  .speed-btn{width:48px;font-weight:800;color:#7dd3fc;}#autoskip-btn{width:64px;font-size:12px;}.speed-btn.disabled{opacity:.45;filter:grayscale(.7);}.icon-btn:hover,.speed-btn:hover{box-shadow:0 0 14px rgba(168,85,247,.7);transform:scale(1.08);}
   #canvas-wrap{flex:1;width:100%;position:relative;min-height:0;overflow:hidden;}
   #game-canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:6px;box-shadow:0 0 60px rgba(88,28,135,.35);cursor:crosshair;}
   #bottom-bar{display:flex;width:100%;flex-wrap:wrap;gap:10px;align-items:stretch;justify-content:space-between;padding:9px 18px 7px;background:linear-gradient(0deg,rgba(23,12,48,.98),rgba(23,12,48,.85));border-top:1px solid rgba(168,85,247,.35);box-shadow:0 -4px 24px rgba(0,0,0,.5);z-index:3;}
@@ -125,7 +125,7 @@
   .unit-slot:hover{transform:translateY(-2px);border-color:#c4b5fd;box-shadow:0 0 14px rgba(168,85,247,.5);}.unit-slot.selected{border-color:#f0abfc;box-shadow:0 0 17px rgba(217,70,239,.8);}.unit-slot.empty{opacity:.35;filter:grayscale(.7);cursor:default;}
   .unit-slot canvas{width:48px;height:48px;flex:none;}.unit-slot .us-info{display:flex;flex-direction:column;gap:2px;min-width:0;}.unit-slot .us-name{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70px;}.unit-slot .us-limit{font-size:10px;color:#7dd3fc;}.unit-slot .us-key{position:absolute;top:3px;right:5px;font-size:9px;color:#a5b4fc;}
   .money-pill{color:#fbbf24;border-color:rgba(251,191,36,.5);box-shadow:0 0 16px rgba(251,191,36,.2);text-shadow:0 0 8px rgba(251,191,36,.7);}
-  .unit-info{position:absolute;right:14px;top:14px;z-index:6;width:270px;padding:12px;border-radius:13px;background:rgba(15,9,36,.96);border:1px solid rgba(192,132,252,.65);box-shadow:0 0 24px rgba(88,28,135,.7);color:#e9e4ff;font-size:12px;backdrop-filter:blur(6px);}
+  .unit-info{position:absolute;left:0;top:0;z-index:6;width:270px;padding:12px;border-radius:13px;background:rgba(15,9,36,.96);border:1px solid rgba(192,132,252,.65);box-shadow:0 0 24px rgba(88,28,135,.7);color:#e9e4ff;font-size:12px;backdrop-filter:blur(6px);}
   .unit-info h3{font-size:16px;margin-bottom:3px;color:#f0abfc;}.unit-info .info-sub{color:#a5b4fc;font-size:11px;margin-bottom:8px;}.unit-info table{width:100%;border-collapse:collapse;margin:7px 0;}.unit-info td{padding:3px 0;border-bottom:1px solid rgba(148,163,255,.15);}.unit-info td:last-child{text-align:right;color:#7dd3fc;}.unit-info .info-ability{color:#fbbf24;margin:7px 0;}.unit-info .info-actions{display:flex;gap:7px;margin-top:9px;}.unit-info .info-actions button{flex:1;padding:7px 4px;font-size:12px;}.unit-info .info-cost{color:#fbbf24;font-weight:700;}
   #hint{width:100%;text-align:center;font-size:11px;color:var(--dim);letter-spacing:.04em;min-height:15px;}
 
@@ -223,7 +223,7 @@
   <div class="scroll-panel">
     <h2>⚙ Настройки</h2>
     <label class="setting-row"><span>Звук</span><input id="sound-setting" type="checkbox"></label>
-    <label class="setting-row"><span>Автоскип волн при доступности</span><input id="autoskip-setting" type="checkbox"></label>
+    <div class="setting-row"><span>Автоскип и автозапуск волн</span><span>Включаются в матче</span></div>
     <div class="setting-row"><span>Сохранение прогресса</span><span id="save-status">Автосохранение</span></div>
     <div class="btn-row"><button id="save-now-btn" class="magic-btn small">💾 Сохранить сейчас</button></div>
     <div class="setting-row"><span>Код админ-панели</span><input id="admin-code-input" type="password" placeholder="••••••••"><button id="admin-open-btn" class="magic-btn small">Открыть</button></div>
@@ -237,7 +237,7 @@
     <div class="hud-group"><div class="orb" id="base-orb" style="--c:#34d399;--p:100"><span id="base-text">1250</span></div><div class="orb-label">БАЗА · HP</div></div>
     <div class="hud-group hud-center"><div id="wave-label">Волна 0</div><button id="next-wave-btn" class="magic-btn small">✨ Следующая волна</button><button id="skip-wave-btn" class="magic-btn small ghost" disabled>Пропустить волну</button></div>
     <div class="hud-group"><div class="currency-pill money-pill">◈ <span id="match-money">500</span></div><div class="orb-label">ДЕНЬГИ МАТЧА · ЮАНИ: <span id="match-currency">0</span></div></div>
-    <div class="hud-group hud-buttons"><button id="speed-btn" class="speed-btn" title="Скорость игры">1×</button><button id="mute-btn" class="icon-btn" title="Звук">🔊</button><button id="fullscreen-btn" class="icon-btn" title="Полноэкранный режим (F)">⛶</button><button id="pause-btn" class="icon-btn" title="Пауза">⏸</button></div>
+    <div class="hud-group hud-buttons"><button id="autoskip-btn" class="speed-btn" title="Автоскип">AUTO ✓</button><button id="speed-btn" class="speed-btn" title="Скорость игры">1×</button><button id="mute-btn" class="icon-btn" title="Звук">🔊</button><button id="fullscreen-btn" class="icon-btn" title="Полноэкранный режим (F)">⛶</button><button id="pause-btn" class="icon-btn" title="Пауза">⏸</button></div>
   </div>
   <div id="canvas-wrap">
     <canvas id="game-canvas" width="1280" height="720"></canvas>
@@ -246,7 +246,7 @@
   </div>
   <div id="bottom-bar">
     <div id="unit-panel"></div>
-    <div id="hint">Клик по юниту — статистика · E прокачка · Q продажа · F полноэкран · N волна · P пауза</div>
+    <div id="hint">Клик по юниту — статистика · E прокачка · Q продажа · F полноэкран · X скип · N волна · P пауза</div>
   </div>
 </div>
 
@@ -449,7 +449,7 @@ const DIFFICULTIES = {
 /* ---------- persistent meta progression ---------- */
 const SAVE_KEY = 'magical-battle-curse-arena-v2';
 let firstLaunch = false, storageOk = true;
-function freshMeta() { return { currency: 100, owned: {}, equipped: [], settings: { sound: true, autoSkip: false } }; }
+function freshMeta() { return { currency: 100, owned: {}, equipped: [], settings: { sound: true, autoSkip: true } }; }
 function loadMeta() {
   const base = freshMeta();
   try {
@@ -621,7 +621,7 @@ let gameRaf = null, lastTs = 0;
 const G = {
   mode: 'campaign', difficulty: 'easy', mapId: 'shibuya', map: MAPS.shibuya, segs: [], totalLen: 0,
   baseHP: 1250, baseMax: 1250, wave: 0, waveActive: false, spawnQueue: [], spawnTimer: 0,
-  waveElapsed: 0, waveTotal: 0, waveResolved: 0,
+  waveElapsed: 0, waveTotal: 0, waveResolved: 0, nextWaveTimer: 0, autoSkip: true,
   enemies: [], units: [], projectiles: [], particles: [], numbers: [], beams: [], bolts: [], rings: [],
   selectedUnit: null, selectedSlot: null, selectedPlaced: null, placedCounts: {}, totalPlaced: 0, nextInstanceId: 1,
   speed: 1, paused: false, over: false, time: 0, shake: 0, money: 0, matchCurrency: 0, kills: 0,
@@ -651,7 +651,7 @@ function distToPath(x, y) {
 }
 function fitCanvas() {
   const wrap = $('#canvas-wrap'), scale = Math.min(wrap.clientWidth / GAME_W, wrap.clientHeight / GAME_H);
-  canvas.style.width = Math.floor(GAME_W * scale) + 'px'; canvas.style.height = Math.floor(GAME_H * scale) + 'px';
+  canvas.style.width = Math.floor(GAME_W * scale) + 'px'; canvas.style.height = Math.floor(GAME_H * scale) + 'px'; if (G.selectedPlaced) positionUnitInfo();
 }
 window.addEventListener('resize', fitCanvas);
 function canvasPos(e) { const r = canvas.getBoundingClientRect(); return { sx: (e.clientX - r.left) / r.width * GAME_W, sy: (e.clientY - r.top) / r.height * GAME_H }; }
@@ -870,7 +870,7 @@ function buildWave(n) {
 function startNextWave() {
   if (G.waveActive || G.over || G.paused) return;
   const diff = DIFFICULTIES[G.difficulty]; if (G.mode === 'campaign' && G.wave >= diff.waves) return;
-  G.wave++; G.spawnQueue = buildWave(G.wave); G.spawnTimer = .4; G.waveActive = true; G.waveElapsed = 0; G.waveTotal = G.spawnQueue.length; G.waveResolved = 0; Sound.wave();
+  G.nextWaveTimer = 0; G.wave++; G.spawnQueue = buildWave(G.wave); G.spawnTimer = .4; G.waveActive = true; G.waveElapsed = 0; G.waveTotal = G.spawnQueue.length; G.waveResolved = 0; Sound.wave();
 }
 function spawnEnemy(type, finalBoss) {
   const def = ENEMY_MAP[type], diff = DIFFICULTIES[G.difficulty];
@@ -898,7 +898,7 @@ function hurtBase(dmg) {
   burst(cx, cy - 30, 16, '#f87171', 170); addNumber(cx, cy - 80, '-' + Math.round(dmg), '#f87171', 20); Sound.boom(); if (G.baseHP <= 0) endGame(false);
 }
 function completeWave() {
-  if (!G.waveActive) return; G.waveActive = false; G.spawnQueue = [];
+  if (!G.waveActive) return; G.waveActive = false; G.spawnQueue = []; G.nextWaveTimer = 3;
   const diff = DIFFICULTIES[G.difficulty], reward = G.mode === 'endless' ? 20 : diff.rewardBase + G.wave * diff.rewardStep, moneyBonus = 40 + G.wave * 5;
   G.matchCurrency += reward; G.money += moneyBonus; addCurrency(reward); addNumber(640, 155, '+' + moneyBonus + ' монет', '#fbbf24', 20); addNumber(640, 190, '+' + reward + ' юаней', '#22d3ee', 20); Sound.coin();
   if (G.mode === 'campaign' && G.wave >= diff.waves) endGame(true);
@@ -967,6 +967,15 @@ function selectSlot(index) {
   G.selectedSlot = index; G.selectedUnit = id; G.selectedPlaced = null; hideUnitInfo(); Sound.click(); renderUnitPanel();
 }
 function cancelSelection() { G.selectedUnit = null; G.selectedSlot = null; G.selectedPlaced = null; hideUnitInfo(); renderUnitPanel(); }
+function positionUnitInfo() {
+  const panel = $('#unit-info'), u = G.selectedPlaced; if (!u || panel.classList.contains('hidden')) return;
+  const wrap = $('#canvas-wrap'), rect = canvas.getBoundingClientRect(), wrapRect = wrap.getBoundingClientRect();
+  const sx = rect.left - wrapRect.left + u.x / GAME_W * rect.width, sy = rect.top - wrapRect.top + toScreenY(u.y) / GAME_H * rect.height;
+  const pw = panel.offsetWidth || 270, ph = panel.offsetHeight || 250; let left = sx + 35, top = sy - ph - 20;
+  if (left + pw > wrap.clientWidth - 8) left = sx - pw - 35;
+  left = clamp(left, 8, Math.max(8, wrap.clientWidth - pw - 8)); top = clamp(top, 8, Math.max(8, wrap.clientHeight - ph - 8));
+  panel.style.left = left + 'px'; panel.style.top = top + 'px'; panel.style.right = 'auto';
+}
 function renderUnitInfo() {
   const panel = $('#unit-info'), u = G.selectedPlaced;
   if (!u || !G.units.includes(u)) { panel.classList.add('hidden'); return; }
@@ -979,7 +988,7 @@ function renderUnitInfo() {
     '<div class="info-ability">' + ABILITY_NAMES[def.ability] + ' · ' + (def.ability === 'aoe' ? 'радиус ' + Math.round(stats.splash) : def.ability === 'pierce' ? 'целей ' + stats.pierce : def.ability === 'burn' ? 'урон со временем' : 'замедление') + '</div>' +
     (next ? '<div class="info-cost">Прокачка: ' + cost + ' монет</div>' : '<div class="info-cost">Максимальный уровень</div>') +
     '<div class="info-actions"><button id="unit-upgrade-btn" class="magic-btn small" ' + (next && G.money >= cost ? '' : 'disabled') + '>E Прокачать</button><button id="unit-sell-btn" class="magic-btn small ghost">Q Продать +' + refund + '</button></div>';
-  panel.classList.remove('hidden'); $('#unit-upgrade-btn').addEventListener('click', upgradeSelected); $('#unit-sell-btn').addEventListener('click', sellSelected);
+  panel.classList.remove('hidden'); $('#unit-upgrade-btn').addEventListener('click', upgradeSelected); $('#unit-sell-btn').addEventListener('click', sellSelected); positionUnitInfo();
 }
 function hideUnitInfo() { $('#unit-info').classList.add('hidden'); }
 function upgradeSelected() {
@@ -1010,6 +1019,10 @@ function updateEffects(dt) {
 }
 function update(dt) {
   G.time += dt; if (G.waveActive) G.waveElapsed += dt;
+  if (!G.waveActive && !G.over && (G.mode === 'endless' || G.wave < DIFFICULTIES[G.difficulty].waves)) {
+    G.nextWaveTimer -= dt;
+    if (G.nextWaveTimer <= 0) startNextWave();
+  }
   if (G.waveActive && G.spawnQueue.length) { G.spawnTimer -= dt; if (G.spawnTimer <= 0) { const item = G.spawnQueue.shift(); spawnEnemy(item.type, item.final); G.spawnTimer = item.gap; } }
   for (const e of G.enemies) {
     if (e.dead) continue;
@@ -1039,7 +1052,7 @@ function update(dt) {
   }
   G.projectiles = G.projectiles.filter(p => !p.dead); G.enemies = G.enemies.filter(e => !e.dead);
   if (G.waveActive && !G.spawnQueue.length && !G.enemies.length) completeWave();
-  if (meta.settings.autoSkip && canSkipWave()) skipWave();
+  if (G.autoSkip && canSkipWave()) skipWave();
   if (Math.random() < dt * 3) G.particles.push({ x: rand(0, GAME_W), y: rand(80, GAME_H), vx: rand(-8, 8), vy: rand(-26, -10), life: rand(1.5, 3), max: 3, r: rand(1, 2.2), c: Math.random() < .5 ? '#a78bfa' : '#67e8f9', grav: 0, glow: 6 });
   updateEffects(dt);
 }
@@ -1108,17 +1121,18 @@ function renderUnitPanel() {
 }
 function updateHUD() {
   const hpPct = clamp(G.baseHP / G.baseMax * 100, 0, 100); baseOrb.style.setProperty('--p', hpPct); baseOrb.style.setProperty('--c', hpPct > 50 ? '#34d399' : hpPct > 25 ? '#fbbf24' : '#f87171'); baseText.textContent = Math.max(0, Math.ceil(G.baseHP));
-  const diff = DIFFICULTIES[G.difficulty]; waveLabel.textContent = G.mode === 'endless' ? 'Волна ' + G.wave + ' · ∞' + (G.waveActive ? ' — набег!' : '') : 'Волна ' + G.wave + ' / ' + diff.waves + (G.waveActive ? ' — набег!' : '');
-  nextBtn.classList.toggle('hidden', G.waveActive || G.over || G.mode === 'campaign' && G.wave >= diff.waves); nextBtn.textContent = G.wave === 0 ? '✨ Начать волну 1' : '✨ Волна ' + (G.wave + 1);
-  const cleared = G.waveTotal ? Math.floor(G.waveResolved / G.waveTotal * 100) : 0, canSkip = canSkipWave(); skipBtn.disabled = !canSkip; skipBtn.textContent = canSkip ? '⏩ Пропустить волну' : 'Скип: ' + Math.floor(G.waveElapsed) + 'с · ' + cleared + '%';
-  skipBtn.title = 'Доступен после 20 секунд или 75% зачистки'; $('#match-money').textContent = Math.floor(G.money); $('#match-currency').textContent = G.matchCurrency; $('#speed-btn').textContent = G.speed + '×';
+  const diff = DIFFICULTIES[G.difficulty], autoStart = !G.waveActive && !G.over && (G.mode === 'endless' || G.wave < diff.waves) ? ' · авто ' + Math.max(0, Math.ceil(G.nextWaveTimer)) + 'с' : '';
+  waveLabel.textContent = (G.mode === 'endless' ? 'Волна ' + G.wave + ' · ∞' : 'Волна ' + G.wave + ' / ' + diff.waves) + (G.waveActive ? ' — набег!' : autoStart);
+  nextBtn.classList.toggle('hidden', G.waveActive || G.over || G.mode === 'campaign' && G.wave >= diff.waves); nextBtn.textContent = G.wave === 0 ? '✨ Начать сейчас' : '✨ Волна ' + (G.wave + 1) + ' сейчас';
+  const cleared = G.waveTotal ? Math.floor(G.waveResolved / G.waveTotal * 100) : 0, canSkip = canSkipWave(); skipBtn.classList.toggle('hidden', !G.waveActive || G.over); skipBtn.disabled = !canSkip; skipBtn.textContent = canSkip ? '⏩ Скип волну' : '⏩ Скип: ' + Math.floor(G.waveElapsed) + 'с · ' + cleared + '%';
+  skipBtn.title = 'Доступен после 20 секунд или 75% зачистки · X'; const autoBtn = $('#autoskip-btn'); autoBtn.textContent = G.autoSkip ? 'AUTO ✓' : 'AUTO ✕'; autoBtn.classList.toggle('disabled', !G.autoSkip); $('#match-money').textContent = Math.floor(G.money); $('#match-currency').textContent = G.matchCurrency; $('#speed-btn').textContent = G.speed + '×';
   $$('.unit-slot').forEach(el => {
     const slot = Number(el.dataset.slot), id = el.dataset.unit, def = UNIT_MAP[id], left = def.limit - (G.placedCounts[String(slot)] || 0);
     el.classList.toggle('selected', G.selectedSlot === slot); el.classList.toggle('empty', left <= 0 || G.totalPlaced >= 15 || G.money < placementCost(def));
     el.querySelector('.us-limit').textContent = 'Цена ' + placementCost(def) + ' · осталось ' + Math.max(0, left) + '/' + def.limit;
   });
-  hint.textContent = G.selectedPlaced ? 'E — прокачка · Q — продажа · клик по другому юниту — статистика' : G.selectedUnit ? 'Клик по арене — поставить за ' + placementCost(UNIT_MAP[G.selectedUnit]) + ' · ПКМ/Esc — отмена' : 'Клик по юниту — статистика · 1-5 выбор · E/Q/F · N волна · P пауза';
-  if (G.selectedPlaced) { const up = $('#unit-upgrade-btn'); if (up) { const def = UNIT_MAP[G.selectedPlaced.uid], level = G.selectedPlaced.level || 1; up.disabled = level >= def.maxLevel || G.money < upgradeCost(def, level); } }
+  hint.textContent = G.selectedPlaced ? 'E — прокачка · Q — продажа · клик по другому юниту — статистика' : G.selectedUnit ? 'Клик по арене — поставить за ' + placementCost(UNIT_MAP[G.selectedUnit]) + ' · ПКМ/Esc — отмена' : 'Клик по юниту — статистика · 1-5 выбор · E/Q/F · X скип · AUTO · P пауза';
+  if (G.selectedPlaced) { const up = $('#unit-upgrade-btn'); if (up) { const def = UNIT_MAP[G.selectedPlaced.uid], level = G.selectedPlaced.level || 1; up.disabled = level >= def.maxLevel || G.money < upgradeCost(def, level); } positionUnitInfo(); }
 }
 function gameLoop(ts) {
   if (!lastTs) lastTs = ts; const dt = Math.min(.05, (ts - lastTs) / 1000); lastTs = ts;
@@ -1131,7 +1145,7 @@ function startGame() {
   G.mode = playMode; G.difficulty = playMode === 'endless' ? 'endless' : playDiff; G.mapId = playMap; G.map = MAPS[playMap]; setMapSegments();
   G.baseHP = G.baseMax = 1250; G.wave = 0; G.waveActive = false; G.spawnQueue = []; G.spawnTimer = 0; G.waveElapsed = 0; G.waveTotal = 0; G.waveResolved = 0;
   G.enemies = []; G.units = []; G.projectiles = []; G.particles = []; G.numbers = []; G.beams = []; G.bolts = []; G.rings = []; G.selectedUnit = null; G.selectedSlot = null; G.selectedPlaced = null; G.placedCounts = {}; G.totalPlaced = 0; G.nextInstanceId = 1; G.money = 500 + DIFFICULTIES[G.difficulty].req * 100; hideUnitInfo();
-  G.speed = 1; G.paused = false; G.over = false; G.time = 0; G.shake = 0; G.matchCurrency = 0; G.kills = 0;
+  G.speed = 1; G.paused = false; G.over = false; G.time = 0; G.shake = 0; G.matchCurrency = 0; G.kills = 0; G.nextWaveTimer = 5; G.autoSkip = true; meta.settings.autoSkip = true; saveMeta();
   $('#pause-overlay').classList.add('hidden'); showOnly('game-screen'); fitCanvas(); renderUnitPanel(); startGameLoop(); updateHUD();
 }
 function endGame(win) {
@@ -1158,7 +1172,7 @@ $$('.map-card').forEach(b => b.addEventListener('click', () => { playMap = b.dat
 $('#start-match-btn').addEventListener('click', () => { Sound.ensure(); startGame(); });
 $('#gacha-one-btn').addEventListener('click', () => startGacha(1)); $('#gacha-ten-btn').addEventListener('click', () => startGacha(10)); $('#gacha-spin-close-btn').addEventListener('click', closeGacha);
 $('#sound-setting').addEventListener('change', e => { meta.settings.sound = e.target.checked; Sound.muted = !meta.settings.sound; saveMeta(); updateMuteButton(); });
-$('#autoskip-setting').addEventListener('change', e => { meta.settings.autoSkip = e.target.checked; saveMeta(); });
+$('#autoskip-btn').addEventListener('click', () => { G.autoSkip = !G.autoSkip; meta.settings.autoSkip = G.autoSkip; saveMeta(); Sound.click(); toast(G.autoSkip ? 'Автоскип включён' : 'Автоскип выключен'); });
 $('#save-now-btn').addEventListener('click', () => { if (saveMeta()) toast('Прогресс сохранён'); else toast('Браузер не разрешил локальное сохранение'); });
 $('#admin-open-btn').addEventListener('click', openAdmin); $('#admin-close-btn').addEventListener('click', () => $('#admin-overlay').classList.add('hidden'));
 $('#admin-give-currency-btn').addEventListener('click', () => { const n = Math.max(1, Math.floor(Number($('#admin-amount-input').value) || 0)); addCurrency(n); toast('Выдано ' + n + ' юаней'); });
@@ -1171,12 +1185,13 @@ $('#mute-btn').addEventListener('click', () => { meta.settings.sound = !meta.set
 $('#fullscreen-btn').addEventListener('click', toggleFullscreen);
 $$('.magic-btn').forEach(b => b.addEventListener('mouseenter', () => { const r = b.getBoundingClientRect(); MenuFX.burst(r.left + r.width / 2, r.top + r.height / 2, 10); }));
 function updateMuteButton() { $('#mute-btn').textContent = meta.settings.sound ? '🔊' : '🔇'; }
-function syncSettings() { $('#sound-setting').checked = meta.settings.sound; $('#autoskip-setting').checked = meta.settings.autoSkip; const status = $('#save-status'); if (status) status.textContent = storageOk ? 'Автосохранение' : 'Хранилище недоступно'; updateMuteButton(); }
+function syncSettings() { $('#sound-setting').checked = meta.settings.sound; const status = $('#save-status'); if (status) status.textContent = storageOk ? 'Автосохранение' : 'Хранилище недоступно'; updateMuteButton(); }
 window.addEventListener('keydown', e => {
   if ($('#game-screen').classList.contains('hidden') || G.over) return; const k = e.key.toLowerCase();
   if (k === 'f') { e.preventDefault(); toggleFullscreen(); return; }
   if (k === 'escape') { if (G.selectedUnit || G.selectedPlaced) cancelSelection(); else togglePause(); return; }
   if (k === 'p') { togglePause(); return; } if (G.paused) return;
+  if (k === 'x') { skipWave(); return; }
   if (k >= '1' && k <= '5') selectSlot(Number(k) - 1);
   else if (k === 'e') upgradeSelected(); else if (k === 'q') sellSelected(); else if (k === 'n' || k === ' ') { e.preventDefault(); startNextWave(); }
 });
