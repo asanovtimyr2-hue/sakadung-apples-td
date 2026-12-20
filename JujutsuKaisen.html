@@ -121,11 +121,12 @@
   #canvas-wrap{flex:1;width:100%;position:relative;min-height:0;overflow:hidden;}
   #game-canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:6px;box-shadow:0 0 60px rgba(88,28,135,.35);cursor:crosshair;}
   #bottom-bar{display:flex;width:100%;flex-wrap:wrap;gap:10px;align-items:stretch;justify-content:space-between;padding:9px 18px 7px;background:linear-gradient(0deg,rgba(23,12,48,.98),rgba(23,12,48,.85));border-top:1px solid rgba(168,85,247,.35);box-shadow:0 -4px 24px rgba(0,0,0,.5);z-index:3;}
-  #unit-panel{display:flex;gap:8px;flex-wrap:wrap;}.unit-slot{position:relative;width:126px;cursor:pointer;color:var(--text);border:1px solid rgba(148,163,255,.35);border-radius:11px;background:linear-gradient(160deg,rgba(59,42,99,.55),rgba(18,11,38,.85));padding:6px;display:flex;align-items:center;gap:5px;transition:.15s;}
+  #unit-panel{display:flex;gap:8px;flex-wrap:wrap;}.unit-slot{position:relative;width:142px;cursor:pointer;color:var(--text);border:1px solid rgba(148,163,255,.35);border-radius:11px;background:linear-gradient(160deg,rgba(59,42,99,.55),rgba(18,11,38,.85));padding:6px;display:flex;align-items:center;gap:5px;transition:.15s;}
   .unit-slot:hover{transform:translateY(-2px);border-color:#c4b5fd;box-shadow:0 0 14px rgba(168,85,247,.5);}.unit-slot.selected{border-color:#f0abfc;box-shadow:0 0 17px rgba(217,70,239,.8);}.unit-slot.empty{opacity:.35;filter:grayscale(.7);cursor:default;}
   .unit-slot canvas{width:48px;height:48px;flex:none;}.unit-slot .us-info{display:flex;flex-direction:column;gap:2px;min-width:0;}.unit-slot .us-name{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70px;}.unit-slot .us-limit{font-size:10px;color:#7dd3fc;}.unit-slot .us-key{position:absolute;top:3px;right:5px;font-size:9px;color:#a5b4fc;}
-  #spell-panel{display:flex;gap:8px;align-items:center;}.spell-btn{position:relative;width:58px;height:58px;cursor:pointer;border-radius:11px;border:1px solid rgba(148,163,255,.35);color:#fff;background:linear-gradient(160deg,rgba(59,42,99,.55),rgba(18,11,38,.85));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:.15s;}
-  .spell-btn:hover{transform:translateY(-2px);border-color:#c4b5fd;box-shadow:0 0 14px rgba(168,85,247,.5);}.spell-btn.disabled{opacity:.4;filter:grayscale(.7);}.spell-btn .s-icon{font-size:22px;}.spell-btn .s-key{position:absolute;top:3px;right:5px;font-size:9px;color:#a5b4fc;}.spell-btn .cd{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:conic-gradient(rgba(4,2,12,.78) calc(var(--cd,0)*1%),transparent 0);}
+  .money-pill{color:#fbbf24;border-color:rgba(251,191,36,.5);box-shadow:0 0 16px rgba(251,191,36,.2);text-shadow:0 0 8px rgba(251,191,36,.7);}
+  .unit-info{position:absolute;right:14px;top:14px;z-index:6;width:270px;padding:12px;border-radius:13px;background:rgba(15,9,36,.96);border:1px solid rgba(192,132,252,.65);box-shadow:0 0 24px rgba(88,28,135,.7);color:#e9e4ff;font-size:12px;backdrop-filter:blur(6px);}
+  .unit-info h3{font-size:16px;margin-bottom:3px;color:#f0abfc;}.unit-info .info-sub{color:#a5b4fc;font-size:11px;margin-bottom:8px;}.unit-info table{width:100%;border-collapse:collapse;margin:7px 0;}.unit-info td{padding:3px 0;border-bottom:1px solid rgba(148,163,255,.15);}.unit-info td:last-child{text-align:right;color:#7dd3fc;}.unit-info .info-ability{color:#fbbf24;margin:7px 0;}.unit-info .info-actions{display:flex;gap:7px;margin-top:9px;}.unit-info .info-actions button{flex:1;padding:7px 4px;font-size:12px;}.unit-info .info-cost{color:#fbbf24;font-weight:700;}
   #hint{width:100%;text-align:center;font-size:11px;color:var(--dim);letter-spacing:.04em;min-height:15px;}
 
   /* overlays */
@@ -209,7 +210,7 @@
 <div id="inventory-screen" class="screen hidden">
   <div class="scroll-panel wide">
     <h2>🎒 Инвентарь</h2>
-    <div class="opt-label">Экипировка матча · максимум 5 юнитов</div>
+    <div class="opt-label">Экипировка матча · максимум 5 копий</div>
     <div id="equip-slots" class="equip-slots"></div>
     <div class="opt-label">Коллекция · нажми, чтобы экипировать или снять</div>
     <div id="inventory-grid" class="inventory-grid"></div>
@@ -235,21 +236,17 @@
   <div id="hud-top">
     <div class="hud-group"><div class="orb" id="base-orb" style="--c:#34d399;--p:100"><span id="base-text">1250</span></div><div class="orb-label">БАЗА · HP</div></div>
     <div class="hud-group hud-center"><div id="wave-label">Волна 0</div><button id="next-wave-btn" class="magic-btn small">✨ Следующая волна</button><button id="skip-wave-btn" class="magic-btn small ghost" disabled>Пропустить волну</button></div>
-    <div class="hud-group"><div class="currency-pill">◈ <span id="match-currency">0</span></div><div class="orb-label">ЮАНИ ЗА МАТЧ</div></div>
-    <div class="hud-group hud-buttons"><button id="speed-btn" class="speed-btn" title="Скорость игры">1×</button><button id="mute-btn" class="icon-btn" title="Звук">🔊</button><button id="pause-btn" class="icon-btn" title="Пауза">⏸</button></div>
+    <div class="hud-group"><div class="currency-pill money-pill">◈ <span id="match-money">500</span></div><div class="orb-label">ДЕНЬГИ МАТЧА · ЮАНИ: <span id="match-currency">0</span></div></div>
+    <div class="hud-group hud-buttons"><button id="speed-btn" class="speed-btn" title="Скорость игры">1×</button><button id="mute-btn" class="icon-btn" title="Звук">🔊</button><button id="fullscreen-btn" class="icon-btn" title="Полноэкранный режим (F)">⛶</button><button id="pause-btn" class="icon-btn" title="Пауза">⏸</button></div>
   </div>
   <div id="canvas-wrap">
     <canvas id="game-canvas" width="1280" height="720"></canvas>
+    <div id="unit-info" class="unit-info hidden"></div>
     <div id="pause-overlay" class="overlay hidden"><div class="scroll-panel" style="max-width:420px;"><h2>ПАУЗА</h2><div class="btn-row" style="flex-direction:column;"><button id="resume-btn" class="magic-btn">▶ Продолжить</button><button id="pause-restart-btn" class="magic-btn ghost">↻ Заново</button><button id="pause-menu-btn" class="magic-btn ghost">🏠 В меню</button></div></div></div>
   </div>
   <div id="bottom-bar">
     <div id="unit-panel"></div>
-    <div id="spell-panel">
-      <button class="spell-btn" data-spell="lightning" title="Молния по всем врагам (Q)"><span class="s-key">Q</span><span class="s-icon">⚡</span><span class="cd"></span></button>
-      <button class="spell-btn" data-spell="heal" title="Лечение базы +250 HP (W)"><span class="s-key">W</span><span class="s-icon">💚</span><span class="cd"></span></button>
-      <button class="spell-btn" data-spell="freeze" title="Заморозка всех врагов (E)"><span class="s-key">E</span><span class="s-icon">❄️</span><span class="cd"></span></button>
-    </div>
-    <div id="hint">Выбери юнита · 1-5 выбор · Q/W/E заклинания · N следующая волна · P пауза</div>
+    <div id="hint">Клик по юниту — статистика · E прокачка · Q продажа · F полноэкран · N волна · P пауза</div>
   </div>
 </div>
 
@@ -400,25 +397,38 @@ function calcUnitLimit(u) {
   return power >= 180 ? 1 : power >= 90 ? 2 : power >= 45 ? 3 : power >= 25 ? 4 : 5;
 }
 const UNIT_SIZES = { panda: .82, megumi: .88, nobara: .94, todo: 1.04, maki: .9, 'megumi-s2': .92, 'yuji-s1': 1, 'yuji-clamp': 1.02, 'gojo-student': 1.12, 'gojo-teacher': 1.22, 'yuji-s3': 1.08, 'sukuna-finger': 1.35, mahto: 1.12, 'gojo-void': 1.35, 'sukuna-king': 1.42, 'yuji-prime': 1.18, 'gojo-infinite': 1.38, 'sukuna-unnamed': 1.5, 'yuji-king': 1.25 };
-UNITS.forEach(u => { u.limit = calcUnitLimit(u); u.size = UNIT_SIZES[u.id] || 1; });
+const UNIT_MAX_LEVELS = { panda: 5, megumi: 5, nobara: 4, todo: 4, maki: 4, 'megumi-s2': 4, 'yuji-s1': 3, 'yuji-clamp': 3, 'gojo-student': 3, 'gojo-teacher': 3, 'yuji-s3': 3, 'sukuna-finger': 2, mahto: 2, 'gojo-void': 2, 'sukuna-king': 2, 'yuji-prime': 2, 'gojo-infinite': 2, 'sukuna-unnamed': 2, 'yuji-king': 2 };
+const UNIT_ABILITIES = { panda: 'aoe', megumi: 'slow', nobara: 'pierce', todo: 'burn', maki: 'slow', 'megumi-s2': 'slow', 'yuji-s1': 'aoe', 'yuji-clamp': 'aoe', 'gojo-student': 'pierce', 'gojo-teacher': 'pierce', 'yuji-s3': 'aoe', 'sukuna-finger': 'burn', mahto: 'burn', 'gojo-void': 'pierce', 'sukuna-king': 'aoe', 'yuji-prime': 'aoe', 'gojo-infinite': 'pierce', 'sukuna-unnamed': 'burn', 'yuji-king': 'aoe' };
+const ABILITY_NAMES = { aoe: 'AOE splash', pierce: 'Пробитие', burn: 'Поджигание', slow: 'Замедление' };
+const RARITY_COST = { common: 1, uncommon: 1.15, rare: 1.35, epic: 1.6, legendary: 1.9, mythic: 2.2, godly: 2.5 };
+UNITS.forEach(u => { u.limit = calcUnitLimit(u); u.size = UNIT_SIZES[u.id] || 1; u.maxLevel = UNIT_MAX_LEVELS[u.id] || 2; u.ability = UNIT_ABILITIES[u.id] || 'aoe'; });
+function unitStats(def, level) {
+  const maxLevel = def.maxLevel || 2, final = level >= maxLevel;
+  const damage = def.damage * (1 + (level - 1) * .32 + (final ? .75 : 0));
+  const rate = def.rate * (1 + (level - 1) * .07 + (final ? .15 : 0));
+  const range = def.range + (level - 1) * 8 + (final ? 18 : 0);
+  return { damage, rate, range, cd: 1 / rate, splash: 45 + level * 8 + (final ? 25 : 0), pierce: 1 + level + (final ? 2 : 0), level, maxLevel, final, ability: def.ability };
+}
+function placementCost(def) { return Math.round((15 + Math.sqrt(def.damage) * 8 + def.range * .05) * (RARITY_COST[def.rarity] || 1)); }
+function upgradeCost(def, level) { return Math.round(placementCost(def) * (.45 + level * .35)); }
 const UNIT_MAP = {}; UNITS.forEach(u => { UNIT_MAP[u.id] = u; });
 function E(id, name, tier, hp, speed, r, color, hair, outfit, accent, boss) {
   return { id, name, tier, baseHp: hp, baseSpeed: speed, r, color, hair, outfit, accent, skin: '#c7a27a', boss: !!boss, kind: boss ? 'aoe' : 'melee' };
 }
 const ENEMY_DEFS = [
-  E('shadow-panda', 'Панда', 0, 42, 58, 12, '#94a3b8', '#e5e7eb', '#1f2937', '#f87171'),
-  E('shadow-megumi', 'Меги Фусигуро', 0, 58, 62, 12, '#38bdf8', '#1f2937', '#111827', '#f87171'),
-  E('shadow-nobara', 'Нобара Кугисаки', 0, 75, 54, 13, '#f87171', '#7f1d1d', '#450a0a', '#fecaca'),
-  E('shadow-todo', 'Тодороки', 1, 110, 48, 15, '#fbbf24', '#111827', '#1e293b', '#f87171'),
-  E('shadow-maki', 'Маки Дзэнъин', 1, 145, 44, 16, '#fb7185', '#111827', '#111827', '#f87171'),
-  E('shadow-yuji', 'Юджи Итораи', 2, 230, 50, 18, '#fb923c', '#111827', '#1e293b', '#f87171'),
-  E('shadow-gojo', 'Годжо Сатору', 3, 290, 40, 20, '#67e8f9', '#f8fafc', '#0f172a', '#f87171'),
+  E('hand-curse', 'Рукотворное проклятие', 0, 48, 54, 14, '#64748b', '#1f2937', '#111827', '#f87171'),
+  E('finger-curse', 'Палец проклятия', 0, 65, 58, 13, '#94a3b8', '#0f172a', '#1e293b', '#f87171'),
+  E('bone-curse', 'Костяное проклятие', 1, 120, 46, 17, '#cbd5e1', '#e5e7eb', '#334155', '#f87171'),
+  E('dismember-curse', 'Проклятие расчленения', 1, 155, 42, 18, '#ef4444', '#450a0a', '#7f1d1d', '#fecaca'),
+  E('hanami', 'Ханами', 2, 250, 48, 19, '#f472b6', '#111827', '#4c1d95', '#f87171'),
+  E('pino', 'Пино', 2, 280, 44, 18, '#a3e635', '#f8fafc', '#111827', '#f87171'),
+  E('daiki', 'Дайки', 3, 330, 40, 20, '#fbbf24', '#111827', '#1e293b', '#f87171'),
   E('sukuna', 'Сукуна', 3, 620, 28, 28, '#ef4444', '#0f172a', '#450a0a', '#fde047', true),
   E('mahto', 'Махито', 3, 760, 32, 25, '#a3e635', '#e5e7eb', '#111827', '#f87171', true)
 ];
 
 /* ---------- maps ---------- */
-const ENEMY_SIZES = { 'shadow-panda': .85, 'shadow-megumi': .9, 'shadow-nobara': .95, 'shadow-todo': 1.05, 'shadow-maki': .95, 'shadow-yuji': 1.1, 'shadow-gojo': 1.2, sukuna: 1.35, mahto: 1.15 };
+const ENEMY_SIZES = { 'hand-curse': .9, 'finger-curse': .85, 'bone-curse': 1.05, 'dismember-curse': 1.1, hanami: 1.1, pino: .95, daiki: 1.15, sukuna: 1.35, mahto: 1.15 };
 ENEMY_DEFS.forEach(e => { e.size = ENEMY_SIZES[e.id] || 1; });
 
 const MAPS = {
@@ -449,7 +459,10 @@ function loadMeta() {
     const saved = JSON.parse(raw);
     base.currency = Math.max(0, Math.floor(Number(saved.currency) || 0));
     if (saved.owned && typeof saved.owned === 'object') for (const id of Object.keys(saved.owned)) if (UNIT_MAP[id]) base.owned[id] = Math.max(1, Math.floor(Number(saved.owned[id]) || 1));
-    if (Array.isArray(saved.equipped)) base.equipped = saved.equipped.filter((id, i, arr) => UNIT_MAP[id] && base.owned[id] && arr.indexOf(id) === i).slice(0, 5);
+    if (Array.isArray(saved.equipped)) {
+      const counts = {};
+      base.equipped = saved.equipped.filter(id => UNIT_MAP[id] && base.owned[id]).slice(0, 5).filter(id => { counts[id] = (counts[id] || 0) + 1; return counts[id] <= base.owned[id]; });
+    }
     if (saved.settings) { base.settings.sound = saved.settings.sound !== false; base.settings.autoSkip = saved.settings.autoSkip === true; }
   } catch (e) { firstLaunch = true; }
   return base;
@@ -469,13 +482,20 @@ function updateCurrencyUI() { $$('[data-currency]').forEach(el => { el.textConte
 function addCurrency(amount) { meta.currency = Math.max(0, Math.floor(meta.currency + amount)); saveMeta(); updateCurrencyUI(); }
 function ownedUnits() { return UNITS.filter(u => (meta.owned[u.id] || 0) > 0); }
 function equippedUnits() { return meta.equipped.map(id => UNIT_MAP[id]).filter(Boolean); }
+function equippedCount(id) { return meta.equipped.filter(x => x === id).length; }
 function toggleEquip(id) {
   if (!meta.owned[id]) return;
-  const index = meta.equipped.indexOf(id);
-  if (index >= 0) meta.equipped.splice(index, 1);
-  else if (meta.equipped.length < 5) meta.equipped.push(id);
-  else { Sound.error(); toast('Можно экипировать максимум 5 юнитов'); return; }
+  const count = equippedCount(id);
+  if (count < meta.owned[id]) {
+    if (meta.equipped.length >= 5) { Sound.error(); toast('Можно экипировать максимум 5 копий'); return; }
+    meta.equipped.push(id);
+  } else if (count > 0) meta.equipped.splice(meta.equipped.indexOf(id), 1);
+  else { Sound.error(); return; }
   saveMeta(); Sound.click(); renderInventory(); renderPlay();
+}
+function removeEquipAt(index) {
+  if (index < 0 || index >= meta.equipped.length) return;
+  meta.equipped.splice(index, 1); saveMeta(); Sound.click(); renderInventory(); renderPlay();
 }
 function maxEquippedRank() { return equippedUnits().reduce((m, u) => Math.max(m, RARITIES[u.rarity].rank), -1); }
 
@@ -513,16 +533,16 @@ function renderInventory() {
   for (let i = 0; i < 5; i++) {
     const id = meta.equipped[i], u = id ? UNIT_MAP[id] : null;
     const el = document.createElement('div'); el.className = 'equip-slot' + (u ? ' filled' : '');
-    if (u) { el.innerHTML = '<canvas width="120" height="120" data-unit="' + u.id + '"></canvas><span>' + u.name + '</span>'; el.title = 'Нажми, чтобы снять'; el.addEventListener('click', () => toggleEquip(u.id)); }
+    if (u) { el.innerHTML = '<canvas width="120" height="120" data-unit="' + u.id + '"></canvas><span>' + u.name + '</span>'; el.title = 'Удалить эту копию'; el.addEventListener('click', () => removeEquipAt(i)); }
     else el.textContent = 'Слот ' + (i + 1);
     slots.appendChild(el);
   }
   const grid = $('#inventory-grid'), owned = ownedUnits();
   grid.innerHTML = owned.length ? owned.map(u => {
-    const equipped = meta.equipped.includes(u.id), r = RARITIES[u.rarity];
-    return '<div class="unit-card' + (equipped ? ' equipped' : '') + '" data-unit-id="' + u.id + '">' + (equipped ? '<span class="u-equipped">✓</span>' : '') +
+    const count = equippedCount(u.id), r = RARITIES[u.rarity];
+    return '<div class="unit-card' + (count ? ' equipped' : '') + '" data-unit-id="' + u.id + '">' + (count ? '<span class="u-equipped">✓ x' + count + '</span>' : '') +
       '<canvas width="150" height="150" data-unit="' + u.id + '"></canvas><div class="u-name">' + u.name + '</div><div class="u-version">' + u.version + '</div>' +
-      '<div class="u-stats rarity-' + u.rarity + '">' + r.name + ' · владений: ' + meta.owned[u.id] + '</div><div class="u-stats">DMG ' + u.damage + ' · атак/с ' + u.rate + '<br>дальность ' + u.range + '</div><div class="u-limit">Лимит: ' + u.limit + ' размещ.</div></div>';
+      '<div class="u-stats rarity-' + u.rarity + '">' + r.name + ' · копий: ' + meta.owned[u.id] + '</div><div class="u-stats">DMG ' + u.damage + ' · атак/с ' + u.rate + '<br>дальность ' + u.range + '</div><div class="u-limit">Уровни: 1–' + u.maxLevel + ' · лимит ' + u.limit + '</div><div class="u-stats">' + ABILITY_NAMES[u.ability] + '</div></div>';
   }).join('') : '<div class="empty-note">Коллекция пуста.<br>Открой gacha за 100 или 900 юаней, чтобы получить первого персонажа.</div>';
   grid.querySelectorAll('.unit-card').forEach(card => card.addEventListener('click', () => toggleEquip(card.dataset.unitId)));
   paintUnitCanvases($('#inventory-screen'));
@@ -603,8 +623,8 @@ const G = {
   baseHP: 1250, baseMax: 1250, wave: 0, waveActive: false, spawnQueue: [], spawnTimer: 0,
   waveElapsed: 0, waveTotal: 0, waveResolved: 0,
   enemies: [], units: [], projectiles: [], particles: [], numbers: [], beams: [], bolts: [], rings: [],
-  selectedUnit: null, placedCounts: {}, totalPlaced: 0, cooldowns: { lightning: 0, heal: 0, freeze: 0 },
-  speed: 1, paused: false, over: false, time: 0, shake: 0, matchCurrency: 0, kills: 0,
+  selectedUnit: null, selectedSlot: null, selectedPlaced: null, placedCounts: {}, totalPlaced: 0, nextInstanceId: 1,
+  speed: 1, paused: false, over: false, time: 0, shake: 0, money: 0, matchCurrency: 0, kills: 0,
   mouse: { sx: 0, sy: 0, wx: 0, wy: 0, inside: false }
 };
 function setMapSegments() {
@@ -639,8 +659,10 @@ canvas.addEventListener('mousemove', e => { const p = canvasPos(e); G.mouse.sx =
 canvas.addEventListener('mouseleave', () => { G.mouse.inside = false; });
 canvas.addEventListener('contextmenu', e => { e.preventDefault(); cancelSelection(); });
 canvas.addEventListener('mousedown', e => {
-  if (e.button !== 0 || G.paused || G.over) return; Sound.ensure(); const p = canvasPos(e);
-  if (G.selectedUnit) tryPlace(p.sx, fromScreenY(p.sy));
+  if (e.button !== 0 || G.paused || G.over) return; Sound.ensure(); const p = canvasPos(e), wx = p.sx, wy = fromScreenY(p.sy);
+  const clicked = G.units.find(u => { const def = UNIT_MAP[u.uid]; return Math.hypot(u.x - wx, u.y - wy) < 28 * (def.size || 1); });
+  if (clicked) { G.selectedPlaced = clicked; G.selectedUnit = null; G.selectedSlot = null; renderUnitPanel(); renderUnitInfo(); Sound.click(); return; }
+  G.selectedPlaced = null; hideUnitInfo(); if (G.selectedUnit) tryPlace(wx, wy);
 });
 
 /* ---------- procedural 2.5D character models ---------- */
@@ -687,6 +709,24 @@ function drawCharacterModel(c, entity, x, y, scale, time, options) {
   c.fillStyle = dark ? '#1f2937' : '#ffffff'; c.beginPath(); c.ellipse(-5, -59, 3, 2.2, 0, 0, TAU); c.fill(); c.beginPath(); c.ellipse(5, -59, 3, 2.2, 0, 0, TAU); c.fill();
   if (!dark) { c.fillStyle = eyeColor; c.beginPath(); c.arc(-5, -59, 1.4, 0, TAU); c.fill(); c.beginPath(); c.arc(5, -59, 1.4, 0, TAU); c.fill(); }
   c.strokeStyle = dark ? '#1f2937' : '#9f7062'; c.lineWidth = 1; c.beginPath(); c.moveTo(-3, -51); c.lineTo(3, -51); c.stroke();
+  const signatureId = entity.id || '';
+  if (!dark) {
+    if (signatureId.indexOf('yuji') === 0) { c.fillStyle = '#f5f5f4'; c.fillRect(4, -55, 8, 3); c.fillStyle = '#d6d3d1'; c.fillRect(6, -55, 1, 3); }
+    if (signatureId.indexOf('gojo') === 0) { c.fillStyle = '#111827'; c.fillRect(-14, -63, 28, 6); c.fillStyle = accent; c.fillRect(-12, -61, 24, 1); }
+    if (signatureId.indexOf('sukuna') === 0) { c.fillStyle = accent; c.shadowColor = accent; c.shadowBlur = 7; c.beginPath(); c.arc(-5, -59, 1.8, 0, TAU); c.fill(); c.beginPath(); c.arc(5, -59, 1.8, 0, TAU); c.fill(); c.shadowBlur = 0; }
+    if (signatureId.indexOf('megumi') === 0) { c.strokeStyle = accent; c.lineWidth = 2; c.beginPath(); c.moveTo(-8, -73); c.lineTo(-12, -61); c.stroke(); }
+    if (signatureId === 'todo') { c.strokeStyle = accent; c.lineWidth = 2; c.beginPath(); c.moveTo(7, -73); c.lineTo(12, -62); c.stroke(); }
+    if (signatureId === 'maki') { c.fillStyle = hair; c.beginPath(); c.ellipse(15, -48, 6, 18, -.3, 0, TAU); c.fill(); c.fillStyle = accent; c.fillRect(12, -66, 6, 3); }
+    if (signatureId === 'nobara') { c.fillStyle = hair; c.beginPath(); c.ellipse(-17, -53, 5, 15, .4, 0, TAU); c.fill(); c.beginPath(); c.ellipse(17, -53, 5, 15, -.4, 0, TAU); c.fill(); c.fillStyle = accent; c.fillRect(-19, -65, 5, 3); c.fillRect(14, -65, 5, 3); }
+    if (signatureId === 'panda') { c.fillStyle = '#111827'; c.beginPath(); c.arc(-12, -70, 6, 0, TAU); c.fill(); c.beginPath(); c.arc(12, -70, 6, 0, TAU); c.fill(); c.fillStyle = '#f9fafb'; c.beginPath(); c.arc(-12, -70, 3, 0, TAU); c.fill(); c.beginPath(); c.arc(12, -70, 3, 0, TAU); c.fill(); }
+    if (signatureId.indexOf('mahto') === 0 || signatureId === 'pino') { c.strokeStyle = accent; c.lineWidth = 2; c.beginPath(); c.moveTo(7, -72); c.lineTo(12, -62); c.stroke(); }
+    if (signatureId === 'hanami') { c.strokeStyle = '#f472b6'; c.lineWidth = 2; c.beginPath(); c.moveTo(-10, -72); c.lineTo(-15, -55); c.stroke(); }
+    if (signatureId === 'daiki') { c.strokeStyle = accent; c.lineWidth = 2; c.beginPath(); c.moveTo(8, -72); c.lineTo(12, -62); c.stroke(); }
+    if (signatureId === 'hand-curse') { c.strokeStyle = outfit; c.lineWidth = 5; for (const side of [-1, 1]) { c.beginPath(); c.moveTo(side * 13, -40); c.lineTo(side * 29, -55); c.stroke(); c.fillStyle = skin; c.beginPath(); c.arc(side * 29, -55, 4, 0, TAU); c.fill(); } }
+    if (signatureId === 'finger-curse') { c.strokeStyle = skin; c.lineWidth = 2; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(16, -20); c.lineTo(25 + i * 3, -34 - i * 5); c.stroke(); } }
+    if (signatureId === 'bone-curse') { c.strokeStyle = '#e5e7eb'; c.lineWidth = 2; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-10, -42 + i * 6); c.lineTo(10, -42 + i * 6); c.stroke(); } }
+    if (signatureId === 'dismember-curse') { c.strokeStyle = accent; c.lineWidth = 2; for (const side of [-1, 1]) { c.beginPath(); c.moveTo(side * 16, -20); c.lineTo(side * 25, -32); c.stroke(); } }
+  }
   if (enemy && entity.boss) { c.fillStyle = hair; c.beginPath(); c.moveTo(-12, -70); c.lineTo(-20, -86); c.lineTo(-4, -75); c.closePath(); c.fill(); c.beginPath(); c.moveTo(12, -70); c.lineTo(20, -86); c.lineTo(4, -75); c.closePath(); c.fill(); }
   /* weapon / magic focus */
   if (!dark) {
@@ -796,27 +836,23 @@ function drawBaseCrystal(c, x, y, hpPct, time) {
 /* ---------- gacha canvas animation ---------- */
 function drawGachaSpin(progress, results) {
   const cnv = $('#gacha-canvas'), c = cnv.getContext('2d'), w = cnv.width, h = cnv.height;
+  c.clearRect(0, 0, w, h); c.fillStyle = '#050211'; c.fillRect(0, 0, w, h);
   if (!results.length) return;
-  c.clearRect(0, 0, w, h);
-  const bg = c.createRadialGradient(w / 2, h * .48, 10, w / 2, h * .48, w * .7); bg.addColorStop(0, '#2e1065'); bg.addColorStop(1, '#050211'); c.fillStyle = bg; c.fillRect(0, 0, w, h);
-  c.save(); c.translate(w / 2, h * .48); c.rotate(progress * 5); c.strokeStyle = 'rgba(192,132,252,.5)'; c.lineWidth = 3; c.setLineDash([18, 16]); c.beginPath(); c.ellipse(0, 0, 260, 105, 0, 0, TAU); c.stroke(); c.rotate(-progress * 11); c.strokeStyle = 'rgba(34,211,238,.35)'; c.beginPath(); c.ellipse(0, 0, 185, 72, 0, 0, TAU); c.stroke(); c.restore(); c.setLineDash([]);
-  for (let i = 0; i < 22; i++) { const a = i * 2.4 + progress * 4, r = 80 + i * 13; c.fillStyle = i % 2 ? 'rgba(192,132,252,.35)' : 'rgba(34,211,238,.25)'; c.beginPath(); c.arc(w / 2 + Math.cos(a) * r, h * .48 + Math.sin(a) * r * .42, 2, 0, TAU); c.fill(); }
   const scaled = clamp(progress, 0, 1) * results.length, index = Math.min(results.length - 1, Math.floor(scaled)), local = clamp(scaled - index, 0, 1);
-  const current = results[index], u = current.unit, reveal = clamp((local - .42) / .58, 0, 1);
-  const silhouette = results.length === 1 && local < .42 ? UNITS[Math.floor(progress * 41) % UNITS.length] : u;
-  c.fillStyle = 'rgba(0,0,0,.45)'; c.beginPath(); c.ellipse(w / 2, h * .9, 65 * (u.size || 1), 17 * (u.size || 1), 0, 0, TAU); c.fill();
-  if (reveal < 1) drawCharacterModel(c, silhouette, w / 2, h * .9, 1.65 * (silhouette.size || 1), progress * 8, { shadow: true, still: true, noShadow: true, alpha: 1 - reveal });
-  if (reveal > 0) drawCharacterModel(c, u, w / 2, h * .9, 1.65 * (u.size || 1), progress * 8, { still: true, aura: true, alpha: reveal });
-  c.fillStyle = 'rgba(5,2,15,' + (.42 * (1 - reveal)) + ')'; c.fillRect(0, 0, w, h);
-  c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = reveal > .5 ? RARITIES[u.rarity].color : '#c4b5fd'; c.font = 'bold 22px system-ui';
-  const label = reveal < .42 ? 'Тёмный силуэт меняется...' : reveal < 1 ? 'Сила пробивается...' : 'Выпал: ' + u.name;
-  c.fillText(label, w / 2, 30); c.fillStyle = '#fff'; c.font = '16px system-ui'; c.fillText('Крейт ' + (index + 1) + ' / ' + results.length, w / 2, h - 22);
-  if (reveal > 0 && reveal < 1) { c.fillStyle = 'rgba(255,255,255,' + (Math.sin(reveal * Math.PI) * .25) + ')'; c.fillRect(0, 0, w, h); }
+  const u = results[index].unit, reveal = clamp((local - .55) / .45, 0, 1), morph = clamp(local / .55, 0, 1), previous = UNITS[(index * 7 + 3) % UNITS.length];
+  const x = w / 2, y = h * .9, scale = 1.8 * (u.size || 1);
+  if (reveal < 1) {
+    if (morph < 1) {
+      drawCharacterModel(c, previous, x, y, 1.8 * (previous.size || 1), 0, { shadow: true, still: true, noShadow: true, alpha: 1 - morph });
+      drawCharacterModel(c, u, x, y, scale, 0, { shadow: true, still: true, noShadow: true, alpha: morph });
+    } else drawCharacterModel(c, u, x, y, scale, 0, { shadow: true, still: true, noShadow: true, alpha: 1 - reveal });
+  }
+  if (reveal > 0) drawCharacterModel(c, u, x, y, scale, 0, { still: true, aura: false, alpha: reveal });
 }
 function drawGachaShowcase(u) {
   const cnv = $('#gacha-canvas'), c = cnv.getContext('2d'), w = cnv.width, h = cnv.height, rarity = RARITIES[u.rarity];
-  c.clearRect(0, 0, w, h); const bg = c.createRadialGradient(w / 2, h * .45, 5, w / 2, h * .45, w * .65); bg.addColorStop(0, hexA(rarity.color, .38)); bg.addColorStop(1, '#050211'); c.fillStyle = bg; c.fillRect(0, 0, w, h);
-  for (let i = 0; i < 24; i++) { const a = i * 2.4, r = 60 + i * 11; c.fillStyle = hexA(rarity.color, .35); c.beginPath(); c.arc(w / 2 + Math.cos(a) * r, h / 2 + Math.sin(a) * r * .45, 2, 0, TAU); c.fill(); }
+  c.clearRect(0, 0, w, h); c.fillStyle = '#050211'; c.fillRect(0, 0, w, h);
+  const bg = c.createRadialGradient(w / 2, h * .45, 5, w / 2, h * .45, w * .55); bg.addColorStop(0, hexA(rarity.color, .22)); bg.addColorStop(1, 'rgba(5,2,17,0)'); c.fillStyle = bg; c.fillRect(0, 0, w, h);
   drawCharacterModel(c, u, w / 2, h * .9, 1.8 * (u.size || 1), 0, { still: true, aura: true });
   c.textAlign = 'center'; c.fillStyle = rarity.color; c.font = 'bold 25px system-ui'; c.fillText(u.name + ' · ' + u.version, w / 2, 34); c.fillStyle = '#fff'; c.font = '16px system-ui'; c.fillText(rarity.name + ' · DMG ' + u.damage + ' · лимит ' + u.limit, w / 2, h - 22);
 }
@@ -826,7 +862,8 @@ function buildWave(n) {
   const diff = DIFFICULTIES[G.difficulty], queue = [], count = Math.min(42, Math.round((3 + n * 1.1) * diff.countMul));
   const tierMax = Math.min(G.difficulty === 'easy' ? 1 : 3, Math.floor(n / 5));
   const pool = ENEMY_DEFS.filter(e => !e.boss && e.tier <= tierMax);
-  if (n % 5 === 0) queue.push({ type: n % 10 === 0 ? 'mahto' : 'sukuna', gap: 1.2 });
+  const finalBoss = G.mode === 'campaign' && n === DIFFICULTIES[G.difficulty].waves;
+  if (n % 5 === 0 || finalBoss) queue.push({ type: finalBoss ? 'sukuna' : n % 10 === 0 ? 'mahto' : 'sukuna', gap: 1.2, final: finalBoss });
   for (let i = 0; i < count; i++) queue.push({ type: pool[randi(0, pool.length - 1)].id, gap: Math.max(.18, .72 - n * .006) });
   return queue;
 }
@@ -835,11 +872,11 @@ function startNextWave() {
   const diff = DIFFICULTIES[G.difficulty]; if (G.mode === 'campaign' && G.wave >= diff.waves) return;
   G.wave++; G.spawnQueue = buildWave(G.wave); G.spawnTimer = .4; G.waveActive = true; G.waveElapsed = 0; G.waveTotal = G.spawnQueue.length; G.waveResolved = 0; Sound.wave();
 }
-function spawnEnemy(type) {
+function spawnEnemy(type, finalBoss) {
   const def = ENEMY_MAP[type], diff = DIFFICULTIES[G.difficulty];
-  let hp = def.baseHp * diff.hpMul * (1 + (G.wave - 1) * diff.growth); if (!def.boss) hp = Math.min(1200, hp);
-  const e = Object.assign({}, def, { def, isEnemy: true, d: 0, x: G.map.path[0][0], y: G.map.path[0][1], hp: Math.round(hp), maxHp: Math.round(hp), speed: def.baseSpeed * diff.speedMul * (1 + (G.wave - 1) * .005), dead: false, seed: rand(0, 10), slowUntil: 0, slowFactor: 0, freezeUntil: 0 });
-  G.enemies.push(e);
+  let hp = def.baseHp * diff.hpMul * (1 + (G.wave - 1) * diff.growth); if (!def.boss) hp = Math.min(1200, hp); if (finalBoss) hp *= 1.6;
+  const e = Object.assign({}, def, { def, isEnemy: true, d: 0, x: G.map.path[0][0], y: G.map.path[0][1], hp: Math.round(hp), maxHp: Math.round(hp), speed: def.baseSpeed * diff.speedMul * (1 + (G.wave - 1) * .005), dead: false, seed: rand(0, 10), slowUntil: 0, slowFactor: 0, freezeUntil: 0, burnUntil: 0, burnDps: 0, burnTick: .5, specialCd: def.boss ? (finalBoss ? 2 : 4) : 0, name: finalBoss ? 'Финальный босс: ' + def.name : def.name, r: def.r + (finalBoss ? 4 : 0) });
+  G.enemies.push(e); return e;
 }
 function burst(x, y, n, color, spd) {
   spd = spd || 120;
@@ -850,7 +887,11 @@ function addNumber(x, y, text, color, size) { G.numbers.push({ x, y, text: Strin
 function ring(x, y, r0, r1, color, width) { G.rings.push({ x, y, r0, r1, c: color, life: .45, max: .45, w: width || 3 }); }
 function damageEnemy(e, dmg, color) {
   if (e.dead) return; e.hp -= dmg; addNumber(e.x + rand(-6, 6), toScreenY(e.y) - 75 * (e.r / 18) - 12, Math.round(dmg), color, 15); burst(e.x, toScreenY(e.y) - e.r, 3, color, 70);
-  if (e.hp <= 0) { e.dead = true; G.kills++; G.waveResolved++; const sy = toScreenY(e.y); burst(e.x, sy - e.r, e.boss ? 42 : 14, e.color, e.boss ? 260 : 150); ring(e.x, sy - e.r, 6, e.boss ? 90 : 34, e.color); if (e.boss) { G.shake = .5; Sound.boom(); } Sound.coin(); }
+  if (e.hp <= 0) {
+    e.dead = true; G.kills++; G.waveResolved++; const sy = toScreenY(e.y), bounty = e.boss ? 80 + G.wave * 5 : 5 + G.wave * 2; G.money += bounty;
+    burst(e.x, sy - e.r, e.boss ? 42 : 14, e.color, e.boss ? 260 : 150); ring(e.x, sy - e.r, 6, e.boss ? 90 : 34, e.color); addNumber(e.x, sy - e.r * 2 - 35, '+' + bounty, '#fbbf24', 13);
+    if (e.boss) { G.shake = .5; Sound.boom(); } Sound.coin();
+  }
 }
 function hurtBase(dmg) {
   G.baseHP -= dmg; G.waveResolved++; G.shake = .5; const cx = G.map.crystal.x, cy = toScreenY(G.map.crystal.y);
@@ -858,8 +899,8 @@ function hurtBase(dmg) {
 }
 function completeWave() {
   if (!G.waveActive) return; G.waveActive = false; G.spawnQueue = [];
-  const diff = DIFFICULTIES[G.difficulty], reward = G.mode === 'endless' ? 20 : diff.rewardBase + G.wave * diff.rewardStep;
-  G.matchCurrency += reward; addCurrency(reward); addNumber(640, 180, '+' + reward + ' юаней', '#22d3ee', 22); Sound.coin();
+  const diff = DIFFICULTIES[G.difficulty], reward = G.mode === 'endless' ? 20 : diff.rewardBase + G.wave * diff.rewardStep, moneyBonus = 40 + G.wave * 5;
+  G.matchCurrency += reward; G.money += moneyBonus; addCurrency(reward); addNumber(640, 155, '+' + moneyBonus + ' монет', '#fbbf24', 20); addNumber(640, 190, '+' + reward + ' юаней', '#22d3ee', 20); Sound.coin();
   if (G.mode === 'campaign' && G.wave >= diff.waves) endGame(true);
 }
 function canSkipWave() { return G.waveActive && (G.waveElapsed >= 20 || G.waveTotal > 0 && G.waveResolved / G.waveTotal >= .75); }
@@ -876,46 +917,90 @@ function canPlace(x, y, def) {
   for (const u of G.units) { const other = UNIT_MAP[u.uid], minDist = 42 + 8 * (size + (other ? (other.size || 1) : 1)); if (Math.hypot(u.x - x, u.y - y) < minDist) return false; } return true;
 }
 function tryPlace(wx, wy) {
-  const id = G.selectedUnit, def = UNIT_MAP[id]; if (!def) return;
-  if (G.totalPlaced >= 15 || (G.placedCounts[id] || 0) >= def.limit || !canPlace(wx, wy, def)) { Sound.error(); return; }
-  G.units.push({ isUnit: true, uid: id, x: wx, y: wy, cd: 0, seed: rand(0, 10) }); G.placedCounts[id] = (G.placedCounts[id] || 0) + 1; G.totalPlaced++;
+  const slot = G.selectedSlot, id = G.selectedUnit, def = UNIT_MAP[id]; if (!def || slot === null) return;
+  const key = String(slot), cost = placementCost(def);
+  if (G.totalPlaced >= 15 || (G.placedCounts[key] || 0) >= def.limit || !canPlace(wx, wy, def)) { Sound.error(); return; }
+  if (G.money < cost) { Sound.error(); toast('Не хватает денег матча: нужно ' + cost); return; }
+  G.money -= cost;
+  G.units.push({ isUnit: true, uid: id, slot, instanceId: G.nextInstanceId++, x: wx, y: wy, cd: 0, seed: rand(0, 10), level: 1, invested: cost });
+  G.placedCounts[key] = (G.placedCounts[key] || 0) + 1; G.totalPlaced++;
   burst(wx, toScreenY(wy), 16, def.color, 120); ring(wx, toScreenY(wy), 10, 50, def.color); Sound.place();
-  if ((G.placedCounts[id] || 0) >= def.limit || G.totalPlaced >= 15) cancelSelection(); renderUnitPanel();
+  if ((G.placedCounts[key] || 0) >= def.limit || G.totalPlaced >= 15) cancelSelection(); renderUnitPanel(); updateHUD();
+}
+function applyUnitAbility(e, stats, def) {
+  if (!e || e.dead) return;
+  if (def.ability === 'burn') { e.burnUntil = G.time + 2 + stats.level * .5; e.burnDps = Math.max(e.burnDps || 0, stats.damage * .22); e.burnTick = .5; }
+  if (def.ability === 'slow') { e.slowUntil = G.time + 2 + stats.level * .5; e.slowFactor = clamp(.2 + stats.level * .06, .2, .55); }
+}
+function firePierce(u, def, stats, target) {
+  const angle = Math.atan2(target.y - u.y, target.x - u.x), ux = Math.cos(angle), uy = Math.sin(angle);
+  const hits = G.enemies.filter(e => !e.dead).map(e => { const dx = e.x - u.x, dy = e.y - u.y, t = dx * ux + dy * uy, side = Math.abs(dx * uy - dy * ux); return { e, t, side }; }).filter(h => h.t > 0 && h.t <= stats.range && h.side < 24 + h.e.r).sort((a, b) => a.t - b.t).slice(0, stats.pierce);
+  for (const hit of hits) { damageEnemy(hit.e, stats.damage, def.accent); applyUnitAbility(hit.e, stats, def); }
+  const ex = u.x + ux * stats.range, ey = u.y + uy * stats.range;
+  G.beams.push({ x1: u.x, y1: toScreenY(u.y) - 48, x2: ex, y2: toScreenY(ey) - 20, life: .18, max: .18, c: def.accent });
 }
 function fireUnit(u, def, target) {
-  if (def.kind === 'melee') {
-    damageEnemy(target, def.damage, def.accent); G.beams.push({ x1: u.x, y1: toScreenY(u.y) - 48, x2: target.x, y2: toScreenY(target.y) - target.r, life: .15, max: .15, c: def.accent }); burst(target.x, toScreenY(target.y) - target.r, 3, def.accent, 60);
-  } else G.projectiles.push({ kind: def.kind === 'aoe' ? 'aoe' : 'ranged', x: u.x, y: u.y, target, tx: target.x, ty: target.y, speed: def.kind === 'aoe' ? 340 : 400, dmg: def.damage, splash: def.kind === 'aoe' ? 58 : 0, color: def.color, dead: false });
+  const stats = unitStats(def, u.level || 1);
+  if (def.ability === 'pierce') { firePierce(u, def, stats, target); Sound.shoot(); return; }
+  if (def.kind === 'melee' && def.ability !== 'aoe') {
+    damageEnemy(target, stats.damage, def.accent); applyUnitAbility(target, stats, def);
+    G.beams.push({ x1: u.x, y1: toScreenY(u.y) - 48, x2: target.x, y2: toScreenY(target.y) - target.r, life: .15, max: .15, c: def.accent }); burst(target.x, toScreenY(target.y) - target.r, 3, def.accent, 60);
+  } else G.projectiles.push({ kind: def.ability === 'aoe' ? 'aoe' : 'ranged', ability: def.ability, x: u.x, y: u.y, target, tx: target.x, ty: target.y, speed: def.ability === 'aoe' ? 340 : 400, dmg: stats.damage, splash: stats.splash, color: def.color, def, stats, dead: false });
   Sound.shoot();
 }
 function impact(p) {
   const sy = toScreenY(p.ty);
   if (p.kind === 'aoe') {
     burst(p.tx, sy - 20, 18, '#fb923c', 190); ring(p.tx, sy - 10, 8, p.splash, p.color, 4);
-    for (const e of G.enemies) if (!e.dead && Math.hypot(e.x - p.tx, e.y - p.ty) <= p.splash) damageEnemy(e, p.dmg, p.color); Sound.boom();
+    for (const e of G.enemies) if (!e.dead && Math.hypot(e.x - p.tx, e.y - p.ty) <= p.splash) { damageEnemy(e, p.dmg, p.color); if (p.def) applyUnitAbility(e, p.stats, p.def); } Sound.boom();
   } else {
     burst(p.tx, sy - 20, 10, p.color, 120); ring(p.tx, sy - 10, 4, 30, p.color); const t = p.target;
-    if (t && !t.dead && Math.hypot(t.x - p.tx, t.y - p.ty) < 30) damageEnemy(t, p.dmg, p.color);
+    if (t && !t.dead && Math.hypot(t.x - p.tx, t.y - p.ty) < 30) { damageEnemy(t, p.dmg, p.color); if (p.def) applyUnitAbility(t, p.stats, p.def); }
   }
 }
-function castSpell(name) {
-  if (G.over || G.paused || G.cooldowns[name] > 0) { Sound.error(); return; }
-  if (name === 'lightning') {
-    if (!G.enemies.length) { Sound.error(); return; } G.cooldowns[name] = 18;
-    for (const e of G.enemies) { if (e.dead) continue; const ex = e.x, ey = toScreenY(e.y) - e.r, pts = [{ x: ex + rand(-14, 14), y: -20 }]; for (let i = 1; i <= 6; i++) pts.push({ x: lerp(pts[0].x, ex, i / 6) + rand(-16, 16), y: lerp(-20, ey, i / 6) }); pts[pts.length - 1] = { x: ex, y: ey }; G.bolts.push({ pts, life: .4, max: .4 }); ring(ex, ey, 8, 46, '#c084fc'); damageEnemy(e, 80 + G.wave * 4, '#c084fc'); }
-    G.shake = .35; Sound.bolt();
-  } else if (name === 'heal') {
-    if (G.baseHP >= G.baseMax) { Sound.error(); return; } G.cooldowns[name] = 25; G.baseHP = Math.min(G.baseMax, G.baseHP + 250); const cx = G.map.crystal.x, cy = toScreenY(G.map.crystal.y); burst(cx, cy - 30, 22, '#34d399', 130); ring(cx, cy - 20, 10, 70, '#34d399'); addNumber(cx, cy - 90, '+250', '#34d399', 22); Sound.heal();
-  } else if (name === 'freeze') {
-    if (!G.enemies.length) { Sound.error(); return; } G.cooldowns[name] = 30; for (const e of G.enemies) { e.freezeUntil = G.time + 4; ring(e.x, toScreenY(e.y) - e.r, 6, 40, '#7ad7ff'); } Sound.freeze();
-  }
+function selectSlot(index) {
+  if (G.over || G.paused) return; const id = meta.equipped[index], def = UNIT_MAP[id]; if (!def) return;
+  const key = String(index), left = def.limit - (G.placedCounts[key] || 0);
+  if (G.selectedSlot === index) { cancelSelection(); return; }
+  if (G.totalPlaced >= 15 || left <= 0) { Sound.error(); toast('Лимит этой копии исчерпан'); return; }
+  if (G.money < placementCost(def)) { Sound.error(); toast('Не хватает денег матча для установки'); return; }
+  G.selectedSlot = index; G.selectedUnit = id; G.selectedPlaced = null; hideUnitInfo(); Sound.click(); renderUnitPanel();
 }
-function selectUnit(id) {
-  if (G.over || G.paused) return; const def = UNIT_MAP[id]; if (!def || !meta.equipped.includes(id)) return;
-  if (G.totalPlaced >= 15 || (G.placedCounts[id] || 0) >= def.limit) { Sound.error(); toast('Лимит этого юнита исчерпан'); return; }
-  G.selectedUnit = G.selectedUnit === id ? null : id; Sound.click(); renderUnitPanel();
+function cancelSelection() { G.selectedUnit = null; G.selectedSlot = null; G.selectedPlaced = null; hideUnitInfo(); renderUnitPanel(); }
+function renderUnitInfo() {
+  const panel = $('#unit-info'), u = G.selectedPlaced;
+  if (!u || !G.units.includes(u)) { panel.classList.add('hidden'); return; }
+  const def = UNIT_MAP[u.uid], level = u.level || 1, stats = unitStats(def, level), next = level < def.maxLevel ? unitStats(def, level + 1) : null, cost = next ? upgradeCost(def, level) : 0, refund = Math.floor((u.invested || 0) * .5);
+  panel.innerHTML = '<h3>' + def.name + '</h3><div class="info-sub">' + def.version + ' · уровень ' + level + '/' + def.maxLevel + '</div>' +
+    '<table><tr><td>Урон</td><td>' + Math.round(stats.damage) + (next ? ' → ' + Math.round(next.damage) : '') + '</td></tr>' +
+    '<tr><td>Радиус</td><td>' + Math.round(stats.range) + (next ? ' → ' + Math.round(next.range) : '') + '</td></tr>' +
+    '<tr><td>КД</td><td>' + stats.cd.toFixed(2) + 'с' + (next ? ' → ' + next.cd.toFixed(2) + 'с' : '') + '</td></tr>' +
+    '<tr><td>Атак/с</td><td>' + stats.rate.toFixed(2) + (next ? ' → ' + next.rate.toFixed(2) : '') + '</td></tr></table>' +
+    '<div class="info-ability">' + ABILITY_NAMES[def.ability] + ' · ' + (def.ability === 'aoe' ? 'радиус ' + Math.round(stats.splash) : def.ability === 'pierce' ? 'целей ' + stats.pierce : def.ability === 'burn' ? 'урон со временем' : 'замедление') + '</div>' +
+    (next ? '<div class="info-cost">Прокачка: ' + cost + ' монет</div>' : '<div class="info-cost">Максимальный уровень</div>') +
+    '<div class="info-actions"><button id="unit-upgrade-btn" class="magic-btn small" ' + (next && G.money >= cost ? '' : 'disabled') + '>E Прокачать</button><button id="unit-sell-btn" class="magic-btn small ghost">Q Продать +' + refund + '</button></div>';
+  panel.classList.remove('hidden'); $('#unit-upgrade-btn').addEventListener('click', upgradeSelected); $('#unit-sell-btn').addEventListener('click', sellSelected);
 }
-function cancelSelection() { G.selectedUnit = null; renderUnitPanel(); }
+function hideUnitInfo() { $('#unit-info').classList.add('hidden'); }
+function upgradeSelected() {
+  const u = G.selectedPlaced; if (!u) return; const def = UNIT_MAP[u.uid], level = u.level || 1;
+  if (level >= def.maxLevel) { Sound.error(); return; }
+  const cost = upgradeCost(def, level); if (G.money < cost) { Sound.error(); toast('Не хватает денег матча'); return; }
+  G.money -= cost; u.invested = (u.invested || 0) + cost; u.level = level + 1; u.cd = 0;
+  burst(u.x, toScreenY(u.y), 18, def.accent, 130); ring(u.x, toScreenY(u.y), 8, 50, def.accent); Sound.place(); renderUnitInfo(); updateHUD();
+}
+function sellSelected() {
+  const u = G.selectedPlaced; if (!u) return; const refund = Math.floor((u.invested || 0) * .5);
+  G.money += refund; G.units = G.units.filter(x => x !== u); const key = String(u.slot); G.placedCounts[key] = Math.max(0, (G.placedCounts[key] || 0) - 1); G.totalPlaced = Math.max(0, G.totalPlaced - 1);
+  burst(u.x, toScreenY(u.y), 14, '#fbbf24', 120); G.selectedPlaced = null; hideUnitInfo(); Sound.coin(); toast('Продано: +' + refund + ' монет'); renderUnitPanel(); updateHUD();
+}
+function toggleFullscreen() {
+  try {
+    if (!document.fullscreenElement) {
+      if (document.documentElement.requestFullscreen) { const result = document.documentElement.requestFullscreen(); if (result && result.catch) result.catch(() => toast('Полноэкранный режим недоступен')); }
+    } else if (document.exitFullscreen) { const result = document.exitFullscreen(); if (result && result.catch) result.catch(() => toast('Не удалось выйти из полноэкранного режима')); }
+  } catch (e) { toast('Полноэкранный режим недоступен'); }
+}
 function updateEffects(dt) {
   for (const p of G.particles) { p.life -= dt; p.vy += (p.grav || 0) * dt; p.x += p.vx * dt; p.y += p.vy * dt; } G.particles = G.particles.filter(p => p.life > 0);
   for (const n of G.numbers) { n.life -= dt; n.y += n.vy * dt; } G.numbers = G.numbers.filter(n => n.life > 0);
@@ -924,17 +1009,28 @@ function updateEffects(dt) {
   for (const b of G.bolts) b.life -= dt; G.bolts = G.bolts.filter(b => b.life > 0); G.shake = Math.max(0, G.shake - dt * 1.6);
 }
 function update(dt) {
-  G.time += dt; for (const k in G.cooldowns) G.cooldowns[k] = Math.max(0, G.cooldowns[k] - dt); if (G.waveActive) G.waveElapsed += dt;
-  if (G.waveActive && G.spawnQueue.length) { G.spawnTimer -= dt; if (G.spawnTimer <= 0) { const item = G.spawnQueue.shift(); spawnEnemy(item.type); G.spawnTimer = item.gap; } }
+  G.time += dt; if (G.waveActive) G.waveElapsed += dt;
+  if (G.waveActive && G.spawnQueue.length) { G.spawnTimer -= dt; if (G.spawnTimer <= 0) { const item = G.spawnQueue.shift(); spawnEnemy(item.type, item.final); G.spawnTimer = item.gap; } }
   for (const e of G.enemies) {
-    if (e.dead) continue; const frozen = e.freezeUntil > G.time;
-    if (!frozen) { let sp = e.speed; if (e.slowUntil > G.time) sp *= .55; e.d += sp * dt; if (e.d >= G.totalLen) { e.dead = true; hurtBase(e.hp); continue; } }
+    if (e.dead) continue;
+    if (e.burnUntil > G.time) { e.burnTick -= dt; if (e.burnTick <= 0) { e.burnTick = .5; damageEnemy(e, e.burnDps * .5, '#fb923c'); if (e.dead) continue; } }
+    const frozen = e.freezeUntil > G.time;
+    if (e.boss && !frozen && (G.difficulty === 'hard' || G.difficulty === 'madness' || G.difficulty === 'nightmare')) {
+      e.specialCd -= dt;
+      if (e.specialCd <= 0) {
+        e.specialCd = 6; let stunned = 0;
+        for (const u of G.units) if (Math.hypot(u.x - e.x, u.y - e.y) < 190) { u.stunUntil = G.time + 2; stunned++; }
+        if (stunned) { ring(e.x, toScreenY(e.y), 10, 190, '#c084fc', 4); G.shake = .25; toast('Босс оглушил юнитов!'); }
+      }
+    }
+    if (!frozen) { let sp = e.speed; if (e.slowUntil > G.time) sp *= 1 - (e.slowFactor || .45); e.d += sp * dt; if (e.d >= G.totalLen) { e.dead = true; hurtBase(e.hp); continue; } }
     const p = pathPos(e.d); e.x = p.x; e.y = p.y;
   }
   for (const u of G.units) {
-    u.cd -= dt; if (u.cd > 0) continue; const def = UNIT_MAP[u.uid]; let target = null, bestD = -1;
-    for (const e of G.enemies) if (!e.dead && dist2(u.x, u.y, e.x, e.y) <= def.range * def.range && e.d > bestD) { bestD = e.d; target = e; }
-    if (target) { u.cd = 1 / def.rate; fireUnit(u, def, target); }
+    if (u.stunUntil > G.time) { u.cd = Math.max(u.cd, .2); continue; }
+    u.cd -= dt; if (u.cd > 0) continue; const def = UNIT_MAP[u.uid], stats = unitStats(def, u.level || 1); let target = null, bestD = -1;
+    for (const e of G.enemies) if (!e.dead && dist2(u.x, u.y, e.x, e.y) <= stats.range * stats.range && e.d > bestD) { bestD = e.d; target = e; }
+    if (target) { u.cd = stats.cd; fireUnit(u, def, target); }
   }
   for (const p of G.projectiles) {
     const t = p.target; if (t && !t.dead) { p.tx = t.x; p.ty = t.y; } const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), step = p.speed * dt;
@@ -953,14 +1049,19 @@ function drawPlacedUnit(u) {
   const def = UNIT_MAP[u.uid], sx = u.x, sy = toScreenY(u.y);
   ctx.beginPath(); ctx.ellipse(sx, sy, 22 * (def.size || 1), 7 * (def.size || 1), 0, 0, TAU); ctx.fillStyle = hexA(def.color, .25); ctx.fill(); ctx.strokeStyle = hexA(def.color, .65); ctx.lineWidth = 1.5; ctx.stroke();
   drawCharacterModel(ctx, def, sx, sy, .72 * (def.size || 1), G.time + u.seed, { aura: true });
+  ctx.fillStyle = def.accent; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center'; ctx.fillText('L' + (u.level || 1), sx, sy - 64 * (def.size || 1));
+  if (u.stunUntil > G.time) { ctx.fillStyle = '#c084fc'; ctx.font = 'bold 12px system-ui'; ctx.fillText('STUN', sx, sy - 82 * (def.size || 1)); for (let i = 0; i < 3; i++) { const a = G.time * 5 + i * TAU / 3; ctx.beginPath(); ctx.arc(sx + Math.cos(a) * 18, sy - 72 + Math.sin(a) * 6, 2.5, 0, TAU); ctx.fill(); } }
 }
 function drawEnemy(e) {
-  const sx = e.x, sy = toScreenY(e.y), scale = e.r / 18 * (e.def.size || 1), frozen = e.freezeUntil > G.time, slowed = e.slowUntil > G.time;
+  const sx = e.x, sy = toScreenY(e.y), scale = e.r / 18 * (e.def.size || 1), frozen = e.freezeUntil > G.time, slowed = e.slowUntil > G.time, burning = e.burnUntil > G.time;
   drawCharacterModel(ctx, e.def, sx, sy, scale, G.time + e.seed, { enemy: true, aura: e.boss });
-  const top = sy - 82 * scale, w = Math.max(30, e.r * 2.2), hpPct = clamp(e.hp / e.maxHp, 0, 1);
-  ctx.fillStyle = 'rgba(0,0,0,.65)'; ctx.fillRect(sx - w / 2, top, w, 5); ctx.fillStyle = hpPct > .5 ? '#34d399' : hpPct > .25 ? '#fbbf24' : '#f87171'; ctx.fillRect(sx - w / 2, top, w * hpPct, 5);
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = 'bold 10px system-ui'; ctx.fillStyle = '#fff'; ctx.fillText(Math.max(0, Math.ceil(e.hp)) + ' / ' + e.maxHp, sx, top - 7);
-  if (e.boss || scale > 1.1) { ctx.font = '10px system-ui'; ctx.fillStyle = e.def.accent; ctx.fillText(e.def.name, sx, top - 21); }
+  if (burning) { ctx.fillStyle = 'rgba(251,146,60,.18)'; ctx.beginPath(); ctx.arc(sx, sy - 40 * scale, 28 * scale, 0, TAU); ctx.fill(); }
+  const top = sy - 90 * scale, w = Math.max(38, e.r * 2.5), hpPct = clamp(e.hp / e.maxHp, 0, 1);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '10px system-ui'; ctx.fillStyle = e.def.accent; ctx.shadowColor = '#000'; ctx.shadowBlur = 4; ctx.fillText(e.name || e.def.name, sx, top - 23); ctx.shadowBlur = 0;
+  ctx.fillStyle = 'rgba(0,0,0,.82)'; ctx.fillRect(sx - w / 2 - 1, top - 1, w + 2, 8);
+  ctx.fillStyle = hpPct > .5 ? '#34d399' : hpPct > .25 ? '#fbbf24' : '#f87171'; ctx.fillRect(sx - w / 2, top, w * hpPct, 6);
+  ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 1; ctx.strokeRect(sx - w / 2 - 1, top - 1, w + 2, 8);
+  ctx.font = 'bold 11px system-ui'; ctx.fillStyle = '#fff'; ctx.shadowColor = '#000'; ctx.shadowBlur = 4; ctx.fillText(Math.max(0, Math.ceil(e.hp)) + ' / ' + e.maxHp, sx, top - 8); ctx.shadowBlur = 0;
   if (slowed && !frozen) { ctx.beginPath(); ctx.ellipse(sx, sy, e.r * 1.2, e.r * .4, 0, 0, TAU); ctx.strokeStyle = 'rgba(125,211,252,.8)'; ctx.lineWidth = 2; ctx.stroke(); }
   if (frozen) { ctx.fillStyle = 'rgba(125,211,252,.3)'; ctx.beginPath(); ctx.arc(sx, sy - 40 * scale, 25 * scale, 0, TAU); ctx.fill(); ctx.strokeStyle = '#bae6fd'; ctx.stroke(); }
 }
@@ -980,7 +1081,7 @@ function drawEffects() {
 }
 function drawGhost() {
   if (!G.selectedUnit || !G.mouse.inside || G.paused || G.over) return; const def = UNIT_MAP[G.selectedUnit], wx = G.mouse.wx, wy = G.mouse.wy, sx = wx, sy = toScreenY(wy);
-  const valid = canPlace(wx, wy, def) && G.totalPlaced < 15 && (G.placedCounts[def.id] || 0) < def.limit;
+  const valid = canPlace(wx, wy, def) && G.totalPlaced < 15 && (G.placedCounts[String(G.selectedSlot)] || 0) < def.limit && G.money >= placementCost(def);
   ctx.beginPath(); ctx.ellipse(sx, sy, def.range, def.range * TILT, 0, 0, TAU); ctx.fillStyle = valid ? 'rgba(52,211,153,.08)' : 'rgba(248,113,113,.08)'; ctx.fill(); ctx.strokeStyle = valid ? 'rgba(52,211,153,.6)' : 'rgba(248,113,113,.6)'; ctx.setLineDash([6, 6]); ctx.lineWidth = 1.5; ctx.stroke(); ctx.setLineDash([]);
   ctx.globalAlpha = .5; drawCharacterModel(ctx, def, sx, sy, .72 * (def.size || 1), G.time, { aura: true }); ctx.globalAlpha = 1;
 }
@@ -999,9 +1100,9 @@ const baseOrb = $('#base-orb'), baseText = $('#base-text'), waveLabel = $('#wave
 function renderUnitPanel() {
   const panel = $('#unit-panel'); panel.innerHTML = '';
   meta.equipped.forEach((id, i) => {
-    const u = UNIT_MAP[id]; if (!u) return; const el = document.createElement('div'); el.className = 'unit-slot'; el.dataset.unitSlot = id;
+    const u = UNIT_MAP[id]; if (!u) return; const el = document.createElement('div'); el.className = 'unit-slot'; el.dataset.slot = i; el.dataset.unit = id;
     el.innerHTML = '<span class="us-key">' + (i + 1) + '</span><canvas width="100" height="100" data-unit="' + id + '"></canvas><div class="us-info"><div class="us-name">' + u.name + '</div><div class="us-limit"></div></div>';
-    el.addEventListener('click', () => selectUnit(id)); panel.appendChild(el);
+    el.addEventListener('click', () => selectSlot(i)); panel.appendChild(el);
   });
   paintUnitCanvases(panel); updateHUD();
 }
@@ -1010,10 +1111,14 @@ function updateHUD() {
   const diff = DIFFICULTIES[G.difficulty]; waveLabel.textContent = G.mode === 'endless' ? 'Волна ' + G.wave + ' · ∞' + (G.waveActive ? ' — набег!' : '') : 'Волна ' + G.wave + ' / ' + diff.waves + (G.waveActive ? ' — набег!' : '');
   nextBtn.classList.toggle('hidden', G.waveActive || G.over || G.mode === 'campaign' && G.wave >= diff.waves); nextBtn.textContent = G.wave === 0 ? '✨ Начать волну 1' : '✨ Волна ' + (G.wave + 1);
   const cleared = G.waveTotal ? Math.floor(G.waveResolved / G.waveTotal * 100) : 0, canSkip = canSkipWave(); skipBtn.disabled = !canSkip; skipBtn.textContent = canSkip ? '⏩ Пропустить волну' : 'Скип: ' + Math.floor(G.waveElapsed) + 'с · ' + cleared + '%';
-  skipBtn.title = 'Доступен после 20 секунд или 75% зачистки'; $('#match-currency').textContent = G.matchCurrency; $('#speed-btn').textContent = G.speed + '×';
-  $$('.unit-slot').forEach(el => { const id = el.dataset.unitSlot, def = UNIT_MAP[id], left = def.limit - (G.placedCounts[id] || 0); el.classList.toggle('selected', G.selectedUnit === id); el.classList.toggle('empty', left <= 0 || G.totalPlaced >= 15); el.querySelector('.us-limit').textContent = 'Осталось: ' + Math.max(0, left) + '/' + def.limit; });
-  $$('.spell-btn').forEach(btn => { const name = btn.dataset.spell, cd = G.cooldowns[name], max = name === 'lightning' ? 18 : name === 'heal' ? 25 : 30; btn.classList.toggle('disabled', cd > 0); btn.style.setProperty('--cd', cd > 0 ? cd / max * 100 : 0); });
-  hint.textContent = G.selectedUnit ? 'Клик по арене — поставить юнита · ПКМ/Esc — отмена · всего ' + G.totalPlaced + '/15' : 'Выбери юнита · 1-5 выбор · Q/W/E заклинания · N следующая волна · P пауза';
+  skipBtn.title = 'Доступен после 20 секунд или 75% зачистки'; $('#match-money').textContent = Math.floor(G.money); $('#match-currency').textContent = G.matchCurrency; $('#speed-btn').textContent = G.speed + '×';
+  $$('.unit-slot').forEach(el => {
+    const slot = Number(el.dataset.slot), id = el.dataset.unit, def = UNIT_MAP[id], left = def.limit - (G.placedCounts[String(slot)] || 0);
+    el.classList.toggle('selected', G.selectedSlot === slot); el.classList.toggle('empty', left <= 0 || G.totalPlaced >= 15 || G.money < placementCost(def));
+    el.querySelector('.us-limit').textContent = 'Цена ' + placementCost(def) + ' · осталось ' + Math.max(0, left) + '/' + def.limit;
+  });
+  hint.textContent = G.selectedPlaced ? 'E — прокачка · Q — продажа · клик по другому юниту — статистика' : G.selectedUnit ? 'Клик по арене — поставить за ' + placementCost(UNIT_MAP[G.selectedUnit]) + ' · ПКМ/Esc — отмена' : 'Клик по юниту — статистика · 1-5 выбор · E/Q/F · N волна · P пауза';
+  if (G.selectedPlaced) { const up = $('#unit-upgrade-btn'); if (up) { const def = UNIT_MAP[G.selectedPlaced.uid], level = G.selectedPlaced.level || 1; up.disabled = level >= def.maxLevel || G.money < upgradeCost(def, level); } }
 }
 function gameLoop(ts) {
   if (!lastTs) lastTs = ts; const dt = Math.min(.05, (ts - lastTs) / 1000); lastTs = ts;
@@ -1025,8 +1130,8 @@ function startGame() {
   const req = matchRequirement(); if (!req.ok) { Sound.error(); toast(req.text); return; }
   G.mode = playMode; G.difficulty = playMode === 'endless' ? 'endless' : playDiff; G.mapId = playMap; G.map = MAPS[playMap]; setMapSegments();
   G.baseHP = G.baseMax = 1250; G.wave = 0; G.waveActive = false; G.spawnQueue = []; G.spawnTimer = 0; G.waveElapsed = 0; G.waveTotal = 0; G.waveResolved = 0;
-  G.enemies = []; G.units = []; G.projectiles = []; G.particles = []; G.numbers = []; G.beams = []; G.bolts = []; G.rings = []; G.selectedUnit = null; G.placedCounts = {}; G.totalPlaced = 0;
-  G.cooldowns = { lightning: 0, heal: 0, freeze: 0 }; G.speed = 1; G.paused = false; G.over = false; G.time = 0; G.shake = 0; G.matchCurrency = 0; G.kills = 0;
+  G.enemies = []; G.units = []; G.projectiles = []; G.particles = []; G.numbers = []; G.beams = []; G.bolts = []; G.rings = []; G.selectedUnit = null; G.selectedSlot = null; G.selectedPlaced = null; G.placedCounts = {}; G.totalPlaced = 0; G.nextInstanceId = 1; G.money = 500 + DIFFICULTIES[G.difficulty].req * 100; hideUnitInfo();
+  G.speed = 1; G.paused = false; G.over = false; G.time = 0; G.shake = 0; G.matchCurrency = 0; G.kills = 0;
   $('#pause-overlay').classList.add('hidden'); showOnly('game-screen'); fitCanvas(); renderUnitPanel(); startGameLoop(); updateHUD();
 }
 function endGame(win) {
@@ -1063,16 +1168,19 @@ $('#next-wave-btn').addEventListener('click', () => { Sound.ensure(); startNextW
 $('#speed-btn').addEventListener('click', () => { G.speed = G.speed === 1 ? 2 : 1; Sound.click(); }); $('#pause-btn').addEventListener('click', () => togglePause()); $('#resume-btn').addEventListener('click', () => togglePause(false));
 $('#pause-restart-btn').addEventListener('click', startGame); $('#pause-menu-btn').addEventListener('click', toMenu); $('#go-restart-btn').addEventListener('click', startGame); $('#go-menu-btn').addEventListener('click', toMenu);
 $('#mute-btn').addEventListener('click', () => { meta.settings.sound = !meta.settings.sound; Sound.muted = !meta.settings.sound; saveMeta(); updateMuteButton(); if (!Sound.muted) Sound.click(); });
-$$('.spell-btn').forEach(b => b.addEventListener('click', () => { Sound.ensure(); castSpell(b.dataset.spell); }));
+$('#fullscreen-btn').addEventListener('click', toggleFullscreen);
 $$('.magic-btn').forEach(b => b.addEventListener('mouseenter', () => { const r = b.getBoundingClientRect(); MenuFX.burst(r.left + r.width / 2, r.top + r.height / 2, 10); }));
 function updateMuteButton() { $('#mute-btn').textContent = meta.settings.sound ? '🔊' : '🔇'; }
 function syncSettings() { $('#sound-setting').checked = meta.settings.sound; $('#autoskip-setting').checked = meta.settings.autoSkip; const status = $('#save-status'); if (status) status.textContent = storageOk ? 'Автосохранение' : 'Хранилище недоступно'; updateMuteButton(); }
 window.addEventListener('keydown', e => {
   if ($('#game-screen').classList.contains('hidden') || G.over) return; const k = e.key.toLowerCase();
-  if (k === 'escape') { if (G.selectedUnit) cancelSelection(); else togglePause(); return; } if (k === 'p') { togglePause(); return; } if (G.paused) return;
-  if (k >= '1' && k <= '5') { const id = meta.equipped[Number(k) - 1]; if (id) selectUnit(id); }
-  else if (k === 'q') castSpell('lightning'); else if (k === 'w') castSpell('heal'); else if (k === 'e') castSpell('freeze'); else if (k === 'n' || k === ' ') { e.preventDefault(); startNextWave(); }
+  if (k === 'f') { e.preventDefault(); toggleFullscreen(); return; }
+  if (k === 'escape') { if (G.selectedUnit || G.selectedPlaced) cancelSelection(); else togglePause(); return; }
+  if (k === 'p') { togglePause(); return; } if (G.paused) return;
+  if (k >= '1' && k <= '5') selectSlot(Number(k) - 1);
+  else if (k === 'e') upgradeSelected(); else if (k === 'q') sellSelected(); else if (k === 'n' || k === ' ') { e.preventDefault(); startNextWave(); }
 });
+document.addEventListener('fullscreenchange', fitCanvas);
 document.addEventListener('visibilitychange', () => { if (document.hidden && !$('#game-screen').classList.contains('hidden') && !G.over && !G.paused) togglePause(true); });
 
 /* ---------- init ---------- */
