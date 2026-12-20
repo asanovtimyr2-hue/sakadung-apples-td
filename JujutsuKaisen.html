@@ -127,6 +127,9 @@
   .unit-slot:hover{transform:translateY(-2px);border-color:#c4b5fd;box-shadow:0 0 14px rgba(168,85,247,.5);}.unit-slot.selected{border-color:#f0abfc;box-shadow:0 0 17px rgba(217,70,239,.8);}.unit-slot.empty{opacity:.35;filter:grayscale(.7);cursor:default;}
   .unit-slot canvas{width:48px;height:48px;flex:none;}.unit-slot .us-info{display:flex;flex-direction:column;gap:2px;min-width:0;}.unit-slot .us-name{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70px;}.unit-slot .us-limit{font-size:10px;color:#7dd3fc;}.unit-slot .us-key{position:absolute;top:3px;right:5px;font-size:9px;color:#a5b4fc;}
   .money-pill{color:#fbbf24;border-color:rgba(251,191,36,.5);box-shadow:0 0 16px rgba(251,191,36,.2);text-shadow:0 0 8px rgba(251,191,36,.7);}
+  .adaptation-hud{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;background:rgba(15,9,36,.94);border:1px solid rgba(251,191,36,.7);box-shadow:0 0 26px rgba(251,191,36,.35);pointer-events:none;animation:adaptationIn .35s ease;}
+  .adaptation-hud canvas{width:72px;height:72px;flex:none;}.adaptation-title{font-size:11px;font-weight:900;letter-spacing:.18em;color:#fbbf24;}.adaptation-copy{max-width:390px;}.adaptation-copy #adaptation-text{font-size:13px;font-weight:700;color:#fff;line-height:1.35;}.adaptation-copy #adaptation-progress{font-size:12px;font-weight:900;color:#fbbf24;margin-top:3px;}
+  @keyframes adaptationIn{from{opacity:0;transform:translate(-50%,15px) scale(.9);}to{opacity:1;transform:translate(-50%,0) scale(1);}}
   .unit-info{position:absolute;left:0;top:0;z-index:6;width:270px;padding:12px;border-radius:13px;background:rgba(15,9,36,.96);border:1px solid rgba(192,132,252,.65);box-shadow:0 0 24px rgba(88,28,135,.7);color:#e9e4ff;font-size:12px;backdrop-filter:blur(6px);}
   .unit-info h3{font-size:16px;margin-bottom:3px;color:#f0abfc;}.unit-info .info-sub{color:#a5b4fc;font-size:11px;margin-bottom:8px;}.unit-info table{width:100%;border-collapse:collapse;margin:7px 0;}.unit-info td{padding:3px 0;border-bottom:1px solid rgba(148,163,255,.15);}.unit-info td:last-child{text-align:right;color:#7dd3fc;}.unit-info .info-ability{color:#fbbf24;margin:7px 0;}.unit-info .info-actions{display:flex;gap:7px;margin-top:9px;}.unit-info .info-actions button{flex:1;padding:7px 4px;font-size:12px;}.unit-info .info-cost{color:#fbbf24;font-weight:700;}
   #hint{width:100%;text-align:center;font-size:11px;color:var(--dim);letter-spacing:.04em;min-height:15px;}
@@ -244,6 +247,7 @@
   <div id="canvas-wrap">
     <canvas id="game-canvas" width="1280" height="720"></canvas>
     <div id="unit-info" class="unit-info hidden"></div>
+    <div id="adaptation-hud" class="adaptation-hud hidden"><canvas id="adaptation-wheel" width="120" height="120"></canvas><div class="adaptation-copy"><div class="adaptation-title">АДАПТАЦИЯ</div><div id="adaptation-text"></div><div id="adaptation-progress"></div></div></div>
     <div id="pause-overlay" class="overlay hidden"><div class="scroll-panel" style="max-width:420px;"><h2>ПАУЗА</h2><div class="btn-row" style="flex-direction:column;"><button id="resume-btn" class="magic-btn">▶ Продолжить</button><button id="pause-restart-btn" class="magic-btn ghost">↻ Заново</button><button id="pause-menu-btn" class="magic-btn ghost">🏠 В меню</button></div></div></div>
   </div>
   <div id="bottom-bar">
@@ -396,15 +400,16 @@ const UNITS = [
   U('nanami', 'Kento Nanami', '1 сезон', 'rare', 34, 1, 170, 'ranged', '#64748b', '#111827', '#1e293b', '#f87171'),
   U('inumaki', 'Toge Inumaki', '1 сезон', 'uncommon', 20, .85, 135, 'melee', '#a3e635', '#111827', '#422006', '#bef264'),
   U('yuta', 'Yuta Okkotsu', '3 сезон', 'legendary', 118, 1.2, 185, 'aoe', '#f87171', '#111827', '#111827', '#fbbf24'),
-  U('choso', 'Choso', '3 сезон', 'epic', 72, 1.35, 155, 'melee', '#60a5fa', '#fde68a', '#eff6ff', '#93c5fd')
+  U('choso', 'Choso', '3 сезон', 'epic', 72, 1.35, 155, 'melee', '#60a5fa', '#fde68a', '#eff6ff', '#93c5fd'),
+  U('mahoraga', 'Махорага', 'Божественный Генерал', 'legendary', 75, 1 / 2.75, 175, 'melee', '#fbbf24', '#f8fafc', '#111827', '#fbbf24')
 ];
 function calcUnitLimit(u) {
   const power = u.damage * u.rate * (1 + u.range / 250);
   return power >= 180 ? 1 : power >= 90 ? 2 : power >= 45 ? 3 : power >= 25 ? 4 : 5;
 }
-const UNIT_SIZES = { panda: .82, megumi: .88, nobara: .94, todo: 1.04, maki: .9, 'megumi-s2': .92, 'yuji-s1': 1, 'yuji-clamp': 1.02, 'gojo-student': 1.12, 'gojo-teacher': 1.22, 'yuji-s3': 1.08, 'sukuna-finger': 1.35, mahto: 1.12, 'gojo-void': 1.35, 'sukuna-king': 1.42, 'yuji-prime': 1.18, 'gojo-infinite': 1.38, 'sukuna-unnamed': 1.5, 'yuji-king': 1.25, nanami: 1.05, inumaki: .9, yuta: 1.15, choso: 1.02 };
-const UNIT_MAX_LEVELS = { panda: 5, megumi: 5, nobara: 4, todo: 4, maki: 4, 'megumi-s2': 4, 'yuji-s1': 3, 'yuji-clamp': 3, 'gojo-student': 3, 'gojo-teacher': 3, 'yuji-s3': 3, 'sukuna-finger': 2, mahto: 2, 'gojo-void': 2, 'sukuna-king': 2, 'yuji-prime': 2, 'gojo-infinite': 2, 'sukuna-unnamed': 2, 'yuji-king': 2, nanami: 3, inumaki: 4, yuta: 2, choso: 3 };
-const UNIT_ABILITIES = { panda: 'aoe', megumi: 'slow', nobara: 'pierce', todo: 'burn', maki: 'slow', 'megumi-s2': 'slow', 'yuji-s1': 'aoe', 'yuji-clamp': 'aoe', 'gojo-student': 'pierce', 'gojo-teacher': 'pierce', 'yuji-s3': 'aoe', 'sukuna-finger': 'burn', mahto: 'burn', 'gojo-void': 'pierce', 'sukuna-king': 'aoe', 'yuji-prime': 'aoe', 'gojo-infinite': 'pierce', 'sukuna-unnamed': 'burn', 'yuji-king': 'aoe', nanami: 'pierce', inumaki: 'slow', yuta: 'aoe', choso: 'pierce' };
+const UNIT_SIZES = { panda: .82, megumi: .88, nobara: .94, todo: 1.04, maki: .9, 'megumi-s2': .92, 'yuji-s1': 1, 'yuji-clamp': 1.02, 'gojo-student': 1.12, 'gojo-teacher': 1.22, 'yuji-s3': 1.08, 'sukuna-finger': 1.35, mahto: 1.12, 'gojo-void': 1.35, 'sukuna-king': 1.42, 'yuji-prime': 1.18, 'gojo-infinite': 1.38, 'sukuna-unnamed': 1.5, 'yuji-king': 1.25, nanami: 1.05, inumaki: .9, yuta: 1.15, choso: 1.02, mahoraga: 1.3 };
+const UNIT_MAX_LEVELS = { panda: 5, megumi: 5, nobara: 4, todo: 4, maki: 4, 'megumi-s2': 4, 'yuji-s1': 3, 'yuji-clamp': 3, 'gojo-student': 3, 'gojo-teacher': 3, 'yuji-s3': 3, 'sukuna-finger': 2, mahto: 2, 'gojo-void': 2, 'sukuna-king': 2, 'yuji-prime': 2, 'gojo-infinite': 2, 'sukuna-unnamed': 2, 'yuji-king': 2, nanami: 3, inumaki: 4, yuta: 2, choso: 3, mahoraga: 5 };
+const UNIT_ABILITIES = { panda: 'aoe', megumi: 'slow', nobara: 'pierce', todo: 'burn', maki: 'slow', 'megumi-s2': 'slow', 'yuji-s1': 'aoe', 'yuji-clamp': 'aoe', 'gojo-student': 'pierce', 'gojo-teacher': 'pierce', 'yuji-s3': 'aoe', 'sukuna-finger': 'burn', mahto: 'burn', 'gojo-void': 'pierce', 'sukuna-king': 'aoe', 'yuji-prime': 'aoe', 'gojo-infinite': 'pierce', 'sukuna-unnamed': 'burn', 'yuji-king': 'aoe', nanami: 'pierce', inumaki: 'slow', yuta: 'aoe', choso: 'pierce', mahoraga: 'aoe' };
 const ABILITY_NAMES = { aoe: 'AOE splash', pierce: 'Пробитие', burn: 'Поджигание', slow: 'Замедление' };
 const RARITY_COST = { common: 1, uncommon: 1.15, rare: 1.35, epic: 1.6, legendary: 1.9, mythic: 2.2, godly: 2.5 };
 const TECHNIQUES = {
@@ -422,21 +427,33 @@ const TECHNIQUES = {
 };
 function techniqueFor(def) {
   const id = def.id || '';
+  if (id === 'mahoraga') return { name: 'Sword of Destruction', style: 'mahoraga', color: '#fbbf24' };
   if (id.indexOf('yuji') === 0) return { name: 'Black Flash', style: 'slash', color: '#fb923c' };
   if (id.indexOf('gojo') === 0) return { name: id === 'gojo-void' || id === 'gojo-infinite' ? 'Unlimited Void' : 'Hollow Purple', style: 'orb', color: '#67e8f9' };
   if (id.indexOf('sukuna') === 0) return { name: 'Palatial Garden', style: 'domain', color: '#f87171' };
   return TECHNIQUES[id] || { name: 'Cursed Art', style: 'orb', color: def.accent || '#c4b5fd' };
 }
-UNITS.forEach(u => { u.limit = calcUnitLimit(u); u.size = UNIT_SIZES[u.id] || 1; u.maxLevel = UNIT_MAX_LEVELS[u.id] || 2; u.ability = UNIT_ABILITIES[u.id] || 'aoe'; const tech = techniqueFor(u); u.technique = tech.name; u.techniqueStyle = tech.style; u.techniqueColor = tech.color; });
-function unitStats(def, level) {
-  const maxLevel = def.maxLevel || 2, final = level >= maxLevel;
-  const damage = def.damage * (1 + (level - 1) * .32 + (final ? .75 : 0));
-  const rate = def.rate * (1 + (level - 1) * .07 + (final ? .15 : 0));
-  const range = def.range + (level - 1) * 8 + (final ? 18 : 0);
+UNITS.forEach(u => { u.limit = calcUnitLimit(u); u.size = UNIT_SIZES[u.id] || 1; u.maxLevel = UNIT_MAX_LEVELS[u.id] || 2; u.ability = UNIT_ABILITIES[u.id] || 'aoe'; const tech = techniqueFor(u); u.technique = tech.name; u.techniqueStyle = tech.style; u.techniqueColor = tech.color; if (u.id === 'mahoraga') u.limit = 1; });
+const MAHORAGA_LEVELS = [
+  { damage: 75, cd: 2.75, range: 175 },
+  { damage: 100, cd: 2.5, range: 190 },
+  { damage: 125, cd: 2, range: 200 },
+  { damage: 350, cd: 2, range: 220 },
+  { damage: 500, cd: 1.75, range: 250 }
+];
+const MAHORAGA_UPGRADE_COSTS = [1000, 2000, 2500, 4000];
+const ENEMY_STUN_DURATION = 1.75;
+function unitStats(def, level, unit) {
+  const maxLevel = def.maxLevel || 2;
+  if (def.id === 'mahoraga') {
+    const index = Math.max(0, Math.min(MAHORAGA_LEVELS.length - 1, (level || 1) - 1)), base = MAHORAGA_LEVELS[index], adaptation = unit && unit.mahoraga ? unit.mahoraga : null, damageBonus = adaptation ? adaptation.damageBonus : 0, speedMul = adaptation ? adaptation.speedMul : 1, rate = speedMul / base.cd;
+    return { damage: base.damage * (1 + damageBonus), rate, range: base.range, cd: base.cd / speedMul, splash: base.range * .55, pierce: 1, level, maxLevel, final: level >= maxLevel, ability: def.ability };
+  }
+  const final = level >= maxLevel, damage = def.damage * (1 + (level - 1) * .32 + (final ? .75 : 0)), rate = def.rate * (1 + (level - 1) * .07 + (final ? .15 : 0)), range = def.range + (level - 1) * 8 + (final ? 18 : 0);
   return { damage, rate, range, cd: 1 / rate, splash: 45 + level * 8 + (final ? 25 : 0), pierce: 1 + level + (final ? 2 : 0), level, maxLevel, final, ability: def.ability };
 }
-function placementCost(def) { return Math.round((15 + Math.sqrt(def.damage) * 8 + def.range * .05) * (RARITY_COST[def.rarity] || 1)); }
-function upgradeCost(def, level) { return Math.round(placementCost(def) * (.45 + level * .35)); }
+function placementCost(def) { if (def.id === 'mahoraga') return 1000; return Math.round((15 + Math.sqrt(def.damage) * 8 + def.range * .05) * (RARITY_COST[def.rarity] || 1)); }
+function upgradeCost(def, level) { if (def.id === 'mahoraga') return MAHORAGA_UPGRADE_COSTS[level - 1] || 0; return Math.round(placementCost(def) * (.45 + level * .35)); }
 const UNIT_MAP = {}; UNITS.forEach(u => { UNIT_MAP[u.id] = u; });
 function E(id, name, tier, hp, speed, r, color, hair, outfit, accent, boss) {
   return { id, name, tier, baseHp: hp, baseSpeed: speed, r, color, hair, outfit, accent, skin: '#c7a27a', boss: !!boss, kind: boss ? 'aoe' : 'melee' };
@@ -653,7 +670,7 @@ const G = {
   baseHP: 1250, baseMax: 1250, wave: 0, waveActive: false, spawnQueue: [], spawnTimer: 0,
   waveElapsed: 0, waveTotal: 0, waveResolved: 0, nextWaveTimer: 0, autoSkip: true, skipRequested: false,
   enemies: [], units: [], projectiles: [], particles: [], numbers: [], beams: [], bolts: [], rings: [], techniques: [],
-  selectedUnit: null, selectedSlot: null, selectedPlaced: null, placedCounts: {}, totalPlaced: 0, nextInstanceId: 1,
+  selectedUnit: null, selectedSlot: null, selectedPlaced: null, adaptation: null, placedCounts: {}, totalPlaced: 0, nextInstanceId: 1,
   speed: 1, paused: false, over: false, time: 0, shake: 0, money: 0, kills: 0,
   mouse: { sx: 0, sy: 0, wx: 0, wy: 0, inside: false }
 };
@@ -783,9 +800,30 @@ function drawMahitoUnit(c, entity, x, y, scale, time, options) {
   c.fillStyle = '#a3e635'; c.beginPath(); c.ellipse(-5, -60, 2.5, 1.8, 0, 0, TAU); c.fill(); c.beginPath(); c.ellipse(5, -60, 2.5, 1.8, 0, 0, TAU); c.fill(); c.strokeStyle = '#9f7062'; c.lineWidth = 1; c.beginPath(); c.moveTo(-3, -52); c.lineTo(3, -52); c.stroke();
   c.save(); c.translate(18, -30); c.rotate(-m.swing * 1.2); c.translate(-18, 30); c.strokeStyle = '#111827'; c.lineWidth = 3; c.beginPath(); c.moveTo(-19, -18); c.lineTo(-25, -70); c.stroke(); c.fillStyle = accent; c.shadowColor = accent; c.shadowBlur = 14; c.beginPath(); c.arc(-25, -73, 5, 0, TAU); c.fill(); c.shadowBlur = 0; c.restore(); c.restore();
 }
+function drawMahoragaUnit(c, entity, x, y, scale, time, options) {
+  const m = heroMotion(c, entity, x, y, scale, time, options), skin = '#e5e7eb', dark = '#111827', gold = '#fbbf24';
+  c.fillStyle = skin; roundedRect(c, -13, -25, 10, 25, 4); c.fill(); roundedRect(c, 3, -25, 10, 25, 4); c.fill();
+  c.fillStyle = dark; c.fillRect(-15, -5, 13, 5); c.fillRect(2, -5, 13, 5); c.fillStyle = '#374151'; c.fillRect(-14, -9, 12, 3); c.fillRect(2, -9, 12, 3);
+  c.fillStyle = dark; c.beginPath(); c.moveTo(-19, -31); c.lineTo(-23, -7); c.lineTo(-5, -10); c.lineTo(0, -25); c.lineTo(5, -10); c.lineTo(23, -7); c.lineTo(19, -31); c.closePath(); c.fill();
+  c.fillStyle = '#f8fafc'; c.beginPath(); c.moveTo(-18, -30); c.lineTo(-5, -25); c.lineTo(0, -31); c.lineTo(5, -25); c.lineTo(18, -30); c.lineTo(12, -20); c.lineTo(-12, -20); c.closePath(); c.fill();
+  const torso = c.createLinearGradient(-20, -60, 20, -25); torso.addColorStop(0, '#f8fafc'); torso.addColorStop(1, '#cbd5e1'); c.fillStyle = torso; c.beginPath(); c.ellipse(0, -45, 23, 25, 0, 0, TAU); c.fill();
+  c.strokeStyle = '#94a3b8'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, -58); c.lineTo(0, -31); c.moveTo(-14, -48); c.quadraticCurveTo(0, -40, 14, -48); c.moveTo(-11, -38); c.quadraticCurveTo(0, -33, 11, -38); c.stroke();
+  for (const side of [-1, 1]) {
+    c.strokeStyle = skin; c.lineWidth = 12; c.lineCap = 'round'; c.beginPath(); c.moveTo(side * 19, -54); c.lineTo(side * 31, -35); c.lineTo(side * 28, -17 + m.swing * side * 4); c.stroke();
+    c.strokeStyle = '#94a3b8'; c.lineWidth = 4; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(side * (25 + i * 2), -29 + i * 4); c.lineTo(side * (32 + i * 2), -27 + i * 4); c.stroke(); }
+  }
+  c.fillStyle = skin; c.beginPath(); c.arc(0, -73, 15, 0, TAU); c.fill(); c.fillStyle = '#f8fafc';
+  c.beginPath(); c.moveTo(-13, -79); c.lineTo(-20, -101); c.lineTo(-5, -86); c.lineTo(0, -108); c.lineTo(6, -86); c.lineTo(20, -101); c.lineTo(13, -79); c.closePath(); c.fill();
+  c.fillStyle = dark; c.fillRect(-13, -77, 26, 4); c.fillStyle = gold; c.fillRect(-12, -76, 24, 1);
+  c.fillStyle = '#111827'; c.beginPath(); c.ellipse(-5, -73, 2.5, 1.8, 0, 0, TAU); c.fill(); c.beginPath(); c.ellipse(5, -73, 2.5, 1.8, 0, 0, TAU); c.fill(); c.fillStyle = '#fff'; c.fillRect(-7, -63, 14, 4); c.strokeStyle = '#64748b'; c.lineWidth = 1; for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(i * 3, -63); c.lineTo(i * 3, -59); c.stroke(); }
+  c.fillStyle = dark; for (let i = 0; i < 5; i++) { const a = Math.PI * .15 + i * Math.PI * .7 / 4; c.beginPath(); c.arc(Math.cos(a) * 17, -57 + Math.sin(a) * 5, 2.5, 0, TAU); c.fill(); }
+  c.save(); c.translate(24, -25); c.rotate(-m.swing * 1.1); c.strokeStyle = gold; c.lineWidth = 4; c.shadowColor = gold; c.shadowBlur = 14; c.beginPath(); c.moveTo(0, 0); c.lineTo(18, -72); c.stroke(); c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(2, -4); c.lineTo(18, -70); c.stroke(); c.shadowBlur = 0; c.restore();
+  c.save(); c.translate(0, -108); c.rotate(time * 2); c.strokeStyle = gold; c.lineWidth = 2.5; c.shadowColor = gold; c.shadowBlur = 12; c.beginPath(); c.arc(0, 0, 11, 0, TAU); c.stroke(); for (let i = 0; i < 8; i++) { const a = i * TAU / 8; c.beginPath(); c.moveTo(Math.cos(a) * 4, Math.sin(a) * 4); c.lineTo(Math.cos(a) * 11, Math.sin(a) * 11); c.stroke(); } c.shadowBlur = 0; c.restore(); c.restore();
+}
 function drawCharacterModel(c, entity, x, y, scale, time, options) {
   options = options || {}; const id = entity.id || '';
   if (options.shadow) { drawGenericCharacterModel(c, entity, x, y, scale, time, options); return; }
+  if (id === 'mahoraga') { drawMahoragaUnit(c, entity, x, y, scale, time, options); return; }
   if (id === 'panda') { drawPandaUnit(c, entity, x, y, scale, time, options); return; }
   if (id.indexOf('gojo') === 0) { drawGojoUnit(c, entity, x, y, scale, time, options); return; }
   if (id.indexOf('sukuna') === 0) { drawSukunaUnit(c, entity, x, y, scale, time, options); return; }
@@ -1297,7 +1335,9 @@ function tryPlace(wx, wy) {
   if (G.totalPlaced >= 15 || (G.placedCounts[key] || 0) >= def.limit || !canPlace(wx, wy, def)) { Sound.error(); return; }
   if (G.money < cost) { Sound.error(); toast('Не хватает денег матча: нужно ' + cost); return; }
   G.money -= cost;
-  G.units.push({ isUnit: true, uid: id, slot, instanceId: G.nextInstanceId++, x: wx, y: wy, cd: 0, seed: rand(0, 10), level: 1, invested: cost });
+  const placed = { isUnit: true, uid: id, slot, instanceId: G.nextInstanceId++, x: wx, y: wy, cd: 0, seed: rand(0, 10), level: 1, invested: cost };
+  if (id === 'mahoraga') placed.mahoraga = { attempts: 0, damageBonus: 0, speedMul: 1, stunStage: 0 };
+  G.units.push(placed);
   G.placedCounts[key] = (G.placedCounts[key] || 0) + 1; G.totalPlaced++;
   burst(wx, toScreenY(wy), 16, def.color, 120); ring(wx, toScreenY(wy), 10, 50, def.color); Sound.place();
   if ((G.placedCounts[key] || 0) >= def.limit || G.totalPlaced >= 15) cancelSelection(); renderUnitPanel(); updateHUD();
@@ -1317,10 +1357,13 @@ function firePierce(u, def, stats, target) {
 }
 function fireUnit(u, def, target) {
   u.attackAnim = .3;
-  const stats = unitStats(def, u.level || 1), tech = techniqueFor(def);
+  const stats = unitStats(def, u.level || 1, u), tech = techniqueFor(def);
   if (def.ability === 'pierce') { firePierce(u, def, stats, target); Sound.shoot(); return; }
   addTechniqueEffect(def, u.x, toScreenY(u.y) - 48, target.x, toScreenY(target.y) - target.r, false);
-  if (def.kind === 'melee' && def.ability !== 'aoe') {
+  if (def.id === 'mahoraga') {
+    for (const e of G.enemies) if (!e.dead && Math.hypot(e.x - target.x, e.y - target.y) <= stats.splash) { damageEnemy(e, stats.damage, tech.color); applyUnitAbility(e, stats, def); }
+    ring(target.x, toScreenY(target.y), 10, stats.splash, tech.color, 5); burst(target.x, toScreenY(target.y) - 20, 24, tech.color, 220); Sound.boom();
+  } else if (def.kind === 'melee' && def.ability !== 'aoe') {
     damageEnemy(target, stats.damage, tech.color); applyUnitAbility(target, stats, def);
     addTechniqueEffect(def, u.x, toScreenY(u.y) - 48, target.x, toScreenY(target.y) - target.r, true);
     G.beams.push({ x1: u.x, y1: toScreenY(u.y) - 48, x2: target.x, y2: toScreenY(target.y) - target.r, life: .2, max: .2, c: tech.color, width: 4 }); burst(target.x, toScreenY(target.y) - target.r, 5, tech.color, 80);
@@ -1359,8 +1402,8 @@ function positionUnitInfo() {
 function renderUnitInfo() {
   const panel = $('#unit-info'), u = G.selectedPlaced;
   if (!u || !G.units.includes(u)) { panel.classList.add('hidden'); return; }
-  const def = UNIT_MAP[u.uid], level = u.level || 1, stats = unitStats(def, level), next = level < def.maxLevel ? unitStats(def, level + 1) : null, cost = next ? upgradeCost(def, level) : 0, refund = Math.floor((u.invested || 0) * .5);
-  panel.innerHTML = '<h3>' + def.name + '</h3><div class="info-sub">' + def.version + ' · уровень ' + level + '/' + def.maxLevel + '</div>' +
+  const def = UNIT_MAP[u.uid], level = u.level || 1, stats = unitStats(def, level, u), next = level < def.maxLevel ? unitStats(def, level + 1, u) : null, cost = next ? upgradeCost(def, level) : 0, refund = Math.floor((u.invested || 0) * .5);
+  panel.innerHTML = '<h3>' + def.name + '</h3><div class="info-sub">' + def.version + ' · уровень ' + level + '/' + def.maxLevel + (u.mahoraga ? ' · адаптация ' + u.mahoraga.attempts + '/9' : '') + '</div>' +
     '<table><tr><td>Урон</td><td>' + Math.round(stats.damage) + (next ? ' → ' + Math.round(next.damage) : '') + '</td></tr>' +
     '<tr><td>Радиус</td><td>' + Math.round(stats.range) + (next ? ' → ' + Math.round(next.range) : '') + '</td></tr>' +
     '<tr><td>КД</td><td>' + stats.cd.toFixed(2) + 'с' + (next ? ' → ' + next.cd.toFixed(2) + 'с' : '') + '</td></tr>' +
@@ -1408,7 +1451,41 @@ function updateEffects(dt) {
   for (const n of G.numbers) { n.life -= dt; n.y += n.vy * dt; } G.numbers = G.numbers.filter(n => n.life > 0);
   for (const r of G.rings) r.life -= dt; G.rings = G.rings.filter(r => r.life > 0);
   for (const b of G.beams) b.life -= dt; G.beams = G.beams.filter(b => b.life > 0);
-  for (const b of G.bolts) b.life -= dt; G.bolts = G.bolts.filter(b => b.life > 0); for (const e of G.techniques) e.life -= dt; G.techniques = G.techniques.filter(e => e.life > 0); G.shake = Math.max(0, G.shake - dt * 1.6);
+  for (const b of G.bolts) b.life -= dt; G.bolts = G.bolts.filter(b => b.life > 0); for (const e of G.techniques) e.life -= dt; G.techniques = G.techniques.filter(e => e.life > 0); if (G.adaptation) { G.adaptation.time += dt; if (G.adaptation.time > G.adaptation.duration + 1.25) G.adaptation = null; } G.shake = Math.max(0, G.shake - dt * 1.6);
+}
+function showMahoragaAdaptation(u, label, progress, progressValue) {
+  G.adaptation = { time: 0, duration: 1.15, label, progress, progressValue, color: '#fbbf24' };
+  burst(u.x, toScreenY(u.y) - 55, 24, '#fbbf24', 190); ring(u.x, toScreenY(u.y) - 20, 10, 72, '#fbbf24', 4);
+}
+function applyEnemyStun(u, source) {
+  if (u.uid !== 'mahoraga') { u.stunUntil = G.time + ENEMY_STUN_DURATION; return { stunned: true, adapted: false, parried: false }; }
+  const state = u.mahoraga || (u.mahoraga = { attempts: 0, damageBonus: 0, speedMul: 1, stunStage: 0 });
+  state.attempts++; const attempt = state.attempts;
+  let label = '', progress = '', progressValue = 0, stunned = false, parried = false;
+  if (attempt <= 3) {
+    state.stunStage = attempt; const duration = attempt === 1 ? 1 : attempt === 2 ? .5 : 0;
+    u.stunUntil = duration ? G.time + duration : 0; stunned = duration > 0;
+    label = attempt === 3 ? 'Адаптируется к стану · иммунитет' : 'Адаптируется к стану · ' + duration + ' сек'; progress = attempt + '/3'; progressValue = attempt / 3;
+  } else if (attempt <= 6) {
+    const stage = attempt - 3; state.damageBonus = stage * .25; parried = true;
+    label = 'Адаптируется к технике врага · урон +' + stage * 25 + '%'; progress = stage + '/3'; progressValue = stage / 3;
+  } else if (attempt <= 9) {
+    const stage = attempt - 6; state.speedMul = 1 - stage * .25; parried = true;
+    label = 'Адаптируется к технике врага · скорость −' + stage * 25 + '%'; progress = stage + '/3'; progressValue = stage / 3;
+  } else {
+    parried = true; label = 'Полная адаптация · атака отбита'; progress = 'READY'; progressValue = 1;
+  }
+  state.lastLabel = label; showMahoragaAdaptation(u, label, progress, progressValue);
+  return { stunned, adapted: true, parried };
+}
+function renderAdaptationHUD() {
+  const hud = $('#adaptation-hud'); if (!hud) return; const adaptation = G.adaptation;
+  if (!adaptation || adaptation.time > adaptation.duration + 1.25) { hud.classList.add('hidden'); return; }
+  hud.classList.remove('hidden'); $('#adaptation-text').textContent = adaptation.label; $('#adaptation-progress').textContent = adaptation.progress;
+  const cnv = $('#adaptation-wheel'), c = cnv.getContext('2d'), w = cnv.width, h = cnv.height, cx = w / 2, cy = h / 2, radius = Math.min(w, h) * .32;
+  c.clearRect(0, 0, w, h); c.save(); c.translate(cx, cy); c.rotate(adaptation.time * 5); c.strokeStyle = adaptation.color; c.shadowColor = adaptation.color; c.shadowBlur = 14; c.lineWidth = 4; c.beginPath(); c.arc(0, 0, radius, 0, TAU); c.stroke();
+  for (let i = 0; i < 8; i++) { const a = i * TAU / 8; c.beginPath(); c.moveTo(Math.cos(a) * radius * .35, Math.sin(a) * radius * .35); c.lineTo(Math.cos(a) * radius, Math.sin(a) * radius); c.stroke(); } c.restore();
+  c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = 5; c.beginPath(); c.arc(cx, cy, radius + 8, 0, TAU); c.stroke(); c.strokeStyle = adaptation.color; c.beginPath(); c.arc(cx, cy, radius + 8, -Math.PI / 2, -Math.PI / 2 + TAU * adaptation.progressValue); c.stroke();
 }
 function update(dt) {
   G.time += dt; if (G.waveActive) G.waveElapsed += dt;
@@ -1424,9 +1501,9 @@ function update(dt) {
     if (e.boss && !frozen && (G.difficulty === 'hard' || G.difficulty === 'madness' || G.difficulty === 'nightmare')) {
       e.specialCd -= dt;
       if (e.specialCd <= 0) {
-        e.specialCd = 6; e.attackAnim = .35; let stunned = 0;
-        for (const u of G.units) if (Math.hypot(u.x - e.x, u.y - e.y) < 190) { u.stunUntil = G.time + 2; stunned++; }
-        if (stunned) { ring(e.x, toScreenY(e.y), 10, 190, '#c084fc', 4); G.shake = .25; toast('Босс оглушил юнитов!'); }
+        e.specialCd = 6; e.attackAnim = .35; let stunned = 0, adapted = 0;
+        for (const u of G.units) if (Math.hypot(u.x - e.x, u.y - e.y) < 190) { const result = applyEnemyStun(u, e); if (result.stunned) stunned++; if (result.adapted) adapted++; }
+        if (stunned || adapted) { ring(e.x, toScreenY(e.y), 10, 190, adapted ? '#fbbf24' : '#c084fc', 4); G.shake = .25; if (stunned) toast('Босс оглушил юнитов!'); }
       }
     }
     if (!frozen) { let sp = e.speed; if (e.slowUntil > G.time) sp *= 1 - (e.slowFactor || .45); e.d += sp * dt; if (e.d >= G.totalLen) { e.dead = true; hurtBase(e.hp); continue; } }
@@ -1435,7 +1512,7 @@ function update(dt) {
   for (const u of G.units) {
     u.attackAnim = Math.max(0, (u.attackAnim || 0) - dt);
     if (u.stunUntil > G.time) { u.cd = Math.max(u.cd, .2); continue; }
-    u.cd -= dt; if (u.cd > 0) continue; const def = UNIT_MAP[u.uid], stats = unitStats(def, u.level || 1); let target = null, bestD = -1;
+    u.cd -= dt; if (u.cd > 0) continue; const def = UNIT_MAP[u.uid], stats = unitStats(def, u.level || 1, u); let target = null, bestD = -1;
     for (const e of G.enemies) if (!e.dead && dist2(u.x, u.y, e.x, e.y) <= stats.range * stats.range && e.d > bestD) { bestD = e.d; target = e; }
     if (target) { u.cd = stats.cd; fireUnit(u, def, target); }
   }
@@ -1484,6 +1561,9 @@ function drawTechniqueEffect(e) {
   if (e.style === 'slash' || e.style === 'katana') {
     ctx.lineWidth = 5 * (1 - t) + 1; ctx.beginPath(); ctx.moveTo(e.x1, e.y1); ctx.lineTo(e.x2, e.y2); ctx.stroke(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
     if (e.style === 'katana') { ctx.beginPath(); ctx.arc(e.x2, e.y2, 18 + 35 * t, e.angle - 1.2, e.angle + 1.2); ctx.stroke(); }
+  } else if (e.style === 'mahoraga') {
+    ctx.lineWidth = 5 * (1 - t) + 1; ctx.beginPath(); ctx.moveTo(e.x1, e.y1); ctx.lineTo(e.x2, e.y2); ctx.stroke(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+    const radius = 18 + 45 * t; ctx.strokeStyle = e.c; ctx.lineWidth = 3; for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + t * 4; ctx.beginPath(); ctx.moveTo(e.x2 + Math.cos(a) * radius * .35, e.y2 + Math.sin(a) * radius * .35 * TILT); ctx.lineTo(e.x2 + Math.cos(a) * radius, e.y2 + Math.sin(a) * radius * TILT); ctx.stroke(); } ctx.beginPath(); ctx.ellipse(e.x2, e.y2, radius, radius * TILT, 0, 0, TAU); ctx.stroke();
   } else if (e.style === 'shadows') {
     for (let i = 0; i < 3; i++) { const q = clamp(t + i * .16, 0, 1), sx = lerp(e.x1, e.x2, q), sy = lerp(e.y1, e.y2, q) + Math.sin(e.seed + i) * 8; ctx.fillStyle = '#111827'; ctx.beginPath(); ctx.arc(sx, sy, 7 - i, 0, TAU); ctx.fill(); ctx.strokeStyle = e.c; ctx.lineWidth = 2; ctx.stroke(); }
   } else if (e.style === 'needles' || e.style === 'ratio') {
@@ -1582,7 +1662,7 @@ function updateHUD() {
 }
 function gameLoop(ts) {
   if (!lastTs) lastTs = ts; const dt = Math.min(.05, (ts - lastTs) / 1000); lastTs = ts;
-  if (!G.paused) { if (!G.over) update(dt * G.speed); else updateEffects(dt * G.speed); } render(); updateHUD(); gameRaf = requestAnimationFrame(gameLoop);
+  if (!G.paused) { if (!G.over) update(dt * G.speed); else updateEffects(dt * G.speed); } render(); updateHUD(); renderAdaptationHUD(); gameRaf = requestAnimationFrame(gameLoop);
 }
 function startGameLoop() { stopGameLoop(); lastTs = 0; gameRaf = requestAnimationFrame(gameLoop); }
 function stopGameLoop() { if (gameRaf) cancelAnimationFrame(gameRaf); gameRaf = null; }
@@ -1590,7 +1670,7 @@ function startGame() {
   const req = matchRequirement(); if (!req.ok) { Sound.error(); toast(req.text); return; }
   G.mode = playMode; G.difficulty = playMode === 'endless' ? 'endless' : playDiff; G.mapId = playMap; G.map = MAPS[playMap]; setMapSegments();
   G.baseHP = G.baseMax = 1250; G.wave = 0; G.waveActive = false; G.spawnQueue = []; G.spawnTimer = 0; G.waveElapsed = 0; G.waveTotal = 0; G.waveResolved = 0; G.skipRequested = false;
-  G.enemies = []; G.units = []; G.projectiles = []; G.particles = []; G.numbers = []; G.beams = []; G.bolts = []; G.rings = []; G.techniques = []; G.selectedUnit = null; G.selectedSlot = null; G.selectedPlaced = null; G.placedCounts = {}; G.totalPlaced = 0; G.nextInstanceId = 1; G.money = 500 + DIFFICULTIES[G.difficulty].req * 100; hideUnitInfo();
+  G.enemies = []; G.units = []; G.projectiles = []; G.particles = []; G.numbers = []; G.beams = []; G.bolts = []; G.rings = []; G.techniques = []; G.adaptation = null; G.selectedUnit = null; G.selectedSlot = null; G.selectedPlaced = null; G.placedCounts = {}; G.totalPlaced = 0; G.nextInstanceId = 1; G.money = 500 + DIFFICULTIES[G.difficulty].req * 100; hideUnitInfo();
   G.speed = 1; G.paused = false; G.over = false; G.time = 0; G.shake = 0; G.kills = 0; G.nextWaveTimer = 5; G.autoSkip = meta.settings.autoSkip !== false; saveMeta();
   $('#pause-overlay').classList.add('hidden'); showOnly('game-screen'); fitCanvas(); renderUnitPanel(); startGameLoop(); updateHUD();
 }
