@@ -106,7 +106,7 @@
   .danger-btn{border-color:rgba(248,113,113,.6);color:#fecaca;}
 
   .token-pill{color:#f0abfc;border-color:rgba(240,171,252,.55);box-shadow:0 0 16px rgba(240,171,252,.22);}
-  .shop-card{padding:18px;border-radius:16px;border:1px solid rgba(240,171,252,.45);background:linear-gradient(145deg,rgba(76,29,149,.35),rgba(15,9,36,.85));text-align:center;max-width:900px;}.shop-visual{display:block;width:100%;height:auto;max-height:300px;border-radius:14px;border:1px solid rgba(248,113,113,.55);background:#3b0712;box-shadow:0 0 28px rgba(248,113,113,.25);}.unit-info-portrait{float:right;width:72px;height:72px;margin:0 0 6px 8px;border-radius:10px;background:rgba(0,0,0,.25);}
+  .shop-card{padding:18px;border-radius:16px;border:1px solid rgba(240,171,252,.45);background:linear-gradient(145deg,rgba(76,29,149,.35),rgba(15,9,36,.85));text-align:center;max-width:900px;}.shop-visual{display:block;width:100%;height:auto;max-height:300px;border-radius:14px;border:1px solid rgba(192,132,252,.55);background:#090515;box-shadow:0 0 28px rgba(168,85,247,.3);}.unit-info-portrait{float:right;width:72px;height:72px;margin:0 0 6px 8px;border-radius:10px;background:rgba(0,0,0,.25);}
   .shop-card h3{color:#f0abfc;font-size:22px;margin-bottom:8px;}.shop-card p{color:#c7d2fe;line-height:1.6;margin-bottom:12px;}
   .quest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;width:100%;}.quest-card{padding:12px;border-radius:12px;border:1px solid rgba(148,163,255,.35);background:rgba(0,0,0,.22);text-align:left;}.quest-card.done{border-color:#34d399;}.quest-card h3{font-size:14px;color:#fff;margin-bottom:5px;}.quest-card p{font-size:11px;color:#c7d2fe;line-height:1.45;}.quest-card .quest-reward{color:#fbbf24;font-weight:800;margin-top:7px;}.quest-bar{height:7px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px;}.quest-bar span{display:block;height:100%;background:linear-gradient(90deg,#a855f7,#67e8f9);}
 
@@ -223,7 +223,7 @@
   <div class="scroll-panel wide">
     <h2>🏪 Магазин проклятых токенов</h2>
     <div class="currency-pill token-pill">✦ <span data-tokens>0</span> проклятых токенов</div>
-    <div class="shop-card"><h3>Крейт десяти теней</h3><canvas id="shop-crate-canvas" class="shop-visual" width="900" height="300" role="img" aria-label="Крейт десяти теней и превью наград"></canvas><p>Стоимость: <b>25 токенов</b>.<br>90% — 10 токенов · 9% — Меги Фусигуро (мифик)<br>1% — Махорага (годли)</p><button id="shop-crate-btn" class="magic-btn">✦ Открыть за 25 токенов</button></div>
+    <div class="shop-card"><h3>Крейт «Десять теней»</h3><canvas id="shop-crate-canvas" class="shop-visual" width="900" height="300" role="img" aria-label="Крейт «Десять теней» и превью наград"></canvas><p>Стоимость: <b>25 токенов</b>.<br>90% — 10 токенов · 9% — Мегуми Фушигуро (мифик)<br>1% — Махорага (годли)</p><button id="shop-crate-btn" class="magic-btn">✦ Открыть за 25 токенов</button></div>
     <div id="shop-result" class="gacha-result">Токены даются за квесты и каждые 15 волн бесконечного режима.</div>
     <div class="btn-row"><button id="shop-back-btn" class="magic-btn ghost">← Назад</button></div>
   </div>
@@ -423,7 +423,7 @@ const UNITS = [
   U('nobara', 'Нобара Кугисаки', '1 сезон', 'common', 11, .75, 150, 'melee', '#f87171', '#7f1d1d', '#450a0a', '#fecaca'),
   U('todo', 'Тодороки', '1 сезон', 'uncommon', 16, 1.1, 120, 'melee', '#fbbf24', '#111827', '#1e293b', '#fde047'),
   U('maki', 'Маки Дзэнъин', '1 сезон', 'uncommon', 18, 1, 145, 'ranged', '#fb7185', '#111827', '#111827', '#f43f5e'),
-  U('megumi-spawner', 'Меги Фусигуро', 'Спавнер теней', 'mythic', 0, 0, 0, 'spawner', '#38bdf8', '#1f2937', '#111827', '#67e8f9'),
+  U('megumi-spawner', 'Мегуми Фушигуро', 'Спавнер теней', 'mythic', 0, 0, 0, 'spawner', '#38bdf8', '#1f2937', '#111827', '#67e8f9'),
   U('yuji-s1', 'Юджи Итораи', '1 сезон', 'rare', 28, 1.25, 135, 'melee', '#fb923c', '#111827', '#1e293b', '#fdba74'),
   U('yuji-clamp', 'Юджи Итораи', 'Cursed Clamp', 'rare', 36, 1.2, 145, 'aoe', '#a78bfa', '#111827', '#312e81', '#c4b5fd'),
   U('gojo-student', 'Годжо Сатору', 'ученик', 'rare', 32, 1.1, 155, 'ranged', '#67e8f9', '#f8fafc', '#0f172a', '#a5f3fc'),
@@ -733,34 +733,35 @@ function renderGachaResults(results) {
 }
 function closeGacha() { if (gachaSpin && gachaSpin.raf) cancelAnimationFrame(gachaSpin.raf); gachaSpin = null; $('#gacha-overlay').classList.add('hidden'); renderInventory(); renderPlay(); }
 
-function drawSpeakerBot(c, x, y, scale, time, accent) {
-  const walk = Math.sin(time * 8 + x) * 3; c.save(); c.translate(x, y); c.scale(scale, scale); c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.ellipse(0, 0, 25, 7, 0, 0, TAU); c.fill();
-  c.strokeStyle = '#111827'; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(-10, -20); c.lineTo(-14 + walk, 0); c.moveTo(10, -20); c.lineTo(14 - walk, 0); c.stroke();
-  const body = c.createLinearGradient(-25, -75, 25, -15); body.addColorStop(0, '#374151'); body.addColorStop(1, '#030712'); c.fillStyle = body; roundedRect(c, -25, -75, 50, 58, 10); c.fill(); c.strokeStyle = accent; c.lineWidth = 2; c.stroke();
-  c.fillStyle = '#111827'; c.beginPath(); c.arc(0, -82, 22, 0, TAU); c.fill(); c.strokeStyle = accent; c.lineWidth = 3; c.beginPath(); c.arc(0, -82, 15, 0, TAU); c.stroke(); c.fillStyle = accent; c.beginPath(); c.arc(0, -82, 6 + Math.sin(time * 5) * 1.5, 0, TAU); c.fill();
-  c.strokeStyle = '#374151'; c.lineWidth = 7; c.beginPath(); c.moveTo(-23, -60); c.lineTo(-38, -35 + walk); c.moveTo(23, -60); c.lineTo(38, -35 - walk); c.stroke(); c.restore();
+function drawShadowWisp(c, x, y, scale, time, index) {
+  const bob = Math.sin(time * 2 + index) * 4; c.save(); c.translate(x, y + bob); c.scale(scale, scale); c.globalAlpha = .72; c.fillStyle = index % 2 ? '#67e8f9' : '#c084fc'; c.shadowColor = c.fillStyle; c.shadowBlur = 12;
+  c.beginPath(); c.arc(0, -28, 8, 0, TAU); c.fill(); c.beginPath(); c.moveTo(-10, -20); c.quadraticCurveTo(-18, 5, -5, 18); c.quadraticCurveTo(0, 5, 5, 18); c.quadraticCurveTo(18, 5, 10, -20); c.closePath(); c.fill(); c.shadowBlur = 0; c.fillStyle = '#111827'; c.beginPath(); c.arc(-3, -29, 1.5, 0, TAU); c.arc(3, -29, 1.5, 0, TAU); c.fill(); c.restore();
 }
 function drawShopCrate(c, x, y, scale, time) {
-  c.save(); c.translate(x, y); c.scale(scale, scale); const pulse = 1 + Math.sin(time * 3) * .025; c.scale(pulse, pulse); c.fillStyle = 'rgba(0,0,0,.45)'; c.beginPath(); c.ellipse(0, 5, 105, 20, 0, 0, TAU); c.fill();
-  const body = c.createLinearGradient(-80, -150, 80, 0); body.addColorStop(0, '#4b5563'); body.addColorStop(.45, '#111827'); body.addColorStop(1, '#030712'); c.fillStyle = body; roundedRect(c, -82, -145, 164, 140, 18); c.fill(); c.strokeStyle = '#f87171'; c.lineWidth = 3; c.stroke();
-  c.fillStyle = '#1f2937'; roundedRect(c, -105, -135, 30, 120, 8); c.fill(); roundedRect(c, 75, -135, 30, 120, 8); c.fill(); c.fillStyle = '#f87171'; for (const side of [-1, 1]) { c.beginPath(); c.arc(side * 90, -105, 9, 0, TAU); c.fill(); c.beginPath(); c.arc(side * 90, -65, 9, 0, TAU); c.fill(); }
-  c.fillStyle = '#374151'; c.beginPath(); c.moveTo(-82, -145); c.lineTo(-55, -175); c.lineTo(65, -175); c.lineTo(82, -145); c.closePath(); c.fill(); c.strokeStyle = '#9ca3af'; c.lineWidth = 2; c.stroke();
-  for (const side of [-1, 1]) { const glow = c.createRadialGradient(side * 38, -80, 3, side * 38, -80, 34); glow.addColorStop(0, '#fecaca'); glow.addColorStop(.35, '#ef4444'); glow.addColorStop(1, '#450a0a'); c.fillStyle = glow; c.beginPath(); c.arc(side * 38, -80, 31, 0, TAU); c.fill(); c.strokeStyle = '#f87171'; c.lineWidth = 3; c.stroke(); }
-  c.fillStyle = '#f87171'; c.shadowColor = '#ef4444'; c.shadowBlur = 18; c.beginPath(); c.arc(0, -35, 10 + Math.sin(time * 4) * 2, 0, TAU); c.fill(); c.shadowBlur = 0; c.restore();
+  c.save(); c.translate(x, y); c.scale(scale, scale);
+  for (let i = 0; i < 10; i++) { const a = i * TAU / 10, px = Math.cos(a) * 105, py = -82 + Math.sin(a) * 48; drawShadowWisp(c, px, py, .48, time, i); }
+  const aura = c.createRadialGradient(0, -75, 5, 0, -75, 120); aura.addColorStop(0, 'rgba(192,132,252,.38)'); aura.addColorStop(1, 'rgba(103,232,249,0)'); c.fillStyle = aura; c.beginPath(); c.arc(0, -75, 120, 0, TAU); c.fill();
+  c.fillStyle = 'rgba(0,0,0,.5)'; c.beginPath(); c.ellipse(0, 5, 100, 18, 0, 0, TAU); c.fill();
+  const body = c.createLinearGradient(-75, -145, 75, 0); body.addColorStop(0, '#312e81'); body.addColorStop(.45, '#111827'); body.addColorStop(1, '#030712'); c.fillStyle = body; c.beginPath(); c.moveTo(-72, -140); c.lineTo(72, -140); c.lineTo(84, -15); c.lineTo(55, 0); c.lineTo(-55, 0); c.lineTo(-84, -15); c.closePath(); c.fill(); c.strokeStyle = '#67e8f9'; c.lineWidth = 2; c.stroke();
+  c.fillStyle = '#1e1b4b'; c.beginPath(); c.moveTo(-72, -140); c.lineTo(-48, -172); c.lineTo(55, -172); c.lineTo(72, -140); c.closePath(); c.fill(); c.strokeStyle = '#c084fc'; c.lineWidth = 2; c.stroke();
+  c.fillStyle = '#090515'; roundedRect(c, -55, -120, 110, 82, 10); c.fill(); c.strokeStyle = '#a855f7'; c.lineWidth = 2; c.stroke();
+  c.save(); c.translate(0, -79); c.rotate(time * .35); c.strokeStyle = '#67e8f9'; c.lineWidth = 4; c.shadowColor = '#67e8f9'; c.shadowBlur = 14; c.beginPath(); c.moveTo(-22, -22); c.lineTo(22, 22); c.moveTo(22, -22); c.lineTo(-22, 22); c.stroke(); c.shadowBlur = 0; for (let i = 0; i < 10; i++) { const a = i * TAU / 10; c.fillStyle = i % 2 ? '#c084fc' : '#67e8f9'; c.beginPath(); c.arc(Math.cos(a) * 34, Math.sin(a) * 34, 3, 0, TAU); c.fill(); } c.restore();
+  c.fillStyle = '#c084fc'; for (let i = 0; i < 5; i++) { roundedRect(c, -45 + i * 22, -28, 12, 18, 4); c.fill(); }
+  c.restore();
 }
 function drawTokenIcon(c, x, y, radius) {
   const g = c.createRadialGradient(x - radius * .3, y - radius * .3, 2, x, y, radius); g.addColorStop(0, '#fef08a'); g.addColorStop(.5, '#fbbf24'); g.addColorStop(1, '#a855f7'); c.fillStyle = g; c.beginPath(); c.arc(x, y, radius, 0, TAU); c.fill(); c.strokeStyle = '#fef08a'; c.lineWidth = 3; c.stroke(); c.fillStyle = '#451a03'; c.font = 'bold ' + Math.round(radius) + 'px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('✦', x, y + 2);
 }
-function renderShopVisuals() {
-  const cnv = $('#shop-crate-canvas'); if (!cnv) return; const c = cnv.getContext('2d'), w = cnv.width, h = cnv.height; c.clearRect(0, 0, w, h);
-  const bg = c.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#450a0a'); bg.addColorStop(.55, '#9f1239'); bg.addColorStop(1, '#3b0712'); c.fillStyle = bg; c.fillRect(0, 0, w, h);
-  c.fillStyle = 'rgba(255,255,255,.08)'; for (let i = 0; i < 14; i++) { c.beginPath(); c.arc((i * 83) % w, (i * 47) % h, 2 + i % 3, 0, TAU); c.fill(); }
-  drawSpeakerBot(c, 55, 275, .72, 0, '#f87171'); drawSpeakerBot(c, 295, 275, .72, 0, '#f87171'); drawShopCrate(c, 175, 265, 1.05, 0);
-  c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.font = 'bold 22px system-ui'; c.fillText('КРЕЙТ ДЕСЯТИ ТЕНЕЙ', 590, 28);
-  const rewards = [{ x: 450, label: '90% · +10 токенов', unit: null }, { x: 640, label: '9% · Меги', unit: UNIT_MAP['megumi-spawner'] }, { x: 830, label: '1% · Махорага', unit: UNIT_MAP.mahoraga }];
+function renderShopVisuals(time) {
+  time = time || 0; const cnv = $('#shop-crate-canvas'); if (!cnv) return; const c = cnv.getContext('2d'), w = cnv.width, h = cnv.height; c.clearRect(0, 0, w, h);
+  const bg = c.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#090515'); bg.addColorStop(.55, '#1e1b4b'); bg.addColorStop(1, '#312e81'); c.fillStyle = bg; c.fillRect(0, 0, w, h);
+  c.fillStyle = 'rgba(103,232,249,.18)'; for (let i = 0; i < 24; i++) { c.beginPath(); c.arc((i * 83) % w, (i * 47) % h, 1 + i % 3, 0, TAU); c.fill(); }
+  drawShopCrate(c, 175, 265, 1.05, time);
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#e9d5ff'; c.font = 'bold 24px system-ui'; c.fillText('ДЕСЯТЬ ТЕНЕЙ', 590, 27); c.fillStyle = '#67e8f9'; c.font = 'bold 12px system-ui'; c.fillText('ТЕХНИКА МЕГУМИ ФУШИГУРО', 590, 51);
+  const rewards = [{ x: 450, label: '90% · +10 токенов', unit: null }, { x: 640, label: '9% · Мегуми', unit: UNIT_MAP['megumi-spawner'] }, { x: 830, label: '1% · Махорага', unit: UNIT_MAP.mahoraga }];
   for (const reward of rewards) {
-    const x = reward.x, y = 145, r = 64, glow = c.createRadialGradient(x, y, 5, x, y, r); glow.addColorStop(0, '#f0abfc'); glow.addColorStop(1, '#6b21a8'); c.fillStyle = glow; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.strokeStyle = '#f5d0fe'; c.lineWidth = 3; c.stroke();
-    c.save(); c.beginPath(); c.arc(x, y, r - 3, 0, TAU); c.clip(); if (reward.unit) drawCharacterModel(c, reward.unit, x, y + 58, .95, 0, { still: true, aura: false }); else drawTokenIcon(c, x, y, 35); c.restore();
+    const x = reward.x, y = 145, r = 64, glow = c.createRadialGradient(x, y, 5, x, y, r); glow.addColorStop(0, '#67e8f9'); glow.addColorStop(.45, '#6d28d9'); glow.addColorStop(1, '#090515'); c.fillStyle = glow; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.strokeStyle = '#c084fc'; c.lineWidth = 3; c.stroke();
+    c.save(); c.beginPath(); c.arc(x, y, r - 3, 0, TAU); c.clip(); if (reward.unit) drawCharacterModel(c, reward.unit, x, y + 58, .95, time, { still: true, aura: false }); else drawTokenIcon(c, x, y, 35); c.restore();
     c.fillStyle = '#fff'; c.font = 'bold 15px system-ui'; c.fillText(reward.label, x, 235);
   }
 }
@@ -967,10 +968,26 @@ function drawMahoragaUnit(c, entity, x, y, scale, time, options) {
   c.save(); c.translate(24, -25); c.rotate(-m.swing * 1.1); c.strokeStyle = gold; c.lineWidth = 4; c.shadowColor = gold; c.shadowBlur = 14; c.beginPath(); c.moveTo(0, 0); c.lineTo(18, -72); c.stroke(); c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(2, -4); c.lineTo(18, -70); c.stroke(); c.shadowBlur = 0; c.restore();
   c.save(); c.translate(0, -108); c.rotate(time * 2); c.strokeStyle = gold; c.lineWidth = 2.5; c.shadowColor = gold; c.shadowBlur = 12; c.beginPath(); c.arc(0, 0, 11, 0, TAU); c.stroke(); for (let i = 0; i < 8; i++) { const a = i * TAU / 8; c.beginPath(); c.moveTo(Math.cos(a) * 4, Math.sin(a) * 4); c.lineTo(Math.cos(a) * 11, Math.sin(a) * 11); c.stroke(); } c.shadowBlur = 0; c.restore(); c.restore();
 }
+function drawMegumiUnit(c, entity, x, y, scale, time, options) {
+  const m = heroMotion(c, entity, x, y, scale, time, options), navy = '#111827', navyLight = '#1f2937', gold = '#fbbf24', skin = '#f2c9a0', hair = '#030712';
+  c.fillStyle = navy; roundedRect(c, -12 + m.walk * 3, -29, 10, 29, 3); c.fill(); roundedRect(c, 2 - m.walk * 3, -29, 10, 29, 3); c.fill();
+  c.fillStyle = '#78350f'; roundedRect(c, -14 + m.walk * 3, -7, 14, 7, 2); c.fill(); roundedRect(c, 1 - m.walk * 3, -7, 14, 7, 2); c.fill(); c.fillStyle = '#a16207'; c.fillRect(-13 + m.walk * 3, -5, 12, 2); c.fillRect(2 - m.walk * 3, -5, 12, 2);
+  const jacket = c.createLinearGradient(-20, -64, 20, -23); jacket.addColorStop(0, navyLight); jacket.addColorStop(1, navy); c.fillStyle = jacket; c.beginPath(); c.moveTo(-18, -63); c.lineTo(18, -63); c.lineTo(22, -25); c.lineTo(-22, -25); c.closePath(); c.fill(); c.strokeStyle = '#030712'; c.lineWidth = 2; c.stroke();
+  c.fillStyle = navyLight; roundedRect(c, -23, -59, 8, 35, 3); c.fill(); roundedRect(c, 15, -59, 8, 35, 3); c.fill(); c.fillStyle = skin; c.beginPath(); c.arc(-19, -23, 4, 0, TAU); c.fill(); c.beginPath(); c.arc(19, -23, 4, 0, TAU); c.fill();
+  c.fillStyle = navy; roundedRect(c, -17, -73, 34, 19, 5); c.fill(); c.strokeStyle = '#030712'; c.lineWidth = 2; c.stroke(); c.fillStyle = gold; c.beginPath(); c.arc(-12, -63, 2.5, 0, TAU); c.fill(); c.beginPath(); c.arc(12, -63, 2.5, 0, TAU); c.fill(); c.beginPath(); c.arc(14, -47, 2.5, 0, TAU); c.fill();
+  c.fillStyle = hair; c.beginPath(); c.arc(0, -84, 19, 0, TAU); c.fill();
+  for (let i = 0; i < 13; i++) { const a = Math.PI + i * Math.PI / 12, inner = 14, outer = 27 + (i % 3) * 4; c.beginPath(); c.moveTo(Math.cos(a - .12) * inner, -84 + Math.sin(a - .12) * inner); c.lineTo(Math.cos(a) * outer, -84 + Math.sin(a) * outer); c.lineTo(Math.cos(a + .12) * inner, -84 + Math.sin(a + .12) * inner); c.closePath(); c.fill(); }
+  for (const side of [-1, 1]) { c.beginPath(); c.moveTo(side * 13, -91); c.lineTo(side * 29, -78); c.lineTo(side * 15, -73); c.closePath(); c.fill(); }
+  c.fillStyle = skin; c.beginPath(); c.ellipse(0, -82, 14, 17, 0, 0, TAU); c.fill(); c.beginPath(); c.arc(-14, -82, 3, 0, TAU); c.fill(); c.beginPath(); c.arc(14, -82, 3, 0, TAU); c.fill();
+  c.fillStyle = hair; c.beginPath(); c.moveTo(-14, -94); c.lineTo(-4, -101); c.lineTo(-2, -88); c.lineTo(5, -99); c.lineTo(7, -87); c.lineTo(15, -94); c.lineTo(12, -79); c.lineTo(4, -87); c.lineTo(-3, -80); c.lineTo(-8, -89); c.closePath(); c.fill();
+  c.strokeStyle = '#111827'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-10, -86); c.lineTo(-3, -84); c.moveTo(3, -84); c.lineTo(10, -86); c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.ellipse(-6, -81, 3.5, 2, 0, 0, TAU); c.fill(); c.beginPath(); c.ellipse(6, -81, 3.5, 2, 0, 0, TAU); c.fill(); c.fillStyle = '#111827'; c.beginPath(); c.arc(-6, -81, 1.5, 0, TAU); c.fill(); c.beginPath(); c.arc(6, -81, 1.5, 0, TAU); c.fill(); c.strokeStyle = '#9f7062'; c.lineWidth = 1; c.beginPath(); c.moveTo(-3, -72); c.lineTo(4, -72); c.stroke();
+  c.save(); c.translate(21, -42); c.rotate(-m.swing * 1.2); c.strokeStyle = '#67e8f9'; c.lineWidth = 2; c.globalAlpha = .65 + (options.attack || 0) * .35; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(18, -18, 27, -38); c.stroke(); c.fillStyle = '#c084fc'; c.beginPath(); c.arc(27, -38, 4 + (options.attack || 0) * 3, 0, TAU); c.fill(); c.restore(); c.restore();
+}
 function drawCharacterModel(c, entity, x, y, scale, time, options) {
   options = options || {}; const id = entity.id || '';
   if (options.shadow) { drawGenericCharacterModel(c, entity, x, y, scale, time, options); return; }
   if (id === 'mahoraga') { drawMahoragaUnit(c, entity, x, y, scale, time, options); return; }
+  if (id === 'megumi-spawner' || id === 'megumi' || id === 'megumi-s2') { drawMegumiUnit(c, entity, x, y, scale, time, options); return; }
   if (id === 'panda') { drawPandaUnit(c, entity, x, y, scale, time, options); return; }
   if (id.indexOf('gojo') === 0) { drawGojoUnit(c, entity, x, y, scale, time, options); return; }
   if (id.indexOf('sukuna') === 0) { drawSukunaUnit(c, entity, x, y, scale, time, options); return; }
