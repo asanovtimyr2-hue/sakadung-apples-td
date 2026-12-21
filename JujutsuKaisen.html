@@ -737,26 +737,26 @@ function drawShadowWisp(c, x, y, scale, time, index) {
   const bob = Math.sin(time * 2 + index) * 4; c.save(); c.translate(x, y + bob); c.scale(scale, scale); c.globalAlpha = .72; c.fillStyle = index % 2 ? '#67e8f9' : '#c084fc'; c.shadowColor = c.fillStyle; c.shadowBlur = 12;
   c.beginPath(); c.arc(0, -28, 8, 0, TAU); c.fill(); c.beginPath(); c.moveTo(-10, -20); c.quadraticCurveTo(-18, 5, -5, 18); c.quadraticCurveTo(0, 5, 5, 18); c.quadraticCurveTo(18, 5, 10, -20); c.closePath(); c.fill(); c.shadowBlur = 0; c.fillStyle = '#111827'; c.beginPath(); c.arc(-3, -29, 1.5, 0, TAU); c.arc(3, -29, 1.5, 0, TAU); c.fill(); c.restore();
 }
-function drawShopCrate(c, x, y, scale, time) {
-  c.save(); c.translate(x, y); c.scale(scale, scale);
+function drawShopCrate(c, x, y, scale, time, openProgress) {
+  const open = clamp(openProgress || 0, 0, 1); c.save(); c.translate(x, y); c.scale(scale, scale);
   for (let i = 0; i < 10; i++) { const a = i * TAU / 10, px = Math.cos(a) * 105, py = -82 + Math.sin(a) * 48; drawShadowWisp(c, px, py, .48, time, i); }
   const aura = c.createRadialGradient(0, -75, 5, 0, -75, 120); aura.addColorStop(0, 'rgba(192,132,252,.38)'); aura.addColorStop(1, 'rgba(103,232,249,0)'); c.fillStyle = aura; c.beginPath(); c.arc(0, -75, 120, 0, TAU); c.fill();
   c.fillStyle = 'rgba(0,0,0,.5)'; c.beginPath(); c.ellipse(0, 5, 100, 18, 0, 0, TAU); c.fill();
   const body = c.createLinearGradient(-75, -145, 75, 0); body.addColorStop(0, '#312e81'); body.addColorStop(.45, '#111827'); body.addColorStop(1, '#030712'); c.fillStyle = body; c.beginPath(); c.moveTo(-72, -140); c.lineTo(72, -140); c.lineTo(84, -15); c.lineTo(55, 0); c.lineTo(-55, 0); c.lineTo(-84, -15); c.closePath(); c.fill(); c.strokeStyle = '#67e8f9'; c.lineWidth = 2; c.stroke();
-  c.fillStyle = '#1e1b4b'; c.beginPath(); c.moveTo(-72, -140); c.lineTo(-48, -172); c.lineTo(55, -172); c.lineTo(72, -140); c.closePath(); c.fill(); c.strokeStyle = '#c084fc'; c.lineWidth = 2; c.stroke();
-  c.fillStyle = '#090515'; roundedRect(c, -55, -120, 110, 82, 10); c.fill(); c.strokeStyle = '#a855f7'; c.lineWidth = 2; c.stroke();
+  if (open > 0) { const portal = c.createRadialGradient(0, -105, 3, 0, -105, 65); portal.addColorStop(0, '#e9d5ff'); portal.addColorStop(.35, '#a855f7'); portal.addColorStop(1, 'rgba(9,5,21,0)'); c.fillStyle = portal; c.beginPath(); c.ellipse(0, -105, 62 * open, 35 * open, 0, 0, TAU); c.fill(); for (let i = 0; i < 5; i++) drawShadowWisp(c, (i - 2) * 20, -100 - open * 35, .3 + open * .18, time, i); }
+  c.save(); c.translate(0, -140); c.rotate(-open * .35); c.translate(0, 140 - open * 45); c.fillStyle = '#1e1b4b'; c.beginPath(); c.moveTo(-72, -140); c.lineTo(-48, -172); c.lineTo(55, -172); c.lineTo(72, -140); c.closePath(); c.fill(); c.strokeStyle = '#c084fc'; c.lineWidth = 2; c.stroke(); c.restore();
+  c.save(); c.globalAlpha = 1 - open; c.fillStyle = '#090515'; roundedRect(c, -55, -120, 110, 82, 10); c.fill(); c.strokeStyle = '#a855f7'; c.lineWidth = 2; c.stroke();
   c.save(); c.translate(0, -79); c.rotate(time * .35); c.strokeStyle = '#67e8f9'; c.lineWidth = 4; c.shadowColor = '#67e8f9'; c.shadowBlur = 14; c.beginPath(); c.moveTo(-22, -22); c.lineTo(22, 22); c.moveTo(22, -22); c.lineTo(-22, 22); c.stroke(); c.shadowBlur = 0; for (let i = 0; i < 10; i++) { const a = i * TAU / 10; c.fillStyle = i % 2 ? '#c084fc' : '#67e8f9'; c.beginPath(); c.arc(Math.cos(a) * 34, Math.sin(a) * 34, 3, 0, TAU); c.fill(); } c.restore();
-  c.fillStyle = '#c084fc'; for (let i = 0; i < 5; i++) { roundedRect(c, -45 + i * 22, -28, 12, 18, 4); c.fill(); }
-  c.restore();
+  c.fillStyle = '#c084fc'; for (let i = 0; i < 5; i++) { roundedRect(c, -45 + i * 22, -28, 12, 18, 4); c.fill(); } c.restore(); c.restore();
 }
 function drawTokenIcon(c, x, y, radius) {
   const g = c.createRadialGradient(x - radius * .3, y - radius * .3, 2, x, y, radius); g.addColorStop(0, '#fef08a'); g.addColorStop(.5, '#fbbf24'); g.addColorStop(1, '#a855f7'); c.fillStyle = g; c.beginPath(); c.arc(x, y, radius, 0, TAU); c.fill(); c.strokeStyle = '#fef08a'; c.lineWidth = 3; c.stroke(); c.fillStyle = '#451a03'; c.font = 'bold ' + Math.round(radius) + 'px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('✦', x, y + 2);
 }
-function renderShopVisuals(time) {
-  time = time || 0; const cnv = $('#shop-crate-canvas'); if (!cnv) return; const c = cnv.getContext('2d'), w = cnv.width, h = cnv.height; c.clearRect(0, 0, w, h);
+function renderShopVisuals(time, openProgress) {
+  time = time || 0; openProgress = openProgress || 0; const cnv = $('#shop-crate-canvas'); if (!cnv) return; const c = cnv.getContext('2d'), w = cnv.width, h = cnv.height; c.clearRect(0, 0, w, h);
   const bg = c.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#090515'); bg.addColorStop(.55, '#1e1b4b'); bg.addColorStop(1, '#312e81'); c.fillStyle = bg; c.fillRect(0, 0, w, h);
   c.fillStyle = 'rgba(103,232,249,.18)'; for (let i = 0; i < 24; i++) { c.beginPath(); c.arc((i * 83) % w, (i * 47) % h, 1 + i % 3, 0, TAU); c.fill(); }
-  drawShopCrate(c, 175, 265, 1.05, time);
+  drawShopCrate(c, 175, 265, 1.05, time, openProgress);
   c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#e9d5ff'; c.font = 'bold 24px system-ui'; c.fillText('ДЕСЯТЬ ТЕНЕЙ', 590, 27); c.fillStyle = '#67e8f9'; c.font = 'bold 12px system-ui'; c.fillText('ТЕХНИКА МЕГУМИ ФУШИГУРО', 590, 51);
   const rewards = [{ x: 450, label: '90% · +10 токенов', unit: null }, { x: 640, label: '9% · Мегуми', unit: UNIT_MAP['megumi-spawner'] }, { x: 830, label: '1% · Махорага', unit: UNIT_MAP.mahoraga }];
   for (const reward of rewards) {
@@ -765,13 +765,27 @@ function renderShopVisuals(time) {
     c.fillStyle = '#fff'; c.font = 'bold 15px system-ui'; c.fillText(reward.label, x, 235);
   }
 }
-function openShopCrate() {
-  if (meta.tokens < 25) { Sound.error(); toast('Нужно 25 проклятых токенов'); return; }
-  const roll = Math.random() * 100; meta.tokens -= 25; let result = '';
+let shopCrateAnimation = null;
+function resolveShopCrate(roll) {
+  let result = '';
   if (roll < 90) { meta.tokens += 10; result = '<b>✦ +10 проклятых токенов</b>'; }
   else if (roll < 99) { const unit = UNIT_MAP['megumi-spawner']; meta.owned[unit.id] = (meta.owned[unit.id] || 0) + 1; result = '<canvas width="140" height="140" data-unit="' + unit.id + '"></canvas><div><b class="rarity-mythic">' + unit.name + ' · ' + unit.version + '</b></div>'; }
   else { const unit = UNIT_MAP.mahoraga; meta.owned[unit.id] = (meta.owned[unit.id] || 0) + 1; result = '<canvas width="140" height="140" data-unit="' + unit.id + '"></canvas><div><b class="rarity-godly">' + unit.name + ' · ' + unit.version + '</b></div>'; }
-  saveMeta(); updateCurrencyUI(); $('#shop-result').innerHTML = result; paintUnitCanvases($('#shop-result')); Sound.win();
+  saveMeta(); updateCurrencyUI(); $('#shop-result').innerHTML = result; paintUnitCanvases($('#shop-result')); $('#shop-crate-btn').disabled = false; Sound.win();
+}
+function animateShopCrate(ts) {
+  const animation = shopCrateAnimation; if (!animation) return;
+  const progress = clamp((ts - animation.start) / animation.duration, 0, 1); renderShopVisuals(progress * 2, progress);
+  if (progress < 1) { animation.raf = requestAnimationFrame(animateShopCrate); return; }
+  shopCrateAnimation = null; resolveShopCrate(animation.roll); renderShopVisuals(0, 1);
+}
+function openShopCrate() {
+  if (shopCrateAnimation) return;
+  if (meta.tokens < 25) { Sound.error(); toast('Нужно 25 проклятых токенов'); return; }
+  meta.tokens -= 25; saveMeta(); updateCurrencyUI();
+  shopCrateAnimation = { start: performance.now(), duration: 1400, roll: Math.random() * 100, raf: null };
+  $('#shop-crate-btn').disabled = true; $('#shop-result').textContent = 'Крейт открывается...'; renderShopVisuals(0, 0);
+  shopCrateAnimation.raf = requestAnimationFrame(animateShopCrate);
 }
 
 /* ---------- settings and local admin panel ---------- */
@@ -976,12 +990,12 @@ function drawMegumiUnit(c, entity, x, y, scale, time, options) {
   c.fillStyle = navyLight; roundedRect(c, -23, -59, 8, 35, 3); c.fill(); roundedRect(c, 15, -59, 8, 35, 3); c.fill(); c.fillStyle = skin; c.beginPath(); c.arc(-19, -23, 4, 0, TAU); c.fill(); c.beginPath(); c.arc(19, -23, 4, 0, TAU); c.fill();
   c.fillStyle = navy; roundedRect(c, -17, -73, 34, 19, 5); c.fill(); c.strokeStyle = '#030712'; c.lineWidth = 2; c.stroke(); c.fillStyle = gold; c.beginPath(); c.arc(-12, -63, 2.5, 0, TAU); c.fill(); c.beginPath(); c.arc(12, -63, 2.5, 0, TAU); c.fill(); c.beginPath(); c.arc(14, -47, 2.5, 0, TAU); c.fill();
   c.fillStyle = hair; c.beginPath(); c.arc(0, -84, 19, 0, TAU); c.fill();
-  for (let i = 0; i < 13; i++) { const a = Math.PI + i * Math.PI / 12, inner = 14, outer = 27 + (i % 3) * 4; c.beginPath(); c.moveTo(Math.cos(a - .12) * inner, -84 + Math.sin(a - .12) * inner); c.lineTo(Math.cos(a) * outer, -84 + Math.sin(a) * outer); c.lineTo(Math.cos(a + .12) * inner, -84 + Math.sin(a + .12) * inner); c.closePath(); c.fill(); }
-  for (const side of [-1, 1]) { c.beginPath(); c.moveTo(side * 13, -91); c.lineTo(side * 29, -78); c.lineTo(side * 15, -73); c.closePath(); c.fill(); }
+  for (let i = 0; i < 10; i++) { const a = Math.PI + i * Math.PI / 9, inner = 15, outer = 22 + (i % 3) * 2; c.beginPath(); c.moveTo(Math.cos(a - .12) * inner, -84 + Math.sin(a - .12) * inner); c.lineTo(Math.cos(a) * outer, -84 + Math.sin(a) * outer); c.lineTo(Math.cos(a + .12) * inner, -84 + Math.sin(a + .12) * inner); c.closePath(); c.fill(); }
+  for (const side of [-1, 1]) { c.beginPath(); c.moveTo(side * 13, -91); c.lineTo(side * 24, -78); c.lineTo(side * 15, -73); c.closePath(); c.fill(); }
   c.fillStyle = skin; c.beginPath(); c.ellipse(0, -82, 14, 17, 0, 0, TAU); c.fill(); c.beginPath(); c.arc(-14, -82, 3, 0, TAU); c.fill(); c.beginPath(); c.arc(14, -82, 3, 0, TAU); c.fill();
   c.fillStyle = hair; c.beginPath(); c.moveTo(-14, -94); c.lineTo(-4, -101); c.lineTo(-2, -88); c.lineTo(5, -99); c.lineTo(7, -87); c.lineTo(15, -94); c.lineTo(12, -79); c.lineTo(4, -87); c.lineTo(-3, -80); c.lineTo(-8, -89); c.closePath(); c.fill();
   c.strokeStyle = '#111827'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-10, -86); c.lineTo(-3, -84); c.moveTo(3, -84); c.lineTo(10, -86); c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.ellipse(-6, -81, 3.5, 2, 0, 0, TAU); c.fill(); c.beginPath(); c.ellipse(6, -81, 3.5, 2, 0, 0, TAU); c.fill(); c.fillStyle = '#111827'; c.beginPath(); c.arc(-6, -81, 1.5, 0, TAU); c.fill(); c.beginPath(); c.arc(6, -81, 1.5, 0, TAU); c.fill(); c.strokeStyle = '#9f7062'; c.lineWidth = 1; c.beginPath(); c.moveTo(-3, -72); c.lineTo(4, -72); c.stroke();
-  c.save(); c.translate(21, -42); c.rotate(-m.swing * 1.2); c.strokeStyle = '#67e8f9'; c.lineWidth = 2; c.globalAlpha = .65 + (options.attack || 0) * .35; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(18, -18, 27, -38); c.stroke(); c.fillStyle = '#c084fc'; c.beginPath(); c.arc(27, -38, 4 + (options.attack || 0) * 3, 0, TAU); c.fill(); c.restore(); c.restore();
+  c.restore();
 }
 function drawCharacterModel(c, entity, x, y, scale, time, options) {
   options = options || {}; const id = entity.id || '';
