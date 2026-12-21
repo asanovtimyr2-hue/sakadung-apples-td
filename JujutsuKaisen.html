@@ -893,7 +893,9 @@ function heroMotion(c, entity, x, y, scale, time, options) {
   c.translate(swing * 5 + walk * 2, bob); c.rotate(walk * .025); return { seed, swing, walk };
 }
 function drawHeroUnit(c, entity, x, y, scale, time, options) {
-  const id = entity.id || '', m = heroMotion(c, entity, x, y, scale, time, options), hair = entity.hair || '#111827', outfit = entity.outfit || '#1e293b', accent = entity.accent || '#c4b5fd', skin = entity.skin || '#f2c9a0';
+  const id = entity.id || '';
+  if (id === 'megumi-spawner' || id === 'megumi' || id === 'megumi-s2') { drawMegumiUnit(c, entity, x, y, scale, time, options); return; }
+  const m = heroMotion(c, entity, x, y, scale, time, options), hair = entity.hair || '#111827', outfit = entity.outfit || '#1e293b', accent = entity.accent || '#c4b5fd', skin = entity.skin || '#f2c9a0';
   const yuji = id.indexOf('yuji') === 0, megumi = id.indexOf('megumi') === 0, nobara = id === 'nobara', todo = id === 'todo', maki = id === 'maki', nanami = id === 'nanami', inumaki = id === 'inumaki', yuta = id === 'yuta', choso = id === 'choso';
   c.fillStyle = '#111827'; roundedRect(c, -10 + m.walk * 3, -22, 8, 22, 3); c.fill(); roundedRect(c, 2 - m.walk * 3, -22, 8, 22, 3); c.fill(); c.fillStyle = accent; roundedRect(c, -12 + m.walk * 3, -4, 11, 5, 2); c.fill(); roundedRect(c, 1 - m.walk * 3, -4, 11, 5, 2); c.fill();
   c.fillStyle = hair;
@@ -989,11 +991,10 @@ function drawMegumiUnit(c, entity, x, y, scale, time, options) {
   const jacket = c.createLinearGradient(-20, -64, 20, -23); jacket.addColorStop(0, navyLight); jacket.addColorStop(1, navy); c.fillStyle = jacket; c.beginPath(); c.moveTo(-18, -63); c.lineTo(18, -63); c.lineTo(22, -25); c.lineTo(-22, -25); c.closePath(); c.fill(); c.strokeStyle = '#030712'; c.lineWidth = 2; c.stroke();
   c.fillStyle = navyLight; roundedRect(c, -23, -59, 8, 35, 3); c.fill(); roundedRect(c, 15, -59, 8, 35, 3); c.fill(); c.fillStyle = skin; c.beginPath(); c.arc(-19, -23, 4, 0, TAU); c.fill(); c.beginPath(); c.arc(19, -23, 4, 0, TAU); c.fill();
   c.fillStyle = navy; roundedRect(c, -17, -73, 34, 19, 5); c.fill(); c.strokeStyle = '#030712'; c.lineWidth = 2; c.stroke(); c.fillStyle = gold; c.beginPath(); c.arc(-12, -63, 2.5, 0, TAU); c.fill(); c.beginPath(); c.arc(12, -63, 2.5, 0, TAU); c.fill(); c.beginPath(); c.arc(14, -47, 2.5, 0, TAU); c.fill();
-  c.fillStyle = hair; c.beginPath(); c.arc(0, -84, 19, 0, TAU); c.fill();
-  for (let i = 0; i < 10; i++) { const a = Math.PI + i * Math.PI / 9, inner = 15, outer = 22 + (i % 3) * 2; c.beginPath(); c.moveTo(Math.cos(a - .12) * inner, -84 + Math.sin(a - .12) * inner); c.lineTo(Math.cos(a) * outer, -84 + Math.sin(a) * outer); c.lineTo(Math.cos(a + .12) * inner, -84 + Math.sin(a + .12) * inner); c.closePath(); c.fill(); }
-  for (const side of [-1, 1]) { c.beginPath(); c.moveTo(side * 13, -91); c.lineTo(side * 24, -78); c.lineTo(side * 15, -73); c.closePath(); c.fill(); }
+  c.fillStyle = hair; c.beginPath(); c.moveTo(-17, -72); c.lineTo(-28, -82); c.lineTo(-20, -85); c.lineTo(-27, -101); c.lineTo(-12, -93); c.lineTo(-10, -110); c.lineTo(-1, -96); c.lineTo(8, -110); c.lineTo(10, -94); c.lineTo(25, -103); c.lineTo(19, -87); c.lineTo(29, -82); c.lineTo(17, -75); c.lineTo(14, -61); c.lineTo(5, -70); c.lineTo(-4, -62); c.lineTo(-10, -73); c.closePath(); c.fill();
+  c.beginPath(); c.moveTo(-16, -88); c.lineTo(-24, -66); c.lineTo(-11, -73); c.closePath(); c.fill(); c.beginPath(); c.moveTo(16, -88); c.lineTo(24, -66); c.lineTo(11, -73); c.closePath(); c.fill();
   c.fillStyle = skin; c.beginPath(); c.ellipse(0, -82, 14, 17, 0, 0, TAU); c.fill(); c.beginPath(); c.arc(-14, -82, 3, 0, TAU); c.fill(); c.beginPath(); c.arc(14, -82, 3, 0, TAU); c.fill();
-  c.fillStyle = hair; c.beginPath(); c.moveTo(-14, -94); c.lineTo(-4, -101); c.lineTo(-2, -88); c.lineTo(5, -99); c.lineTo(7, -87); c.lineTo(15, -94); c.lineTo(12, -79); c.lineTo(4, -87); c.lineTo(-3, -80); c.lineTo(-8, -89); c.closePath(); c.fill();
+  c.fillStyle = hair; c.beginPath(); c.moveTo(-15, -95); c.lineTo(-4, -103); c.lineTo(-2, -89); c.lineTo(6, -102); c.lineTo(8, -88); c.lineTo(17, -96); c.lineTo(13, -76); c.lineTo(5, -85); c.lineTo(-2, -76); c.lineTo(-7, -87); c.closePath(); c.fill();
   c.strokeStyle = '#111827'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-10, -86); c.lineTo(-3, -84); c.moveTo(3, -84); c.lineTo(10, -86); c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.ellipse(-6, -81, 3.5, 2, 0, 0, TAU); c.fill(); c.beginPath(); c.ellipse(6, -81, 3.5, 2, 0, 0, TAU); c.fill(); c.fillStyle = '#111827'; c.beginPath(); c.arc(-6, -81, 1.5, 0, TAU); c.fill(); c.beginPath(); c.arc(6, -81, 1.5, 0, TAU); c.fill(); c.strokeStyle = '#9f7062'; c.lineWidth = 1; c.beginPath(); c.moveTo(-3, -72); c.lineTo(4, -72); c.stroke();
   c.restore();
 }
