@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>VERY ANNOYING GAME 😈</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:linear-gradient(160deg,#1a0505,#2a0a0a 60%,#120303);color:#f5eaea;font-family:'Segoe UI',Roboto,Arial,sans-serif;user-select:none;overflow-x:hidden}
+#wrap{max-width:1000px;margin:0 auto;padding:6px 8px 30px}
+h1{font-size:26px;text-align:center;color:#ff6a6a;text-shadow:0 2px 12px #000,0 0 24px #a00;margin:10px 0 2px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.sub{text-align:center;color:#c99;font-size:13px;margin-bottom:10px}
+#top{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:8px;background:#200909;border:1px solid #5a1a1a;border-radius:12px;margin-bottom:10px;font-size:15px}
+#top b{color:#ffd76a}
+.btn{display:block;padding:13px 16px;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(180deg,#8a2e2e,#5a1f1f);border:2px solid #d64b4b;border-radius:12px;cursor:pointer;text-align:center;transition:.12s}
+.btn:hover{filter:brightness(1.2)}.btn:active{transform:scale(.96)}
+.btn.sm{display:inline-block;padding:7px 12px;font-size:13px;border-radius:9px}
+.btn.gray{background:linear-gradient(180deg,#4a4a4a,#333);border-color:#777}
+.btn.green{background:linear-gradient(180deg,#2e7a3c,#1f5026);border-color:#4bd66b}
+#arena{position:relative;height:420px;background:radial-gradient(ellipse at center,#2a0d0d,#160404 75%);border:2px solid #5a1a1a;border-radius:16px;overflow:hidden;box-shadow:inset 0 0 60px #000}
+#arena.shake{animation:shake .5s}
+@keyframes shake{0%,100%{transform:translate(0,0)}20%{transform:translate(-8px,4px)}40%{transform:translate(8px,-4px)}60%{transform:translate(-6px,-6px)}80%{transform:translate(6px,6px)}}
+#clickBtn{position:absolute;padding:18px 30px;font-size:20px;font-weight:800;color:#fff;background:linear-gradient(180deg,#c33,#7a1414);border:3px solid #ff7a7a;border-radius:14px;cursor:pointer;transition:left .12s,top .12s,transform .12s;z-index:5;white-space:nowrap}
+#clickBtn:hover{filter:brightness(1.25)}
+#clickBtn.tired{background:linear-gradient(180deg,#666,#444);border-color:#999;animation:tiredWobble .3s infinite}
+@keyframes tiredWobble{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+#devil{position:absolute;left:14px;bottom:10px;font-size:64px;cursor:pointer;z-index:4;filter:drop-shadow(0 0 12px #f40);transition:transform .15s}
+#devil:hover{transform:scale(1.15) rotate(-8deg)}
+#bubble{position:absolute;left:90px;bottom:40px;max-width:260px;background:#fff;color:#300;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600;z-index:6;opacity:0;transition:opacity .2s;pointer-events:none;box-shadow:0 4px 18px #000}
+#bubble.on{opacity:1}
+#bubble:after{content:'';position:absolute;left:-10px;bottom:14px;border:6px solid transparent;border-right-color:#fff}
+#hint{position:absolute;right:12px;bottom:10px;font-size:12px;color:#a88;z-index:3;text-align:right}
+#popups{position:fixed;inset:0;pointer-events:none;z-index:50}
+.popup{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#2a0d0d;border:2px solid #d64b4b;border-radius:14px;padding:18px;min-width:280px;max-width:90vw;pointer-events:auto;box-shadow:0 10px 60px #000;animation:popIn .18s}
+@keyframes popIn{from{transform:translate(-50%,-50%) scale(.7);opacity:0}}
+.popup .pt{font-size:15px;margin-bottom:14px;line-height:1.4}
+.popup .pbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.popup .pclose{position:absolute;top:8px;right:10px;padding:2px 8px;font-size:13px}
+#lag{position:fixed;inset:0;background:rgba(10,0,0,.92);z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#lag.hidden,#win.hidden{display:none}
+.spinner{width:54px;height:54px;border:6px solid #5a1a1a;border-top-color:#ff5a5a;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#lagTip{color:#c99;font-size:15px}
+#win{position:fixed;inset:0;background:rgba(10,0,0,.94);z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:20px}
+#win .big{font-size:44px;font-weight:900;color:#ffd76a;text-shadow:0 0 30px #f90}
+#win .small{font-size:18px;color:#eee}
+.confety{position:fixed;top:-16px;width:10px;height:14px;z-index:90;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+footer{text-align:center;color:#987;font-size:12px;margin-top:14px;line-height:1.6}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <h1>😈 VERY ANNOYING GAME 😈</h1>
+  <div class="sub">Игра, которая бесит по-доброму. Звук обязателен 🔊</div>
+  <div id="top">
+    <span>Счёт: <b id="score">0</b></span>
+    <span>Рекорд: <b id="record">0</b></span>
+    <span>Уровень ада: <b id="level">1</b></span>
+    <button id="soundBtn" class="btn sm gray">🔊 Звук: вкл</button>
+  </div>
+  <div id="arena">
+    <div id="devil" title="не нажимай">😈</div>
+    <div id="bubble"></div>
+    <button id="clickBtn">КЛИК ME</button>
+    <div id="hint">Поймай кнопку.<br>Если сможешь.</div>
+  </div>
+  <footer>
+    Цель: набрать 100 очков. Шансов нет, но вдруг.<br>
+    P.S. дьявола тоже можно нажимать. Просто говорит.
+  </footer>
+</div>
+<div id="popups"></div>
+<div id="lag" class="hidden"><div class="spinner"></div><div id="lagTip"></div></div>
+<div id="win" class="hidden"><div class="big" id="winBig"></div><div class="small" id="winSmall"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const arena=$('arena'),btn=$('clickBtn'),bubble=$('bubble'),devil=$('devil');
+let actx=null,master=null,musicGain=null,sfxGain=null,noiseBuf=null;
+let soundOn=true,musicTimer=null,musicStep=0;
+let score=0,level=1,dodges=0,tiredUntil=0,godUntil=0,annoyTimer=null,bubbleTimer=null;
+let record=+(localStorage.getItem('vag_record')||0);
+$('record').textContent=record;
+
+function initAudio(){
+  if(actx){if(actx.state==='suspended')actx.resume();return;}
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  actx=new AC();
+  master=actx.createDynamicsCompressor();
+  master.connect(actx.destination);
+  musicGain=actx.createGain();musicGain.gain.value=.10;musicGain.connect(master);
+  sfxGain=actx.createGain();sfxGain.gain.value=.5;sfxGain.connect(master);
+  const len=actx.sampleRate*1;
+  noiseBuf=actx.createBuffer(1,len,actx.sampleRate);
+  const d=noiseBuf.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+  startMusic();
+}
+
+function tone(dest,o){
+  if(!actx||!soundOn)return;
+  const t=actx.currentTime+(o.when||0);
+  const osc=actx.createOscillator(),g=actx.createGain();
+  osc.type=o.type||'square';
+  osc.frequency.setValueAtTime(o.freq,t);
+  if(o.to)osc.frequency.exponentialRampToValueAtTime(Math.max(1,o.to),t+o.dur);
+  const vol=o.vol==null?.3:o.vol;
+  g.gain.setValueAtTime(.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+.008);
+  g.gain.exponentialRampToValueAtTime(.0001,t+o.dur);
+  osc.connect(g);g.connect(dest||sfxGain);
+  osc.start(t);osc.stop(t+o.dur+.05);
+}
+
+function noise(o){
+  if(!actx||!soundOn)return;
+  const t=actx.currentTime+(o.when||0);
+  const src=actx.createBufferSource();
+  src.buffer=noiseBuf;
+  src.playbackRate.setValueAtTime(o.from||1,t);
+  src.playbackRate.exponentialRampToValueAtTime(Math.max(.05,o.to||.3),t+o.dur);
+  const f=actx.createBiquadFilter();
+  f.type='bandpass';f.frequency.value=o.freq||1200;f.Q.value=.8;
+  const g=actx.createGain();
+  g.gain.setValueAtTime(o.vol==null?.3:o.vol,t);
+  g.gain.exponentialRampToValueAtTime(.0001,t+o.dur);
+  src.connect(f);f.connect(g);g.connect(o.dest||sfxGain);
+  src.start(t);src.stop(t+o.dur+.05);
+}
+
+const sfx={
+  blip(){tone(null,{freq:660,to:990,dur:.09,vol:.25});},
+  boing(){tone(null,{freq:900,to:160,dur:.35,type:'sine',vol:.4});tone(null,{freq:450,to:80,dur:.35,type:'triangle',vol:.2,when:.02});},
+  buzz(){tone(null,{freq:130,to:100,dur:.3,type:'sawtooth',vol:.35});},
+  ding(){tone(null,{freq:988,dur:.12,type:'sine',vol:.3});tone(null,{freq:1318,dur:.25,type:'sine',vol:.25,when:.1});},
+  scratch(){noise({dur:.25,vol:.4,from:2,to:.3});},
+  coin(){tone(null,{freq:1046,dur:.08,type:'square',vol:.25});tone(null,{freq:1568,dur:.3,type:'square',vol:.25,when:.08});},
+  laugh(){[0,.14,.28,.44].forEach((w,i)=>tone(null,{freq:320-i*45,to:180-i*25,dur:.12,vol:.25,when:w}));},
+  trombone(){const n=[233,220,185,155];n.forEach((f,i)=>tone(null,{freq:f,to:i===3?f*.92:undefined,dur:i===3?.8:.22,type:'sawtooth',vol:.3,when:i*.24}));},
+  fanfare(){[523,659,784,1046].forEach((f,i)=>tone(null,{freq:f,dur:i===3?.6:.15,vol:.25,when:i*.14}));},
+  fail(){tone(null,{freq:300,to:55,dur:.7,type:'sawtooth',vol:.35});},
+  god(){[392,523,659,784,1046].forEach((f,i)=>tone(null,{freq:f,dur:.18,type:'triangle',vol:.3,when:i*.09}));},
+  buffering(){tone(null,{freq:220,to:440,dur:.5,type:'sine',vol:.2});tone(null,{freq:220,to:440,dur:.5,type:'sine',vol:.2,when:.6});}
+};
+
+const bassLine=[55,55,65.41,55,49,49,58.27,49];
+function startMusic(){
+  if(musicTimer)clearInterval(musicTimer);
+  musicTimer=setInterval(()=>{
+    if(!actx||!soundOn||actx.state!=='running')return;
+    const f=bassLine[musicStep%bassLine.length];
+    tone(musicGain,{freq:f,dur:.18,type:'square',vol:.5});
+    if(musicStep%2===0)noise({dur:.05,vol:.12,freq:7000,dest:musicGain});
+    if(musicStep%4===2)tone(musicGain,{freq:f*4,dur:.1,type:'sawtooth',vol:.12});
+    musicStep++;
+  },150);
+}
+
+const taunts=['Никогда не догонишь!','Ха-ха-ха!','Too slow 😈','Ещё! Ещё! Ещё!','Мои очки лучше!','О, выглядит больно'];
+const labels=['КЛИК ME','нажми меня','НЕ НАЖИМАЙ','Да','Нет','OK','Отмена','кликер','😈','Скорее нажми!','click me','НЕ нажимай'];
+const lagTips=['Загружаем бесоту…','Калибруем ад…','Почти всё сломали…','Считаем твои очки…','Догоняем курсор…'];
+
+function devilSay(text){
+  bubble.textContent=text;
+  bubble.classList.add('on');
+  clearTimeout(bubbleTimer);
+  bubbleTimer=setTimeout(()=>bubble.classList.remove('on'),2200);
+}
+
+function updateScore(){
+  $('score').textContent=score;
+  $('level').textContent=level;
+  if(score>record){record=score;localStorage.setItem('vag_record',record);$('record').textContent=record;}
+}
+
+function moveBtn(){
+  const maxX=Math.max(10,arena.clientWidth-btn.offsetWidth-12);
+  const maxY=Math.max(10,arena.clientHeight-btn.offsetHeight-12);
+  btn.style.left=(6+Math.random()*maxX)+'px';
+  btn.style.top=(6+Math.random()*maxY)+'px';
+}
+
+function dodge(){
+  if(Date.now()<tiredUntil||Date.now()<godUntil)return;
+  dodges++;
+  sfx.boing();
+  if(dodges%3===0)sfx.laugh();
+  if(dodges%4===0)devilSay(taunts[Math.floor(Math.random()*taunts.length)]);
+  btn.style.transition='left '+Math.max(50,130-level*8)+'ms,top '+Math.max(50,130-level*8)+'ms';
+  moveBtn();
+  if(dodges%6===0){
+    tiredUntil=Date.now()+1800;
+    btn.classList.add('tired');
+    btn.textContent='ой... устал(а)';
+    setTimeout(()=>{btn.classList.remove('tired');btn.textContent=labels[Math.floor(Math.random()*labels.length)];},1800);
+  }
+}
+
+btn.addEventListener('mouseover',dodge);
+btn.addEventListener('touchstart',e=>{e.preventDefault();initAudio();dodge();},{passive:false});
+btn.addEventListener('click',()=>{
+  initAudio();
+  if(Date.now()>=tiredUntil&&Date.now()>=godUntil){dodge();return;}
+  score+=Date.now()<godUntil?5:1;
+  dodges=0;
+  sfx.blip();
+  updateScore();
+  if(score>=100)winGame();
+});
+
+let devilClicks=0,devilReset=null;
+devil.addEventListener('click',()=>{
+  initAudio();
+  devilClicks++;
+  clearTimeout(devilReset);
+  devilReset=setTimeout(()=>devilClicks=0,2500);
+  if(devilClicks===3)devilSay('Hei. Хватит.');
+  if(devilClicks>=7&&Date.now()>=godUntil){
+    devilClicks=0;
+    godUntil=Date.now()+15000;
+    sfx.god();
+    devilSay('Ладно, 15 секунд мира ✌️');
+  }
+});
+
+function popup(cfg){
+  if(Date.now()<godUntil)return;
+  sfx.ding();
+  const p=document.createElement('div');
+  p.className='popup';
+  p.style.marginTop=(Math.random()*120-60)+'px';
+  p.style.marginLeft=(Math.random()*160-80)+'px';
+  const txt=document.createElement('div');
+  txt.className='pt';txt.textContent=cfg.text;
+  const row=document.createElement('div');
+  row.className='pbtns';
+  p.appendChild(txt);p.appendChild(row);
+  const mk=(label,cls,fn)=>{
+    const b=document.createElement('button');
+    b.className='btn sm '+(cls||'');
+    b.textContent=label;
+    b.onclick=()=>{if(fn)fn();p.remove();};
+    row.appendChild(b);
+    return b;
+  };
+  let warned=false;
+  const close=mk('✕','gray pclose',null);
+  close.onclick=()=>p.remove();
+  close.onmouseover=()=>{
+    if(warned)return;
+    warned=true;
+    close.textContent='Точно?';
+    sfx.buzz();
+  };
+  (cfg.buttons||[{label:'ОК'}]).forEach(b=>mk(b.label,b.cls,b.fn));
+  $('popups').appendChild(p);
+}
+
+const annoyEvents=[
+  ()=>popup({text:'Вы уверены, что хотите продолжать страдания?',buttons:[
+    {label:'Да',cls:'green',fn:()=>{sfx.blip();}},
+    {label:'Нет',fn:()=>{sfx.fail();stealPoints(1);}}
+  ]}),
+  ()=>popup({text:'Поздравляем! Вы выиграли 1 рубль! 💰',buttons:[
+    {label:'Забрать',cls:'green',fn:()=>{sfx.coin();stealPoints(1);devilSay('Сдачи не будет 😈');}}
+  ]}),
+  ()=>popup({text:'Обнаружена подозрительная активность. Установить защиту?',buttons:[
+    {label:'Установить',cls:'green',fn:()=>sfx.buzz()},
+    {label:'Позже',fn:()=>sfx.scratch()}
+  ]}),
+  ()=>popup({text:'Ваш сеанс истекает через 5 секунд. Остаться?',buttons:[
+    {label:'Остаться',cls:'green',fn:()=>sfx.laugh()}
+  ]}),
+  ()=>popup({text:'Доступно обновление. Перезагрузить?',buttons:[
+    {label:'Перезагрузить',fn:()=>{sfx.scratch();shake();}},
+    {label:'Позже',cls:'green',fn:()=>sfx.blip()}
+  ]}),
+  ()=>stealPoints(1+Math.floor(Math.random()*2)),
+  ()=>{sfx.buffering();lag();},
+  ()=>{sfx.scratch();shake();},
+  ()=>{btn.textContent=labels[Math.floor(Math.random()*labels.length)];sfx.buzz();},
+  ()=>{document.title=['Не переключайся 😈','Вы всё ещё здесь?','100% не вирус','Счёт: '+score+' (смейся)'][Math.floor(Math.random()*4)];}
+];
+
+function stealPoints(n){
+  if(Date.now()<godUntil)return;
+  if(score<=0){sfx.buzz();devilSay('Нечего отнимать. Зато могу отнять тебя 😈');return;}
+  score=Math.max(0,score-n);
+  sfx.trombone();
+  devilSay('Твои очки — теперь мои 😈');
+  updateScore();
+}
+
+function shake(){
+  arena.classList.add('shake');
+  setTimeout(()=>arena.classList.remove('shake'),500);
+}
+
+function lag(){
+  $('lagTip').textContent=lagTips[Math.floor(Math.random()*lagTips.length)];
+  $('lag').classList.remove('hidden');
+  setTimeout(()=>$('lag').classList.add('hidden'),1300);
+}
+
+function scheduleAnnoyance(){
+  clearTimeout(annoyTimer);
+  const base=Math.max(3500,9000-level*700);
+  annoyTimer=setTimeout(()=>{
+    if(Date.now()<godUntil){scheduleAnnoyance();return;}
+    annoyEvents[Math.floor(Math.random()*annoyEvents.length)]();
+    scheduleAnnoyance();
+  },base+Math.random()*4000);
+}
+
+function confetti(){
+  const colors=['#ff5a5a','#ffd76a','#7fd7ff','#7dff8a','#fff'];
+  for(let i=0;i<60;i++){
+    const c=document.createElement('div');
+    c.className='confety';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration=(2+Math.random()*2)+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4500);
+  }
+}
+
+function winGame(){
+  sfx.fanfare();
+  confetti();
+  $('winBig').textContent='ПОБЕДА! 🎉';
+  $('winSmall').textContent='Отличная работа. Настоящая. Серьёзно.';
+  $('win').classList.remove('hidden');
+  setTimeout(()=>{
+    $('winBig').textContent='Шутка 😈';
+    $('winSmall').textContent='Уровень ада повышен. Счёт обнулён. Удачи.';
+    sfx.laugh();
+    setTimeout(()=>{
+      $('win').classList.add('hidden');
+      score=0;level++;updateScore();
+      document.title='VERY ANNOYING GAME 😈';
+      devilSay('Новый уровень. Новые страдания.');
+    },2500);
+  },3500);
+}
+
+$('soundBtn').addEventListener('click',()=>{
+  initAudio();
+  soundOn=!soundOn;
+  if(musicGain)musicGain.gain.value=soundOn?.10:0;
+  if(sfxGain)sfxGain.gain.value=soundOn?.5:0;
+  $('soundBtn').textContent=soundOn?'🔊 Звук: вкл':'🔇 Звук: выкл';
+});
+
+document.addEventListener('pointerdown',initAudio);
+window.addEventListener('resize',moveBtn);
+moveBtn();
+updateScore();
+devilSay('Привет. Я буду бесить. Поехали?');
+scheduleAnnoyance();
+</script>
+</body>
+</html>
