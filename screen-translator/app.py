@@ -3,6 +3,7 @@ import json
 import queue
 import threading
 import tkinter as tk
+import traceback
 from pathlib import Path
 from tkinter import messagebox, simpledialog
 
@@ -80,7 +81,16 @@ class TranslatorApp:
     def __init__(self, config: dict):
         self.config = config
         self.root = tk.Tk()
-        self.root.withdraw()
+        self.root.title("Переводчик с экрана")
+        self.root.resizable(False, False)
+        self.root.protocol("WM_DELETE_WINDOW", self.root.destroy)
+        tk.Label(self.root, text="Программа работает", font=("Segoe UI", 12, "bold")).pack(padx=20, pady=(16, 4))
+        tk.Label(
+            self.root,
+            text=f"{self.config['hotkey']} — перевести область\n{self.config['quit_hotkey']} — выход",
+            justify="center",
+        ).pack(padx=20, pady=4)
+        tk.Button(self.root, text="Выход", command=self.root.destroy).pack(pady=(4, 16))
         self.events = queue.Queue()
         self.busy = False
 
@@ -174,6 +184,26 @@ class TranslatorApp:
         win.bind("<Escape>", lambda _event: win.destroy())
 
 
+def show_fatal_error(exc: Exception) -> None:
+    traceback.print_exc()
+    error_log = CONFIG_PATH.parent / "error.log"
+    try:
+        CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        error_log.write_text(traceback.format_exc(), encoding="utf-8")
+    except Exception:
+        pass
+    try:
+        root = tk.Tk()
+        root.withdraw()
+        messagebox.showerror(
+            "Переводчик с экрана",
+            f"Не удалось запустить программу:\n{exc}\n\nПодробности сохранены в {error_log}",
+        )
+        root.destroy()
+    except Exception:
+        pass
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Переводчик с экрана по хоткею (Windows)")
     parser.add_argument("--target", help="Целевой язык, например ru, en, de")
@@ -199,4 +229,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as exc:
+        show_fatal_error(exc)
